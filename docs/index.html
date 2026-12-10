@@ -42,10 +42,25 @@ button{cursor:pointer}
 .searchbox{flex:1;max-width:640px;position:relative}
 .searchbox input{width:100%;height:44px;border-radius:var(--r-m);border:1px solid var(--navy-3);background:var(--navy-2);color:#fff;padding:0 44px 0 42px;font-size:15px}
 .searchbox input::placeholder{color:#AFBBD3}
-.searchbox input:focus{background:#fff;color:var(--ink);border-color:#fff;outline:3px solid var(--marigold);outline-offset:0}
-.searchbox .ico{position:absolute;left:14px;top:13px;opacity:.75;pointer-events:none}
+.searchbox input:focus{background:#FFFFFF;color:#1B2433;caret-color:#1B2433;border-color:#FFFFFF;outline:3px solid var(--marigold);outline-offset:0}
+.searchbox input:focus::placeholder{color:#7A8496}
+.searchbox input:focus ~ .ico{color:#1B2433;opacity:.6}
+.tips{position:absolute;left:0;right:0;top:52px;background:#FFFFFF;color:#1B2433;border-radius:var(--r-m);box-shadow:0 14px 40px rgba(12,20,36,.28);padding:12px;z-index:40}
+.tips-h{margin:4px 6px 4px;font-size:12.5px;font-weight:600;color:#5E6878}
+.tips .ex{display:block;width:100%;text-align:left;background:none;border:0;border-radius:var(--r-s);padding:7px 8px;font-size:14px;color:#1B2433}
+.tips .ex:hover,.tips .ex:focus-visible{background:#EEF0F4}
+.tips .mono-ex{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.tips-foot{margin:8px 6px 2px;font-size:12.5px;color:#5E6878;line-height:1.45}
+.search-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:9px 12px;margin-bottom:10px;font-size:13.5px}
+.search-info .si-lab{color:var(--muted);margin-right:2px}
+.search-info .sp{flex:1}
+.search-info .kw{background:var(--chip);border-radius:var(--r-s);padding:2px 7px}
+.search-info code{background:var(--chip);border-radius:var(--r-s);padding:2px 8px;font-size:13px}
+.search-info .link{margin-left:10px}
+.pill.nl{background:var(--blue-bg);border-color:transparent;color:var(--ink)}
+.searchbox .ico{position:absolute;left:14px;top:13px;opacity:.75;pointer-events:none;color:#fff;z-index:1}
 .searchbox kbd{position:absolute;right:12px;top:11px;font:12px var(--font);border:1px solid var(--navy-3);border-radius:5px;padding:1px 7px;color:#AFBBD3}
-.searchbox input:focus + kbd{display:none}
+.searchbox input:focus ~ kbd{display:none}
 .top-actions{display:flex;gap:8px;margin-left:auto}
 .hbtn{background:transparent;border:1px solid var(--navy-3);color:#E7ECF6;border-radius:var(--r-m);height:40px;padding:0 14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .hbtn:hover{background:var(--navy-2)}
@@ -153,7 +168,7 @@ button{cursor:pointer}
 .facts li.new{background:var(--navy);color:#fff;font-weight:600}
 .facts li.dim{background:transparent;border:1px dashed var(--line-2);color:var(--muted)}
 .snip{color:var(--muted);font-size:14px;margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-mark{background:#FFE7A3;color:inherit;border-radius:2px;padding:0 1px}
+mark{background:#FFE7A3;color:#1B2433;border-radius:2px;padding:0 1px}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:96px}
 .match{font-weight:700;font-size:13px;border-radius:20px;padding:3px 10px;white-space:nowrap}
@@ -246,9 +261,20 @@ footer p{max-width:90ch}
   </button>
   <label class="searchbox">
     <span class="sr">Search jobs</span>
+    <input id="q" type="search" placeholder="Try: senior recruiter in Dubai with visa sponsorship" autocomplete="off" aria-describedby="tips">
     <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder='Search title, company, skill or city, e.g. "technical recruiter" Dubai' autocomplete="off">
     <kbd>/</kbd>
+    <div class="tips" id="tips" hidden>
+      <p class="tips-h">Type it the way you'd say it</p>
+      <button type="button" class="ex" data-ex="senior technical recruiter in Dubai with visa sponsorship">senior technical recruiter in Dubai with visa sponsorship</button>
+      <button type="button" class="ex" data-ex="english-speaking talent acquisition jobs in Berlin or Amsterdam posted this week">english-speaking talent acquisition jobs in Berlin or Amsterdam posted this week</button>
+      <button type="button" class="ex" data-ex="remote from india sourcer contract">remote from india sourcer contract</button>
+      <button type="button" class="ex" data-ex="people analytics Bengaluru">people analytics Bengaluru</button>
+      <p class="tips-h">Or use Boolean search</p>
+      <button type="button" class="ex mono-ex" data-ex='"talent acquisition" AND (Riyadh OR Dubai) NOT agency'>"talent acquisition" AND (Riyadh OR Dubai) NOT agency</button>
+      <button type="button" class="ex mono-ex" data-ex="title:sourcer OR title:researcher -intern">title:sourcer OR title:researcher -intern</button>
+      <p class="tips-foot">AND, OR, NOT and brackets combine words. "Quotes" keep a phrase together, -word excludes it. Fields: title: company: city: country: function: lang:</p>
+    </div>
   </label>
   <div class="top-actions">
     <button class="hbtn" id="btnSaved" type="button" aria-pressed="false" title="Show only jobs you saved">
@@ -311,6 +337,7 @@ footer p{max-width:90ch}
       <button class="btn" id="btnShare" type="button" title="Copy a link to this exact view" aria-label="Copy link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="lbl">Copy link</span></button>
       <button class="btn" id="btnCsv" type="button" title="Download these jobs as a spreadsheet" aria-label="Export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span class="lbl">Export</span></button>
     </div>
+    <div class="search-info" id="searchInfo" hidden></div>
     <div class="pills" id="pills"></div>
     <div id="notice"></div>
     <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
@@ -356,6 +383,7 @@ footer p{max-width:90ch}
     <p>On the Abroad jobs, a stamp shows how strong the visa evidence is:</p>
     <div class="legend" id="legend"></div>
     <p class="hint">"English-speaking role" means the posting is in English and doesn't ask for another language. Salary checks use the official 2026 thresholds for the UK, the Netherlands and Germany. Since July 2025 the UK generally sponsors HR and recruiting roles only at manager level and above.</p>
+    <p class="hint"><b>Search:</b> type naturally, like "senior recruiter in Dubai with visa sponsorship posted this week". Places, visa, seniority, remote, contract, dates, language and function are recognised and shown as chips you can remove; other words are matched as keywords. For exact control use Boolean: AND, OR, NOT, brackets, "quoted phrases", -exclusions and fields such as title:, company:, city: and country:.</p>
     <p class="hint">Click the TA Job Radar logo at any time to start over. Saved jobs, hidden jobs and your resume stay in this browser only.</p>
     <div class="actions"><button class="btn primary" id="helpClose" type="button">Got it</button></div>
   </div>
@@ -430,7 +458,7 @@ const SKILLS = ["talent acquisition","recruitment","recruiting","sourcing","bool
 let DATA = [], META = {};
 const defaults = () => ({
   tab: "all", q: "", region: [], country: [], city: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], emp: [], work: [], lang: [],
-  english: false, emea: false, days: 0, salary: false, salaryOk: false, noAgency: false, showHidden: false, saved: false,
+  english: false, emea: false, days: 0, salary: false, salaryOk: false, noAgency: false, showHidden: false, saved: false, literal: false,
   sort: "new", limit: PAGE
 });
 const S = defaults();
@@ -456,7 +484,7 @@ function readHash() {
   for (const k of ARR_KEYS) S[k] = h.get(k) ? h.get(k).split("~").filter(Boolean) : [];
   if (h.get("level")) S.level = h.get("level").split("~").filter((x) => LEVEL_ORDER.includes(x));
   S.days = +(h.get("days") || 0);
-  for (const [k, p] of [["english", "en"], ["emea", "emea"], ["salary", "sal"], ["salaryOk", "salok"], ["noAgency", "noag"], ["saved", "saved"]]) S[k] = h.get(p) === "1";
+  for (const [k, p] of [["english", "en"], ["emea", "emea"], ["salary", "sal"], ["salaryOk", "salok"], ["noAgency", "noag"], ["saved", "saved"], ["literal", "exact"]]) S[k] = h.get(p) === "1";
   if (h.get("sort")) S.sort = h.get("sort");
 }
 function writeHash() {
@@ -466,31 +494,10 @@ function writeHash() {
   for (const k of ARR_KEYS) if (S[k].length) h.set(k, S[k].join("~"));
   if (!sameSet(S.level, LEVEL_DEFAULT)) h.set("level", S.level.join("~"));
   if (S.days) h.set("days", S.days);
-  for (const [k, p] of [["english", "en"], ["emea", "emea"], ["salary", "sal"], ["salaryOk", "salok"], ["noAgency", "noag"], ["saved", "saved"]]) if (S[k]) h.set(p, "1");
+  for (const [k, p] of [["english", "en"], ["emea", "emea"], ["salary", "sal"], ["salaryOk", "salok"], ["noAgency", "noag"], ["saved", "saved"], ["literal", "exact"]]) if (S[k]) h.set(p, "1");
   if (S.sort !== "new") h.set("sort", S.sort);
   const str = h.toString();
   history.replaceState(null, "", str ? "#" + str : location.pathname + location.search);
-}
-
-// ---------------------------------------------------------------- keyword query
-function parseQuery(q) {
-  const terms = [];
-  const re = /(-?)"([^"]+)"|(-?)(\S+)/g; let m;
-  while ((m = re.exec(q.toLowerCase()))) {
-    const neg = !!(m[1] || m[3]); const raw = m[2] || m[4];
-    if (!raw || raw === "-") continue;
-    terms.push({ neg, alts: raw.split("|").map((s) => s.trim()).filter(Boolean) });
-  }
-  return terms;
-}
-function hayOf(j) {
-  if (!j._hay) j._hay = [j.title, j.company, j.location, j.city, j.country_name, j.function, j.description].join(" \n ").toLowerCase();
-  return j._hay;
-}
-function matchQuery(j, terms) {
-  const hay = hayOf(j);
-  for (const t of terms) { const hit = t.alts.some((a) => hay.includes(a)); if (t.neg ? hit : !hit) return false; }
-  return true;
 }
 
 // ---------------------------------------------------------------- derived values
@@ -503,8 +510,255 @@ function flag(cc) {
 }
 function monoColor(name) { let h = 0; for (const ch of name || "") h = (h * 31 + ch.charCodeAt(0)) >>> 0; return MONO[h % MONO.length]; }
 
+// ---------------------------------------------------------------- search: boolean + natural language
+// Boolean mode (when the query has AND / OR / NOT, brackets or field:value):
+//   "talent acquisition" AND (Berlin OR Amsterdam) NOT agency     title:sourcer company:stripe
+// Natural-language mode (everything else):
+//   senior technical recruiter in Dubai with visa sponsorship posted this week
+//   -> recognised filters (place, visa, seniority, work model, type, date, language, function) + leftover keywords
+const NL_STOP = new Set(("jobs job roles role positions position openings opening vacancies vacancy in at for with and or the a an show me find " +
+  "looking want any all near based who that which offer offers offering provide provides providing of to on please i am is are available " +
+  "around within inside where new latest opportunities opportunity work working hiring").split(" "));
+const FIELD_ALIASES = { title: "title", company: "company", employer: "company", city: "where", location: "where", loc: "where", country: "where",
+  region: "where", function: "function", fn: "function", lang: "lang", language: "lang", source: "source", level: "seniority", seniority: "seniority" };
+const LANG_WORDS = { english: "en", german: "de", dutch: "nl", french: "fr", spanish: "es", italian: "it", portuguese: "pt", polish: "pl",
+  swedish: "sv", danish: "da", norwegian: "no", finnish: "fi", arabic: "ar", turkish: "tr", japanese: "ja", chinese: "zh", mandarin: "zh" };
+const PLACE_ALIASES = {
+  "uae": ["country", "United Arab Emirates"], "u.a.e": ["country", "United Arab Emirates"], "emirates": ["country", "United Arab Emirates"],
+  "uk": ["country", "United Kingdom"], "britain": ["country", "United Kingdom"], "england": ["country", "United Kingdom"],
+  "usa": ["country", "United States"], "us": ["country", "United States"], "america": ["country", "United States"], "united states": ["country", "United States"],
+  "ksa": ["country", "Saudi Arabia"], "saudi": ["country", "Saudi Arabia"], "holland": ["country", "Netherlands"], "the netherlands": ["country", "Netherlands"],
+  "gulf": ["region", "Gulf & Middle East"], "middle east": ["region", "Gulf & Middle East"], "gcc": ["region", "Gulf & Middle East"], "mena": ["region", "Gulf & Middle East"],
+  "europe": ["region", "Europe (non-English-speaking)"], "eu": ["region", "Europe (non-English-speaking)"],
+  "apac": ["region", "Asia-Pacific"], "asia": ["region", "Asia-Pacific"], "asia pacific": ["region", "Asia-Pacific"],
+  "anz": ["region", "Australia & NZ"], "africa": ["region", "Africa"], "north america": ["region", "North America"],
+  "bangalore": ["city", "Bengaluru"], "gurgaon": ["city", "Gurugram"], "bombay": ["city", "Mumbai"], "new delhi": ["city", "Delhi"], "ncr": ["city", "Delhi"],
+  "madras": ["city", "Chennai"], "calcutta": ["city", "Kolkata"]
+};
+const NL_WORDS = {
+  sen: { senior: "Senior", sr: "Senior", lead: "Manager", manager: "Manager", mgr: "Manager", head: "Director+", director: "Director+", vp: "Director+",
+    chief: "Director+", leadership: "Director+", junior: "Entry", jr: "Entry", entry: "Entry", associate: "Entry", fresher: "Entry", graduate: "Entry",
+    intern: "Intern", internship: "Intern", mid: "Mid" },
+  work: { remote: "remote", hybrid: "hybrid", onsite: "onsite", "on-site": "onsite", office: "onsite" },
+  emp: { contract: "contract", contractor: "contract", temporary: "contract", temp: "contract", freelance: "freelance", freelancer: "freelance",
+    "part-time": "part_time", parttime: "part_time", "full-time": "full_time", fulltime: "full_time", permanent: "full_time" },
+  fn: { sourcing: "Sourcing & Talent Research", sourcer: "Sourcing & Talent Research", sourcers: "Sourcing & Talent Research",
+    campus: "Campus & Early Careers", analytics: "Talent / People Analytics & Recruiting Tech", "people analytics": "Talent / People Analytics & Recruiting Tech",
+    "talent analytics": "Talent / People Analytics & Recruiting Tech", "recruiting tech": "Talent / People Analytics & Recruiting Tech",
+    "talent engineer": "Talent / People Analytics & Recruiting Tech", ats: "Talent / People Analytics & Recruiting Tech",
+    "executive search": "Executive Search & Leadership Hiring", headhunting: "Executive Search & Leadership Hiring", headhunter: "Executive Search & Leadership Hiring",
+    "leadership hiring": "Executive Search & Leadership Hiring", coordinator: "Recruiting Operations & Coordination", "recruiting operations": "Recruiting Operations & Coordination",
+    "employer brand": "Employer Brand & Talent Attraction", "employer branding": "Employer Brand & Talent Attraction",
+    agency: "Agency / RPO Recruitment", rpo: "Agency / RPO Recruitment", "early careers": "Campus & Early Careers" }
+};
+// phrase rules run first, on the raw text (longest / most specific first)
+const NL_PHRASES = [
+  [/\b(remote|wfh|work from home)\s+(from|in)\s+india\b|\bwork from india\b/i, (n) => { n.bucket = "remote_india"; return "Remote from India"; }],
+  [/\b(abroad|overseas|international(ly)?|outside india|relocat(e|ion) abroad)\b/i, (n) => { n.bucket = "abroad"; return "Abroad"; }],
+  [/\b(visa|work permit)\s+(sponsorship|sponsored|support|provided)|\b(sponsorship|sponsor(ed|s)?)\b|\bvisa\b|\bwork permit\b/i, (n) => { n.visa = true; return "Visa evidence"; }],
+  [/\brelocation( (support|package|assistance))?\b/i, (n) => { n.reloc = true; return "Relocation support"; }],
+  [/\bnon[- ]english\s+(emea|countries|europe)\b/i, (n) => { n.emea = true; return "Non-English EMEA"; }],
+  [/\benglish[- ](speaking|only)\b|\bin english\b|\benglish (is the )?(working|company) language\b/i, (n) => { n.english = true; return "English-speaking"; }],
+  [/\b(no|without|not requiring)\s+(german|dutch|french|spanish|italian|arabic|swedish|danish|norwegian|finnish|polish|turkish|portuguese)( (language|required|needed))?\b/i,
+    (n, m) => { const l = LANG_WORDS[m[2].toLowerCase()]; n.noLang.push(l); return `No ${m[2][0].toUpperCase() + m[2].slice(1).toLowerCase()} required`; }],
+  [/\bemea\b/i, (n) => { n.loc.push(["region", "UK & Ireland"], ["region", "Europe (non-English-speaking)"], ["region", "Gulf & Middle East"], ["region", "Africa"]); return "EMEA"; }],
+  [/\b(posted\s+)?(today|in the last 24 hours|last 24 hours|past 24 hours)\b/i, (n) => { n.days = 1; return "Posted today"; }],
+  [/\b(posted\s+)?(in the\s+)?(last|past)\s+(\d{1,2})\s+days?\b/i, (n, m) => { n.days = +m[4]; return `Last ${m[4]} days`; }],
+  [/\b(posted\s+)?(this|last|past)\s+week\b|\brecent(ly)?\b/i, (n) => { n.days = 7; return "Posted this week"; }],
+  [/\b(posted\s+)?(this|last|past)\s+(month|30 days)\b/i, (n) => { n.days = 30; return "Posted this month"; }],
+  [/\b(with|showing|shows|listed|has)\s+salary\b|\bsalary (shown|listed|given)\b/i, (n) => { n.salary = true; return "Salary shown"; }],
+  [/\b(meets?|above)\s+(the\s+)?visa\s+salary\b/i, (n) => { n.salaryOk = true; return "Meets visa salary"; }],
+  [/\b(no|not|exclude|without)\s+(recruitment\s+)?agenc(y|ies)\b|\bdirect (employer|hire)s?\b/i, (n) => { n.noAgency = true; return "No agencies"; }]
+];
+
+let PLACES = null;   // lower-case name -> [type, value], built from the data once
+function buildPlaces() {
+  PLACES = {};
+  for (const j of DATA) {
+    const c = cleanCity(j); if (c) PLACES[c.toLowerCase()] = ["city", c];
+  }
+  for (const j of DATA) { if (j.country_name) PLACES[j.country_name.toLowerCase()] = ["country", j.country_name]; }
+  for (const j of DATA) { const r = regionOf(j); if (r && r !== "Other") PLACES[r.toLowerCase()] = ["region", r]; }
+  for (const [k, v] of Object.entries(PLACE_ALIASES)) if (!PLACES[k] || v[0] !== "city") PLACES[k] = v;
+}
+
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const wordRe = (w) => new RegExp("(^|[^a-z0-9])" + reEsc(w.toLowerCase()), "i");   // word-start match: "recruit" finds "recruiter"
+
+function hayOf(j) {
+  if (!j._hay) j._hay = [j.title, j.company, j.location, j.city, j.country_name, j.region, j.function, j.seniority, j.description].join(" \n ").toLowerCase();
+  return j._hay;
+}
+function fieldText(j, f) {
+  switch (f) {
+    case "title": return j.title || "";
+    case "company": return j.company || "";
+    case "where": return [j.location, j.city, j.country_name, j.region].join(" ");
+    case "function": return j.function || "";
+    case "seniority": return j.seniority || "";
+    case "lang": return ((META.languages || {})[j.lang] || j.lang || "");
+    case "source": return (j.sources || []).join(" ");
+  }
+  return hayOf(j);
+}
+
+// ---- boolean parser (recursive descent; NOT > AND > OR; adjacent terms are ANDed)
+function tokenize(q) {
+  const out = []; const re = /\s*(\(|\)|(?:[a-z]+:)?"[^"]*"|[^\s()]+)/gi; let m;
+  while ((m = re.exec(q))) {
+    const t = m[1];
+    if (t === "(" || t === ")") out.push({ k: t });
+    else if (/^(AND|&&)$/i.test(t)) out.push({ k: "AND" });
+    else if (/^(OR|\|\|)$/i.test(t)) out.push({ k: "OR" });
+    else if (/^NOT$/i.test(t)) out.push({ k: "NOT" });
+    else {
+      let neg = false, s = t;
+      if (s.startsWith("-") && s.length > 1) { neg = true; s = s.slice(1); }
+      let field = null; const fm = s.match(/^([a-z]+):(.+)$/i);
+      if (fm && FIELD_ALIASES[fm[1].toLowerCase()]) { field = FIELD_ALIASES[fm[1].toLowerCase()]; s = fm[2]; }
+      s = s.replace(/^"|"$/g, "").trim();
+      if (!s) continue;
+      const alts = s.split("|").filter(Boolean).map((a) => ({ field, text: a.toLowerCase() }));
+      let node = alts.length > 1 ? { op: "OR", kids: alts.map((a) => ({ term: a })) } : { term: alts[0] };
+      if (neg) node = { op: "NOT", kid: node };
+      out.push({ k: "T", node });
+    }
+  }
+  return out;
+}
+function parseBool(tokens) {
+  let i = 0;
+  const peek = () => tokens[i];
+  function primary() {
+    const t = tokens[i];
+    if (!t) return null;
+    if (t.k === "(") { i++; const e = orExpr(); if (peek() && peek().k === ")") i++; return e; }
+    if (t.k === "T") { i++; return t.node; }
+    i++; return null;   // stray operator / bracket
+  }
+  function notExpr() { if (peek() && peek().k === "NOT") { i++; const k = notExpr(); return k ? { op: "NOT", kid: k } : null; } return primary(); }
+  function andExpr() {
+    let kids = [notExpr()];
+    while (peek() && peek().k !== "OR" && peek().k !== ")") { if (peek().k === "AND") i++; kids.push(notExpr()); }
+    kids = kids.filter(Boolean);
+    return kids.length > 1 ? { op: "AND", kids } : kids[0] || null;
+  }
+  function orExpr() {
+    let kids = [andExpr()];
+    while (peek() && peek().k === "OR") { i++; kids.push(andExpr()); }
+    kids = kids.filter(Boolean);
+    return kids.length > 1 ? { op: "OR", kids } : kids[0] || null;
+  }
+  return orExpr();
+}
+function evalNode(n, j) {
+  if (!n) return true;
+  if (n.term) { n.term.re = n.term.re || wordRe(n.term.text); return n.term.re.test(fieldText(j, n.term.field)); }
+  if (n.op === "NOT") return !evalNode(n.kid, j);
+  if (n.op === "AND") return n.kids.every((k) => evalNode(k, j));
+  if (n.op === "OR") return n.kids.some((k) => evalNode(k, j));
+  return true;
+}
+function positiveWords(n, neg = false, out = []) {
+  if (!n) return out;
+  if (n.term) { if (!neg && !n.term.field) out.push(n.term.text); return out; }
+  if (n.op === "NOT") return positiveWords(n.kid, !neg, out);
+  for (const k of n.kids) positiveWords(k, neg, out);
+  return out;
+}
+
+// ---- natural language
+function parseNatural(q) {
+  const n = { loc: [], visa: false, reloc: false, sen: [], work: [], emp: [], fn: [], days: 0, english: false, emea: false, noLang: [],
+    salary: false, salaryOk: false, noAgency: false, bucket: null, chips: [], keep: [] };
+  let rest = " " + q + " ";
+  // quoted phrases and -exclusions stay as literal keywords
+  rest = rest.replace(/(-?)"([^"]+)"/g, (m0, neg, p) => { n.keep.push({ neg: !!neg, text: p.toLowerCase() }); return " "; });
+  for (const [re, fn] of NL_PHRASES) {
+    const m = rest.match(re);
+    if (m) { const label = fn(n, m); n.chips.push({ label, span: m[0].trim() }); rest = rest.replace(m[0], " "); }
+  }
+  let words = rest.toLowerCase().replace(/[,;]/g, " ").split(/\s+/).filter(Boolean);
+  const used = new Array(words.length).fill(false);
+  // places: try 3-, 2-, then 1-word windows
+  for (const size of [3, 2, 1]) {
+    for (let i = 0; i + size <= words.length; i++) {
+      if (used.slice(i, i + size).some(Boolean)) continue;
+      const phrase = words.slice(i, i + size).join(" ").replace(/^-/, "");
+      const hit = PLACES[phrase];
+      if (hit && !(size === 1 && NL_STOP.has(phrase))) {
+        n.loc.push(hit); n.chips.push({ label: hit[1], span: words.slice(i, i + size).join(" ") });
+        for (let k = i; k < i + size; k++) used[k] = true;
+      }
+    }
+  }
+  // two-word dictionary entries (function), then single words
+  for (let i = 0; i + 1 < words.length; i++) {
+    if (used[i] || used[i + 1]) continue;
+    const p = words[i] + " " + words[i + 1];
+    if (NL_WORDS.fn[p]) { n.fn.push(NL_WORDS.fn[p]); n.chips.push({ label: NL_WORDS.fn[p], span: p }); used[i] = used[i + 1] = true; }
+  }
+  words.forEach((w, i) => {
+    if (used[i]) return;
+    if (w.startsWith("-") && w.length > 1) { n.keep.push({ neg: true, text: w.slice(1) }); return; }
+    for (const [key, dict] of [["sen", NL_WORDS.sen], ["work", NL_WORDS.work], ["emp", NL_WORDS.emp], ["fn", NL_WORDS.fn]]) {
+      if (dict[w]) { if (!n[key].includes(dict[w])) n[key].push(dict[w]); n.chips.push({ label: { sen: "Seniority: ", work: "", emp: "", fn: "" }[key] + ({ ...WORK_LABEL, ...EMP_LABEL }[dict[w]] || dict[w]), span: w });
+        if (key === "sen" && dict[w] === "Intern" && !n.emp.includes("internship")) n.emp.push("internship"); return; }
+    }
+    if (!NL_STOP.has(w)) n.keep.push({ neg: false, text: w });
+  });
+  return n;
+}
+function testNatural(n, j) {
+  if (n.bucket && j.bucket !== n.bucket) return false;
+  if (n.loc.length && !n.loc.some(([t, v]) => (t === "city" ? cleanCity(j) === v : t === "country" ? countryOf(j) === v : regionOf(j) === v))) return false;
+  if (n.visa && !(j.bucket === "abroad" && LEVEL_DEFAULT.includes(j.sponsor_level)) && !(n.reloc && j.relocation)) return false;
+  if (n.reloc && !n.visa && !(j.relocation || j.sponsor_level === "relocation")) return false;
+  if (n.sen.length && !n.sen.includes(j.seniority)) return false;
+  if (n.work.length && !n.work.includes(j.work_model) && !(n.work.includes("remote") && j.bucket === "remote_india")) return false;
+  if (n.emp.length && !n.emp.includes(j.employment_type) && !(n.sen.includes("Intern"))) return false;
+  if (n.fn.length && !n.fn.includes(j.function)) return false;
+  if (n.days) { const cut = new Date(Date.now() - n.days * 864e5).toISOString().slice(0, 10); if ((j.posted || j.first_seen || "") < cut) return false; }
+  if (n.english && !j.english_role) return false;
+  if (n.emea && !j.emea_non_english) return false;
+  if (n.noLang.length && (j.local_language_required || []).some((l) => n.noLang.includes(l))) return false;
+  if (n.salary && !(j.salary_min || j.salary_max)) return false;
+  if (n.salaryOk && !(j.salary_check && j.salary_check.status === "meets")) return false;
+  if (n.noAgency && j.agency) return false;
+  for (const k of n.keep) { k.re = k.re || wordRe(k.text); if (k.re.test(hayOf(j)) === k.neg) return false; }
+  return true;
+}
+
+// ---- compile once per query
+let SEARCH = { mode: "none", test: () => true, words: [], chips: [] };
+function compileSearch(q) {
+  q = (q || "").trim();
+  if (!q) return { mode: "none", test: () => true, words: [], chips: [] };
+  const isBool = /\b(AND|OR|NOT)\b|\(|\)|&&|\|\||\b[a-z]+:\S/.test(q) && !S.literal;
+  if (isBool || S.literal) {
+    const tree = parseBool(tokenize(q));
+    return { mode: S.literal ? "literal" : "boolean", test: (j) => evalNode(tree, j), words: positiveWords(tree), chips: [] };
+  }
+  if (!PLACES) buildPlaces();
+  const n = parseNatural(q);
+  return { mode: "natural", nl: n, test: (j) => testNatural(n, j), words: n.keep.filter((k) => !k.neg).map((k) => k.text), chips: n.chips };
+}
+function renderSearchInfo() {
+  const box = $("searchInfo");
+  if (SEARCH.mode === "none") { box.hidden = true; return; }
+  box.hidden = false;
+  if (SEARCH.mode === "natural") {
+    const chips = SEARCH.chips.map((c, i) => `<span class="pill nl">${esc(c.label)}<button type="button" data-nl="${i}" aria-label="Remove ${esc(c.label)} from the search">×</button></span>`).join("");
+    const kw = SEARCH.nl.keep.map((k) => `<span class="kw">${k.neg ? "not " : ""}${esc(k.text)}</span>`).join(" ");
+    box.innerHTML = `<span class="si-lab">Searching for</span>${chips}${kw ? `<span class="si-kw">${SEARCH.chips.length ? "with keywords" : "keywords"} ${kw}</span>` : ""}
+      <span class="sp"></span><button type="button" class="link" id="literalOn">Search the exact words instead</button><button type="button" class="link" id="openTips">Search tips</button>`;
+  } else {
+    box.innerHTML = `<span class="si-lab">${SEARCH.mode === "boolean" ? "Boolean search" : "Exact-word search"}</span><code>${esc(S.q)}</code><span class="sp"></span>` +
+      (S.literal ? `<button type="button" class="link" id="literalOff">Understand my search instead</button>` : "") + `<button type="button" class="link" id="openTips">Search tips</button>`;
+  }
+}
+
 // ---------------------------------------------------------------- filtering
-let TERMS = [];
 let CUT = "";
 function passes(j, skip, tab) {
   tab = tab || S.tab;
@@ -526,11 +780,11 @@ function passes(j, skip, tab) {
   if (skip !== "salary" && S.salary && !(j.salary_min || j.salary_max)) return false;
   if (skip !== "salaryOk" && S.salaryOk && !(j.salary_check && j.salary_check.status === "meets")) return false;
   if (skip !== "noAgency" && S.noAgency && j.agency) return false;
-  if (TERMS.length && !matchQuery(j, TERMS)) return false;
+  if (!SEARCH.test(j)) return false;
   return true;
 }
 function prep() {
-  TERMS = parseQuery(S.q);
+  SEARCH = compileSearch(S.q);
   CUT = S.days ? new Date(Date.now() - S.days * 864e5).toISOString().slice(0, 10) : "";
 }
 function sorted(list) {
@@ -690,7 +944,6 @@ function renderPills() {
   const P = [];
   const LN = META.languages || {};
   if (S.saved) P.push(["Saved jobs only", () => { S.saved = false; }]);
-  if (S.q) P.push([`“${S.q}”`, () => { S.q = ""; $("q").value = ""; }]);
   const lab = { region: (v) => v, country: (v) => v, city: (v) => v, fn: (v) => v, sen: (v) => v, emp: (v) => EMP_LABEL[v] || v, work: (v) => WORK_LABEL[v] || v, lang: (v) => "In " + (LN[v] || v) };
   for (const k of ARR_KEYS) for (const v of S[k]) P.push([lab[k](v), () => { S[k] = S[k].filter((x) => x !== v); }]);
   if (!sameSet(S.level, LEVEL_DEFAULT)) P.push([`Visa evidence: ${S.level.length} type${S.level.length === 1 ? "" : "s"}`, () => { S.level = LEVEL_DEFAULT.slice(); }]);
@@ -795,13 +1048,13 @@ function ago(d) {
 }
 function highlight(text) {
   let s = esc(text);
-  const words = TERMS.filter((t) => !t.neg).flatMap((t) => t.alts).filter((w) => w.length > 1);
+  const words = SEARCH.words.filter((w) => w.length > 1);
   for (const w of words) s = s.replace(new RegExp("(" + esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>");
   return s;
 }
 function snippet(j) {
   const d = (j.description || "").replace(/\s+/g, " ");
-  const words = TERMS.filter((t) => !t.neg).flatMap((t) => t.alts);
+  const words = SEARCH.words;
   let i = -1; for (const w of words) { i = d.toLowerCase().indexOf(w); if (i >= 0) break; }
   const start = i > 90 ? i - 90 : 0;
   return (start ? "…" : "") + d.slice(start, start + 320);
@@ -876,7 +1129,22 @@ function renderList() {
   const shown = current.slice(0, S.limit);
   if (!shown.length) {
     const n = activeCount();
-    $("list").innerHTML = DATA.length
+    let relax = "";
+    if (SEARCH.mode === "natural" && DATA.length) {   // suggest which part of the search to drop
+      const parts = SEARCH.chips.map((c) => ({ label: c.label, span: c.span })).concat(SEARCH.nl.keep.filter((k) => !k.neg).map((k) => ({ label: `“${k.text}”`, span: k.text })));
+      const opts = parts.map((p) => {
+        const i = S.q.toLowerCase().indexOf(p.span.toLowerCase());
+        if (i < 0) return null;
+        const q2 = (S.q.slice(0, i) + S.q.slice(i + p.span.length)).replace(/\s+/g, " ").trim();
+        const saveQ = S.q; S.q = q2; const sv = SEARCH; SEARCH = compileSearch(q2);
+        const c = DATA.filter((j) => passes(j)).length; SEARCH = sv; S.q = saveQ;
+        return c ? { ...p, q2, c } : null;
+      }).filter(Boolean).sort((a, b) => b.c - a.c).slice(0, 5);
+      if (opts.length) relax = `<p class="hint">Try without:</p><div class="actions">${opts.map((o) => `<button class="btn sm" type="button" data-relax="${esc(o.q2)}">${esc(o.label)} <span class="hint">${o.c.toLocaleString()} ${o.c === 1 ? "job" : "jobs"}</span></button>`).join("")}</div>`;
+    }
+    $("list").innerHTML = relax && DATA.length
+      ? `<div class="empty"><h3>No jobs match all of that</h3>${relax}</div>`
+      : DATA.length
       ? `<div class="empty"><h3>No jobs match ${n ? "these filters" : "this view"}</h3><p class="hint">${S.saved ? "Save jobs with ☆ Save and they'll appear here." : "Remove a filter, widen the date range, or switch to All jobs."}</p>
          <div class="actions">${n ? '<button class="btn primary" type="button" data-reset="filters">Clear all filters</button>' : ""}${S.tab !== "all" ? '<button class="btn" type="button" data-tab="all">See all jobs</button>' : ""}</div></div>`
       : `<div class="empty"><h3>No jobs yet</h3><p class="hint">The first daily refresh fills this page. Check back after it runs.</p></div>`;
@@ -903,6 +1171,7 @@ function render(opts = {}) {
   renderTabs();
   renderShortcuts();
   renderSections();
+  renderSearchInfo();
   renderPills();
   renderNotice();
   current = sorted(DATA.filter((j) => passes(j)));
@@ -920,6 +1189,7 @@ function resetAll() {
   Object.assign(S, defaults(), keep);
   openDetails.clear();
   $("q").value = "";
+  $("tips").hidden = true;
   closeDrawer();
   document.querySelectorAll(".modal.show").forEach((m) => m.classList.remove("show"));
   history.replaceState(null, "", location.pathname + location.search);
@@ -1000,6 +1270,20 @@ document.addEventListener("click", (e) => {
   if (dchip) { S.days = +dchip.dataset.days; S.limit = PAGE; render(); return; }
   const exp = t.closest("[data-expand]");
   if (exp) { const k = exp.dataset.expand + ":all"; openSections.has(k) ? openSections.delete(k) : openSections.add(k); renderSections(); return; }
+  const rl = t.closest("[data-relax]");
+  if (rl) { S.q = rl.dataset.relax; $("q").value = S.q; S.limit = PAGE; render(); return; }
+  const ex = t.closest("[data-ex]");
+  if (ex) { S.q = ex.dataset.ex; S.literal = false; $("q").value = S.q; $("tips").hidden = true; S.limit = PAGE; render(); return; }
+  const nl = t.closest("[data-nl]");
+  if (nl) {
+    const span = SEARCH.chips[+nl.dataset.nl].span;
+    const i = S.q.toLowerCase().indexOf(span.toLowerCase());
+    if (i >= 0) S.q = (S.q.slice(0, i) + S.q.slice(i + span.length)).replace(/\s+/g, " ").replace(/\b(in|with|and|or)\s*$/i, "").trim();
+    $("q").value = S.q; S.limit = PAGE; render(); return;
+  }
+  if (t.id === "literalOn") { S.literal = true; render(); return; }
+  if (t.id === "literalOff") { S.literal = false; render(); return; }
+  if (t.id === "openTips") { $("tips").hidden = false; $("q").focus(); return; }
   const pill = t.closest("[data-pill]");
   if (pill) { window._pills[+pill.dataset.pill][1](); S.limit = PAGE; render(); return; }
   if (t.closest("#pillsClear") || t.closest("#clearAll") || t.closest('[data-reset="filters"]')) {
@@ -1028,10 +1312,16 @@ document.addEventListener("change", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
-  if (e.key === "Escape") { document.querySelectorAll(".modal.show").forEach((m) => m.classList.remove("show")); closeDrawer(); }
+  if (e.key === "Escape") { document.querySelectorAll(".modal.show").forEach((m) => m.classList.remove("show")); closeDrawer(); $("tips").hidden = true; }
 });
 let qTimer;
-$("q").addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.q = e.target.value.trim(); S.limit = PAGE; render(); }, 200); });
+$("q").addEventListener("input", (e) => {
+  $("tips").hidden = !!e.target.value;
+  clearTimeout(qTimer); qTimer = setTimeout(() => { S.q = e.target.value.trim(); if (!S.q) S.literal = false; S.limit = PAGE; render(); }, 250);
+});
+$("q").addEventListener("focus", (e) => { if (!e.target.value) $("tips").hidden = false; });
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") { $("tips").hidden = true; clearTimeout(qTimer); S.q = e.target.value.trim(); render(); } });
+document.addEventListener("mousedown", (e) => { if (!e.target.closest(".searchbox")) $("tips").hidden = true; });
 $("sort").addEventListener("change", (e) => { S.sort = e.target.value; render(); });
 $("btnMore").addEventListener("click", () => { S.limit += PAGE; renderList(); });
 $("btnSaved").addEventListener("click", () => { S.saved = !S.saved; if (S.saved) S.tab = "all"; S.limit = PAGE; render({ top: true }); });
@@ -1074,6 +1364,7 @@ if ("IntersectionObserver" in window) {
     const r = await fetch("data/jobs.json", { cache: "no-cache" });
     META = await r.json();
     DATA = META.jobs || [];
+    PLACES = null;
   } catch (e) {
     $("list").innerHTML = '<div class="empty"><h3>Couldn\'t load jobs</h3><p class="hint">Refresh the page. If it keeps happening, the daily data file may be missing.</p></div>';
     $("count").textContent = "No data";

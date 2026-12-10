@@ -122,7 +122,9 @@ Filters: *Language*, *English-speaking roles only*, *In EMEA countries where Eng
 
 ## Using the dashboard
 - **Tabs:** All jobs, India, Abroad (visa sponsored) and Remote from India. Each tab shows how many jobs match your current filters.
-- **Search box** (press `/` to jump to it): words are combined; use `"quotes"` for phrases, `-word` to exclude, `a|b` for either.
+- **Search box** (press `/` to jump to it) understands two styles:
+  - **Plain English**: `senior technical recruiter in Dubai with visa sponsorship posted this week`. Places (cities, countries, regions such as Gulf, Europe, EMEA, APAC), visa words, seniority, remote / hybrid / on-site, contract / full-time / internship, dates ("today", "this week", "last 3 days"), language ("english-speaking", "no German required"), recruiting function (sourcing, campus, people analytics, executive search, agency) and "no agencies" / "with salary" are recognised and shown as removable chips; other words are matched as keywords. "Search the exact words instead" turns this off. If nothing matches, the site suggests which part to drop.
+  - **Boolean**: `"talent acquisition" AND (Riyadh OR Dubai) NOT agency`, `title:sourcer OR title:researcher -intern`. Operators AND, OR, NOT, brackets, "quoted phrases", `-word`, and fields `title:` `company:` `city:` `country:` `function:` `lang:`.
 - **Shortcuts:** one click for common views: visa stated or standard, English-speaking roles in non-English EMEA, Gulf & Middle East, posted this week, senior & leadership, recruiting tech & analytics.
 - **Filters panel:** location (region, country, city), visa evidence, language, recruiting function, seniority, job type and work model, date posted, salary and agencies. Every active filter appears as a chip above the results; click × to remove it.
 - **The visa stamp** on each job abroad shows the strength of the evidence (see "How it works" on the site).
