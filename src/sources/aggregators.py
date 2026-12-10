@@ -22,7 +22,8 @@ def adzuna(http, cfg, ctx):
     # that land in other categories (e.g. "Talent Partner" filed under IT).
     queries = [
         {"category": "hr-jobs"},
-        {"what_or": "recruiter recruitment talent hrbp sourcer payroll"},
+        {"what_or": "recruiter recruitment recruiting sourcer resourcing headhunter"},
+        {"what_phrase": "talent acquisition"},
     ]
     out, calls = [], 0
     for cc in countries:
@@ -138,7 +139,8 @@ def reed(http, cfg, ctx):
     if not key:
         return None
     b = cfg["budgets"]
-    terms = ["recruiter", "talent acquisition", "HR business partner", "HR manager", "people partner", "human resources"]
+    terms = ["recruiter", "talent acquisition", "resourcing", "sourcer", "recruitment coordinator", "people analytics",
+             "recruitment consultant", "HR business partner"]
     out, calls = [], 0
     for term in terms:
         for skip in (0, 100):

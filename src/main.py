@@ -18,10 +18,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "sources"))
 
 import classify as C  # noqa: E402
+import language as LANG  # noqa: E402
 import sponsors  # noqa: E402
 import visa  # noqa: E402
 from common import CONFIG, DOCS_DATA, Http, load_json, log, save_json, today_iso  # noqa: E402
-from sources import aggregators, ats, remote_boards, web_search  # noqa: E402
+from sources import aggregators, ats, discovery, remote_boards, web_search  # noqa: E402
 
 SOURCES = [
     ("web_search", web_search.web_search),   # first: discovers careers sites polled below
@@ -33,6 +34,7 @@ SOURCES = [
     ("jobicy", remote_boards.jobicy),
     ("remoteok", remote_boards.remoteok),
     ("arbeitnow", remote_boards.arbeitnow),
+    ("discovery", discovery.probe),          # probes employers seen above + sponsor registers for careers sites
     ("greenhouse", ats.greenhouse),
     ("lever", ats.lever),
     ("ashby", ats.ashby),
@@ -41,9 +43,12 @@ SOURCES = [
     ("recruitee", ats.recruitee),
     ("personio", ats.personio),
     ("workday", ats.workday),
+    ("breezy", ats.breezy),
+    ("oracle", ats.oracle),
 ]
 
 FEED = DOCS_DATA / "jobs.json"
+ATS_SOURCES = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "personio", "workday", "breezy", "oracle"}
 
 
 def _key(*parts) -> str:
@@ -53,8 +58,10 @@ def _key(*parts) -> str:
 
 def build_job(raw: dict, cfg: dict, rules: dict, registry, today: str) -> dict | None:
     title = raw["title"]
-    if not C.is_hr_title(title):
-        return None
+    full_desc = raw.get("description") or ""
+    func = C.ta_function(title, full_desc)
+    if not func:
+        return None  # outside Talent Acquisition / recruiting-tech scope
     country = C.detect_country(raw["location"], raw.get("country_hint"))
     if raw.get("country_hint") == "IN" and country not in ("IN",) and C.india_city(raw["location"] + " " + (raw.get("city_hint") or "")):
         country = "IN"
@@ -94,7 +101,7 @@ def build_job(raw: dict, cfg: dict, rules: dict, registry, today: str) -> dict |
         "sources": [raw["source"]],
         "board": raw.get("board"),
         "posted": raw.get("posted") or today,
-        "function": C.hr_function(title),
+        "function": func,
         "seniority": C.seniority(title),
         "employment_type": C.employment_type(raw),
         "work_model": wm,
@@ -105,6 +112,15 @@ def build_job(raw: dict, cfg: dict, rules: dict, registry, today: str) -> dict |
         "salary_min_annual": visa.annual(smin, per), "salary_max_annual": visa.annual(smax, per),
         "description": (raw.get("description") or "")[: cfg["feed"]["description_chars"]],
     }
+    lg = LANG.language_signals(title + "\n" + full_desc)
+    job.update(
+        lang=lg["lang"],
+        english_workplace=lg["english_workplace"],
+        local_language_required=lg["local_language_required"],
+        english_role=lg["lang"] == "en" and not [l for l in lg["local_language_required"] if l != "en"],
+        region="India" if country == "IN" else LANG.region_of(country),
+        emea_non_english=country in LANG.EMEA_NON_ENGLISH,
+    )
     ev = visa.evaluate(job, raw, rules, registry, today)
     if ev.get("bucket") == "hidden":
         return None
@@ -134,6 +150,18 @@ def merge(existing: dict, new_jobs: list, boards_ok: set, max_age: int, today: s
         existing[j["id"]] = j
     out = {}
     for jid, j in existing.items():
+        if jid not in current_ids:  # re-check older entries against the current scope rules
+            f = C.ta_function(j.get("title", ""), j.get("description", ""))
+            if not f:
+                continue
+            j["function"] = f
+            if "lang" not in j:
+                lg = LANG.language_signals(j.get("title", "") + "\n" + (j.get("description") or ""))
+                j.update(lang=lg["lang"], english_workplace=lg["english_workplace"],
+                         local_language_required=lg["local_language_required"],
+                         english_role=lg["lang"] == "en" and not [l for l in lg["local_language_required"] if l != "en"],
+                         region="India" if j.get("country") == "IN" else LANG.region_of(j.get("country")),
+                         emea_non_english=j.get("country") in LANG.EMEA_NON_ENGLISH)
         if (j.get("posted") or j.get("first_seen") or today) < cutoff:
             continue
         if j.get("board") in boards_ok and jid not in current_ids:
@@ -152,7 +180,7 @@ def run(args) -> int:
     old_feed = load_json(FEED, {}) or {}
     existing = {j["id"]: j for j in old_feed.get("jobs", [])}
     http = Http()
-    ctx = {"first_run": not existing, "companies": companies, "boards": {}}
+    ctx = {"first_run": not existing, "companies": companies, "boards": {}, "feed_jobs": list(existing.values())}
 
     sponsor_meta = {}
     if not args.no_sponsors:
@@ -161,12 +189,13 @@ def run(args) -> int:
 
     health = {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sources": {}}
     raws = []
+    ctx["raws"] = raws
     only = set(args.only.split(",")) if args.only else None
     for name, fn in SOURCES:
         if only and name not in only:
             continue
         t0 = time.time()
-        if name not in ("web_search",) and not ctx.get("_merged"):
+        if name in ATS_SOURCES and not ctx.get("_merged"):
             web_search.merge_discovered(ctx["companies"])  # include careers sites found by web search
             ctx["_merged"] = True
         try:
@@ -221,12 +250,14 @@ def run(args) -> int:
         "count": len(final),
         "counts": counts,
         "levels": {k: v[1] for k, v in visa.LEVELS.items()},
+        "languages": LANG.LANG_NAMES,
         "jobs": final,
     }
     save_json(FEED, feed, compact=True)
     health["boards"] = ctx["boards"]
     health["jooble_by_country"] = ctx.get("jooble", {})
     health["web_search"] = ctx.get("web_search", {})
+    health["discovery"] = ctx.get("discovery", {})
     web_search.record_board_health(ctx["boards"])
     health["discovered_boards"] = len(load_json(web_search.BOARDS, {}) or {})
     health["sponsor_registers"] = sponsor_meta or load_json(sponsors.META, {})

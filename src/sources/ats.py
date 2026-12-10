@@ -279,7 +279,7 @@ def _workday_one(http, base):
     host, tenant, site = m.group(1), m.group(2), m.group(3)
     api = f"https://{host}/wday/cxs/{tenant}/{site}"
     seen, out = set(), []
-    for term in ("human resources", "recruiter", "talent acquisition"):
+    for term in ("recruiter", "talent acquisition", "recruitment", "people analytics"):
         r = http.s.post(f"{api}/jobs", json={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": term},
                         timeout=30, headers={"Content-Type": "application/json", "Accept": "application/json"})
         http.calls += 1
@@ -327,3 +327,82 @@ def personio(http, cfg, ctx):
 
 def workday(http, cfg, ctx):
     return _board_loop("workday", ctx["companies"].get("workday", []), _workday_one, http, cfg, ctx)
+
+
+def _breezy_one(http, slug):
+    data = http.get_json(f"https://{slug}.breezy.hr/json")
+    out = []
+    for r in data if isinstance(data, list) else []:
+        title = r.get("name") or ""
+        if not is_hr_title(title):
+            continue
+        loc = r.get("location") or {}
+        country = loc.get("country") or {}
+        out.append(raw_job(
+            source="breezy",
+            source_id=f"{slug}:{r.get('id')}",
+            title=title,
+            company=(r.get("company") or {}).get("name") or slug.replace("-", " ").title(),
+            location=", ".join(filter(None, [loc.get("city"), (loc.get("state") or {}).get("name") if isinstance(loc.get("state"), dict) else loc.get("state"), country.get("name")])),
+            country_hint=(country.get("id") or "").upper() or None,
+            city_hint=loc.get("city"),
+            url=r.get("url") or f"https://{slug}.breezy.hr/",
+            description=html_to_text(r.get("description")),
+            posted=to_iso_date(r.get("published_date")),
+            employment_type_raw=(r.get("type") or {}).get("name", "") if isinstance(r.get("type"), dict) else str(r.get("type") or ""),
+            remote=True if loc.get("is_remote") else None,
+            ats=True,
+        ))
+    return out
+
+
+def _oracle_one(http, base):
+    """base = https://<host>.oraclecloud.com/<siteNumber>  (Oracle Recruiting Cloud candidate experience)"""
+    m = re.match(r"^https?://([^/]+)/([A-Za-z0-9_]+)$", base)
+    if not m:
+        raise RuntimeError("bad oracle base")
+    host, site = m.group(1), m.group(2)
+    api = f"https://{host}/hcmRestApi/resources/latest"
+    seen, out = set(), []
+    for kw in ("recruiter", "talent acquisition", "recruitment"):
+        d = http.get_json(f"{api}/recruitingCEJobRequisitions",
+                          params={"onlyData": "true", "expand": "requisitionList.secondaryLocations",
+                                  "finder": f'findReqs;siteNumber={site},keyword="{kw}",limit=25,sortBy=POSTING_DATES_DESC'})
+        items = (d.get("items") or [{}])[0].get("requisitionList") or []
+        for r in items:
+            rid, title = str(r.get("Id")), r.get("Title") or ""
+            if rid in seen or not is_hr_title(title):
+                continue
+            seen.add(rid)
+            desc = r.get("ShortDescriptionStr") or ""
+            try:
+                dd = http.get_json(f"{api}/recruitingCEJobRequisitionDetails",
+                                   params={"expand": "all", "onlyData": "true", "finder": f'ById;Id="{rid}",siteNumber={site}'})
+                it = (dd.get("items") or [{}])[0]
+                desc = html_to_text(" ".join(filter(None, [it.get("ExternalDescriptionStr"), it.get("ExternalQualificationsStr"),
+                                                          it.get("ExternalResponsibilitiesStr")]))) or desc
+            except Exception:  # noqa: BLE001
+                pass
+            out.append(raw_job(
+                source="oracle",
+                source_id=f"{base}:{rid}",
+                title=title,
+                company=host.split(".")[0].upper(),
+                location=", ".join(filter(None, [r.get("PrimaryLocation"), r.get("PrimaryLocationCountry")])),
+                country_hint=(r.get("PrimaryLocationCountry") or "").upper()[:2] or None,
+                url=f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{rid}",
+                description=desc,
+                posted=to_iso_date(r.get("PostedDate")),
+                employment_type_raw=r.get("JobSchedule") or r.get("WorkerType") or "",
+                workplace_raw=r.get("WorkplaceType") or "",
+                ats=True,
+            ))
+    return out
+
+
+def breezy(http, cfg, ctx):
+    return _board_loop("breezy", ctx["companies"].get("breezy", []), _breezy_one, http, cfg, ctx)
+
+
+def oracle(http, cfg, ctx):
+    return _board_loop("oracle", ctx["companies"].get("oracle", []), _oracle_one, http, cfg, ctx)

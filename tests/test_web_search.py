@@ -55,12 +55,12 @@ class Resp:
 TAVILY = {"results": [
     {"url": "https://boards.greenhouse.io/careem/jobs/1", "title": "Talent Partner", "content": "visa sponsorship"},
     {"url": "https://emirates.wd3.myworkdayjobs.com/External/job/Dubai/HR-Business-Partner_R1", "title": "HR BP", "content": ""},
-    {"url": "https://careers.gulfbank.com/jobs/hr-manager-123", "title": "HR Manager at Gulf Bank | Careers",
+    {"url": "https://careers.gulfbank.com/jobs/hr-manager-123", "title": "Recruitment Manager at Gulf Bank | Careers",
      "content": "Kuwait. Employment visa provided with accommodation."},
-    {"url": "https://careers.other.com/job/1", "title": "HR Manager at Other", "content": "Must be a Kuwaiti national."},
+    {"url": "https://careers.other.com/job/1", "title": "Payroll Manager at Other", "content": "Visa sponsorship available."},
     {"url": "https://www.linkedin.com/jobs/view/1", "title": "Recruiter at X", "content": "visa sponsorship available"},
 ]}
-WORKDAY_LIST = {"jobPostings": [{"title": "HR Business Partner", "externalPath": "/job/Dubai/HR-Business-Partner_R1",
+WORKDAY_LIST = {"jobPostings": [{"title": "Talent Acquisition Partner", "externalPath": "/job/Dubai/HR-Business-Partner_R1",
                                  "locationsText": "Dubai", "postedOn": "Posted Today"}]}
 WORKDAY_DETAIL = {"jobPostingInfo": {"jobDescription": "<p>Visa sponsorship is available. Relocation package.</p>",
                                      "location": "Dubai", "country": {"descriptor": "United Arab Emirates"}}}
@@ -111,6 +111,11 @@ def test_web_search_end_to_end(tmp_path, monkeypatch):
     real_load = main.load_json
     empty = {"greenhouse": [], "lever": [], "ashby": [], "smartrecruiters": [], "workable": [], "recruitee": [], "personio": [], "workday": []}
     monkeypatch.setattr(main, "load_json", lambda p, d=None: dict(empty) if p.name == "companies.json" else real_load(p, d))
+    monkeypatch.setattr(W, "BOARDS", tmp_path / "boards.json")
+    from sources import discovery
+    monkeypatch.setattr(discovery, "BOARDS", tmp_path / "boards.json")
+    monkeypatch.setattr(discovery, "CACHE", tmp_path / "probe_cache.json")
+    monkeypatch.setattr(discovery, "SPONSOR_DIR", tmp_path / "sponsors")
     main.run(Namespace(no_sponsors=True, force_sponsors=False, only="web_search,greenhouse,workday"))
 
     boards = json.loads((tmp_path / "boards.json").read_text())
@@ -119,12 +124,12 @@ def test_web_search_end_to_end(tmp_path, monkeypatch):
     jobs = {(j["title"], j["company"]): j for j in feed["jobs"]}
     for k, j in jobs.items():
         print(k, j["bucket"], j["sponsor_level"], j["country"], j["sources"])
-    assert jobs[("HR Manager", "Gulf Bank")]["sponsor_level"] == "stated"
-    assert jobs[("HR Manager", "Gulf Bank")]["country"] == "KW"
-    assert ("HR Manager", "Other") not in jobs                     # no sponsorship statement
+    assert jobs[("Recruitment Manager", "Gulf Bank")]["sponsor_level"] == "stated"
+    assert jobs[("Recruitment Manager", "Gulf Bank")]["country"] == "KW"
+    assert ("Payroll Manager", "Other") not in jobs                 # outside TA scope
     assert not any("linkedin" in j["url"] for j in feed["jobs"])  # skipped domain
     assert jobs[("Talent Partner", "Careem")]["sponsor_level"] == "stated"   # discovered board polled same run
-    wd = jobs[("HR Business Partner", "Emirates")]
+    wd = jobs[("Talent Acquisition Partner", "Emirates")]
     assert wd["country"] == "AE" and wd["sponsor_level"] == "stated"
     health = json.loads((tmp_path / "health.json").read_text())
-    assert health["web_search"]["provider"] == "tavily" and health["web_search"]["queries"] == 15
+    assert health["web_search"]["providers"]["tavily"]["queries"] == 15

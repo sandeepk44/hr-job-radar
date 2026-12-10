@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HR Job Radar</title>
-<meta name="description" content="HR, Talent and People jobs in India and visa-sponsored roles abroad.">
+<title>TA Job Radar</title>
+<meta name="description" content="Talent Acquisition, recruiting and recruiting-tech jobs in India and visa-sponsored roles abroad.">
 <style>
 :root{
   --bg:#f6f7f9; --card:#fff; --ink:#18212b; --muted:#5b6673; --line:#e3e7ec; --accent:#0f6e6e; --accent-2:#e6f2f2;
@@ -115,7 +115,7 @@ footer{color:var(--muted);font-size:12px;padding:0 20px 30px;text-align:center}
 </head>
 <body>
 <header>
-  <h1>HR Job Radar</h1>
+  <h1>TA Job Radar</h1>
   <span class="meta" id="meta">Loading…</span>
   <span class="spacer"></span>
   <button id="btnHelp" type="button">How to read this</button>
@@ -130,13 +130,21 @@ footer{color:var(--muted);font-size:12px;padding:0 20px 30px;text-align:center}
     <div class="hint">Words are AND-ed. Use "quotes" for phrases, -word to exclude, a|b for either.</div>
 
     <div id="fCityWrap"><h3>Indian city</h3><div class="chips" id="fCity"></div></div>
+    <div id="fRegionWrap"><h3>Region</h3><div class="chips" id="fRegion"></div></div>
     <div id="fCountryWrap"><h3>Country</h3><div class="chips" id="fCountry"></div></div>
     <div id="fLevelWrap">
       <h3>Sponsorship evidence</h3>
       <div class="checks" id="fLevel"></div>
     </div>
 
-    <h3>HR function</h3><div class="checks" id="fFunction"></div>
+    <h3>Language</h3>
+    <div class="checks">
+      <label><input type="checkbox" id="fEnglish"> English-speaking roles only<span class="c" title="Posting is in English and doesn't require another language">?</span></label>
+      <label><input type="checkbox" id="fEmea"> In EMEA countries where English isn't the first language</label>
+    </div>
+    <div class="chips" id="fLang" style="margin-top:6px"></div>
+
+    <h3>Recruiting function</h3><div class="checks" id="fFunction"></div>
     <h3>Seniority</h3><div class="chips" id="fSeniority"></div>
     <h3>Employment type</h3><div class="chips" id="fEmp"></div>
     <div id="fWorkWrap"><h3>Work model</h3><div class="chips" id="fWork"></div></div>
@@ -222,9 +230,10 @@ footer{color:var(--muted);font-size:12px;padding:0 20px 30px;text-align:center}
 <div class="modal-bg" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="modal">
     <h2 id="helpTitle">How to read this</h2>
-    <p><b>India</b> lists HR, Talent and People roles across Indian cities. <b>Abroad</b> lists on-site or hybrid roles outside India that show some sign the employer will handle the visa or work permit, so you don't have to arrange it yourself. <b>Remote from India</b> lists remote roles that accept candidates in India (no visa needed).</p>
+    <p>Scope: Talent Acquisition and recruiting roles (recruiters, sourcers, executive search, campus, recruiting ops, employer brand, agency/RPO), recruiting-tech and talent/people analytics, and HR roles whose description includes recruitment. <b>India</b> lists these roles across Indian cities. <b>Abroad</b> lists on-site or hybrid roles outside India that show some sign the employer will handle the visa or work permit, so you don't have to arrange it yourself. <b>Remote from India</b> lists remote roles that accept candidates in India (no visa needed).</p>
     <div class="legend" id="legend"></div>
     <p class="hint">Salary checks compare the posted salary with the official 2026 thresholds (UK Skilled Worker, Dutch Highly Skilled Migrant, German EU Blue Card). Since July 2025, the UK generally sponsors HR roles only at manager level and above; officer-level roles rely on a temporary list ending 31 Dec 2026.</p>
+    <p class="hint"><b>Language:</b> each posting's language is detected automatically. "English-speaking role" means the posting is in English and doesn't ask for another language (or says English is the working language). Use the Language filters with the Region filter "Europe (non-English-speaking)" or "Gulf & Middle East" to find English-speaking recruiting jobs in EMEA.</p>
     <p class="hint">"Licensed sponsor" means the company name matches the official register. Large companies have many legal entities, so treat partial matches as a lead, not a guarantee. For roles posted by recruitment agencies, the register status belongs to the agency, not the end employer.</p>
     <div class="actions"><button class="btn" id="helpClose" type="button">Close</button></div>
   </div>
@@ -282,8 +291,8 @@ const SKILLS = ["talent acquisition","recruitment","recruiting","sourcing","bool
 // ---------------------------------------------------------------- state
 let DATA = [], META = {};
 const S = {
-  tab: "india", q: "", city: [], country: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], emp: [], work: [],
-  days: 0, salary: false, salaryOk: false, noAgency: false, hideHidden: true, sort: "new", limit: 40
+  tab: "india", q: "", city: [], region: [], country: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], emp: [], work: [], lang: [],
+  english: false, emea: false, days: 0, salary: false, salaryOk: false, noAgency: false, hideHidden: true, sort: "new", limit: 40
 };
 let saved = new Set(store.get("saved", []));
 let hidden = new Set(store.get("hidden", []));
@@ -300,7 +309,7 @@ function readHash() {
   const arr = (k) => (h.get(k) ? h.get(k).split("~").filter(Boolean) : []);
   if (h.get("tab")) S.tab = h.get("tab");
   S.q = h.get("q") || "";
-  S.city = arr("city"); S.country = arr("country"); S.fn = arr("fn"); S.sen = arr("sen"); S.emp = arr("emp"); S.work = arr("work");
+  S.city = arr("city"); S.region = arr("region"); S.lang = arr("lang"); S.english = h.get("en") === "1"; S.emea = h.get("emea") === "1"; S.country = arr("country"); S.fn = arr("fn"); S.sen = arr("sen"); S.emp = arr("emp"); S.work = arr("work");
   if (h.get("level")) S.level = arr("level");
   S.days = +(h.get("days") || 0); S.salary = h.get("sal") === "1"; S.salaryOk = h.get("salok") === "1"; S.noAgency = h.get("noag") === "1";
   if (h.get("sort")) S.sort = h.get("sort");
@@ -310,7 +319,8 @@ function writeHash() {
   const h = new URLSearchParams();
   h.set("tab", S.tab);
   if (S.q) h.set("q", S.q);
-  for (const [k, v] of [["city", S.city], ["country", S.country], ["fn", S.fn], ["sen", S.sen], ["emp", S.emp], ["work", S.work]]) if (v.length) h.set(k, v.join("~"));
+  if (S.english) h.set("en", "1"); if (S.emea) h.set("emea", "1");
+  for (const [k, v] of [["city", S.city], ["region", S.region], ["lang", S.lang], ["country", S.country], ["fn", S.fn], ["sen", S.sen], ["emp", S.emp], ["work", S.work]]) if (v.length) h.set(k, v.join("~"));
   if (S.level.join() !== LEVEL_DEFAULT.join()) h.set("level", S.level.join("~"));
   if (S.days) h.set("days", S.days);
   if (S.salary) h.set("sal", "1"); if (S.salaryOk) h.set("salok", "1"); if (S.noAgency) h.set("noag", "1");
@@ -421,7 +431,11 @@ function passes(j, terms, skip) {
   if (!inTab(j, S.tab)) return false;
   if (S.hideHidden && S.tab !== "saved" && hidden.has(j.id)) return false;
   if (skip !== "city" && S.city.length && S.tab === "india" && !S.city.includes(j.city || "Other")) return false;
+  if (skip !== "region" && S.region.length && S.tab === "abroad" && !S.region.includes(j.region || "Other")) return false;
   if (skip !== "country" && S.country.length && S.tab === "abroad" && !S.country.includes(j.country_name || "Other")) return false;
+  if (skip !== "lang" && S.lang.length && !S.lang.includes(j.lang || "unknown")) return false;
+  if (S.english && !j.english_role) return false;
+  if (S.emea && !j.emea_non_english) return false;
   if (skip !== "level" && S.tab === "abroad" && !S.level.includes(j.sponsor_level)) return false;
   if (skip !== "fn" && S.fn.length && !S.fn.includes(j.function)) return false;
   if (skip !== "sen" && S.sen.length && !S.sen.includes(j.seniority)) return false;
@@ -470,14 +484,18 @@ function renderFilters() {
   const t = S.tab;
   $("fCityWrap").hidden = t !== "india";
   $("fCountryWrap").hidden = t !== "abroad";
+  $("fRegionWrap").hidden = t !== "abroad";
   $("fLevelWrap").hidden = t !== "abroad";
   $("fWorkWrap").hidden = t === "remote_india";
   if (t === "india") renderChips($("fCity"), "city", facetCounts("city", "city", (j) => j.city || "Other"));
   if (t === "abroad") {
+    renderChips($("fRegion"), "region", facetCounts("region", "region", (j) => j.region || "Other"));
     renderChips($("fCountry"), "country", facetCounts("country_name", "country", (j) => j.country_name || "Other"));
     renderChecks($("fLevel"), "level", facetCounts("sponsor_level", "level"), META.levels || {}, LEVEL_ORDER);
   }
   renderChecks($("fFunction"), "fn", facetCounts("function", "fn"));
+  renderChips($("fLang"), "lang", facetCounts("lang", "lang", (j) => j.lang || "unknown"), META.languages || {});
+  $("fEnglish").checked = S.english; $("fEmea").checked = S.emea;
   renderChips($("fSeniority"), "sen", facetCounts("seniority", "sen"), null, SEN_ORDER);
   renderChips($("fEmp"), "emp", facetCounts("employment_type", "emp"), EMP_LABEL, Object.keys(EMP_LABEL));
   renderChips($("fWork"), "work", facetCounts("work_model", "work"), WORK_LABEL, Object.keys(WORK_LABEL));
@@ -533,6 +551,11 @@ function card(j, terms) {
   const sal = salaryText(j); if (sal) badges.push(`<span class="b">${esc(sal)}</span>`);
   if (j.salary_check) badges.push(`<span class="b ${j.salary_check.status === "meets" ? "ok" : "warn"}" title="${esc(j.salary_check.detail)}">${j.salary_check.status === "meets" ? "Meets visa salary" : "Below visa salary"}</span>`);
   if (j.agency) badges.push('<span class="b warn">Recruitment agency</span>');
+  const LN = META.languages || {};
+  if (j.lang && j.lang !== "en" && j.lang !== "unknown") badges.push(`<span class="b">In ${esc(LN[j.lang] || j.lang)}</span>`);
+  const req = (j.local_language_required || []).filter((l) => l !== "en");
+  if (req.length) badges.push(`<span class="b warn">${esc(req.map((l) => LN[l] || l).join(" + "))} required</span>`);
+  else if (j.emea_non_english && j.english_role) badges.push(`<span class="b ok" title="${j.english_workplace ? "Posting says English is the working language" : "Posting is in English and asks for no other language"}">English-speaking role</span>`);
   if ((j.sources || []).length === 1 && j.sources[0] === "web") badges.push('<span class="b" title="Found by open-web search; details come from the search snippet">Found by web search</span>');
   const where = [j.city, j.bucket === "india" ? "" : j.country_name].filter(Boolean).join(", ") || j.location;
   const open = openDetails.has(j.id);
@@ -683,11 +706,13 @@ $("fDays").addEventListener("change", (e) => { S.days = +e.target.value; render(
 $("fSalary").addEventListener("change", (e) => { S.salary = e.target.checked; render(); });
 $("fSalaryOk").addEventListener("change", (e) => { S.salaryOk = e.target.checked; render(); });
 $("fNoAgency").addEventListener("change", (e) => { S.noAgency = e.target.checked; render(); });
+$("fEnglish").addEventListener("change", (e) => { S.english = e.target.checked; render(); });
+$("fEmea").addEventListener("change", (e) => { S.emea = e.target.checked; render(); });
 $("fHideHidden").addEventListener("change", (e) => { S.hideHidden = e.target.checked; render(); });
 $("sort").addEventListener("change", (e) => { S.sort = e.target.value; render(); });
 $("btnMore").addEventListener("click", () => { S.limit += 40; render(); });
 $("btnReset").addEventListener("click", () => {
-  Object.assign(S, { q: "", city: [], country: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], emp: [], work: [], days: 0, salary: false, salaryOk: false, noAgency: false, limit: 40 });
+  Object.assign(S, { q: "", city: [], region: [], lang: [], english: false, emea: false, country: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], emp: [], work: [], days: 0, salary: false, salaryOk: false, noAgency: false, limit: 40 });
   render();
 });
 $("btnFilters").addEventListener("click", () => $("filters").classList.toggle("open"));
@@ -724,7 +749,7 @@ $("resumeClear").addEventListener("click", () => { $("resumeFile").value = ""; s
     META = await r.json();
     DATA = META.jobs || [];
     const when = META.generated_at ? new Date(META.generated_at) : null;
-    $("meta").textContent = when ? `${DATA.length.toLocaleString()} HR jobs · updated ${when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}` : "No data yet";
+    $("meta").textContent = when ? `${DATA.length.toLocaleString()} recruiting jobs · updated ${when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}` : "No data yet";
   } catch (e) {
     $("meta").textContent = "Couldn't load job data";
   }

@@ -1,45 +1,160 @@
 {
-  "_note": "Open-web search for HR jobs that mention visa / work-permit sponsorship. Needs TAVILY_API_KEY (free, 1,000 credits/month, no card) or SERPER_API_KEY (2,500 free queries, one-time). Queries rotate so the full list is covered every few days. Every careers site found (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, Personio, Workday) is added to data/discovered_boards.json and then checked daily for free.",
-
+  "_note": "Open-web search for HR jobs that mention visa / work-permit sponsorship. Needs TAVILY_API_KEY (free, 1,000 credits/month, no card) or SERPER_API_KEY (2,500 free queries, one-time). Queries rotate so the full list is covered every few days. Every careers site found (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, Personio, Workday) is added to data/discovered_boards.json and then checked daily for free. If both keys are set, both are used each day (each within its own cap). If your Tavily dashboard shows 1 credit per basic search, you can raise tavily to 30/day and its monthly_cap to 900.",
   "queries_per_day": 15,
-  "monthly_cap": {"tavily": 450, "serper": 600},
+  "monthly_cap": {
+    "tavily": 450,
+    "serper": 600
+  },
   "results_per_query": 10,
-  "max_discovered_boards": 400,
-
+  "max_discovered_boards": 1500,
   "roles": [
     "recruiter",
     "talent acquisition",
-    "HR business partner",
-    "HR manager",
-    "people partner",
-    "HR generalist"
+    "talent acquisition partner",
+    "technical recruiter",
+    "sourcer",
+    "recruitment manager",
+    "head of talent acquisition",
+    "people analytics",
+    "talent analytics",
+    "recruiting operations",
+    "executive search"
   ],
-
   "sponsorship_phrases": [
     "\"visa sponsorship\"",
     "\"work permit\" sponsorship",
-    "\"employment visa\""
+    "\"employment visa\"",
+    "\"relocation package\""
   ],
-
   "regions": [
-    "Dubai", "Abu Dhabi", "Saudi Arabia", "Riyadh", "Qatar", "Oman", "Kuwait", "Bahrain",
-    "Singapore", "Malaysia", "Hong Kong", "Japan",
-    "Australia", "New Zealand",
-    "United Kingdom", "Ireland", "Netherlands", "Germany", "Europe",
-    "Canada", "United States",
-    "South Africa", "Kenya", "Nigeria", "Egypt"
+    "Dubai",
+    "Abu Dhabi",
+    "Saudi Arabia",
+    "Riyadh",
+    "Qatar",
+    "Oman",
+    "Kuwait",
+    "Bahrain",
+    "Singapore",
+    "Malaysia",
+    "Hong Kong",
+    "Japan",
+    "Australia",
+    "New Zealand",
+    "United Kingdom",
+    "Ireland",
+    "Canada",
+    "United States",
+    "South Africa",
+    "Kenya",
+    "Nigeria",
+    "Egypt"
   ],
-
   "career_site_domains": [
-    "boards.greenhouse.io", "job-boards.greenhouse.io", "jobs.lever.co", "jobs.ashbyhq.com",
-    "jobs.smartrecruiters.com", "apply.workable.com", "recruitee.com", "jobs.personio.de",
-    "jobs.personio.com", "myworkdayjobs.com"
+    "apply.workable.com",
+    "boards.greenhouse.io",
+    "breezy.hr",
+    "job-boards.greenhouse.io",
+    "jobs.ashbyhq.com",
+    "jobs.lever.co",
+    "jobs.personio.com",
+    "jobs.personio.de",
+    "jobs.smartrecruiters.com",
+    "myworkdayjobs.com",
+    "oraclecloud.com",
+    "recruitee.com"
   ],
-
   "skip_domains": [
-    "linkedin.com", "indeed.com", "glassdoor.com", "naukri.com", "naukrigulf.com", "bayt.com",
-    "gulftalent.com", "monster.com", "ziprecruiter.com", "simplyhired.com", "jooble.org",
-    "adzuna.com", "reed.co.uk", "facebook.com", "instagram.com", "x.com", "twitter.com",
-    "youtube.com", "reddit.com", "quora.com", "medium.com"
-  ]
+    "linkedin.com",
+    "indeed.com",
+    "glassdoor.com",
+    "naukri.com",
+    "naukrigulf.com",
+    "bayt.com",
+    "gulftalent.com",
+    "monster.com",
+    "ziprecruiter.com",
+    "simplyhired.com",
+    "jooble.org",
+    "adzuna.com",
+    "reed.co.uk",
+    "facebook.com",
+    "instagram.com",
+    "x.com",
+    "twitter.com",
+    "youtube.com",
+    "reddit.com",
+    "quora.com",
+    "medium.com"
+  ],
+  "emea_english": {
+    "_note": "English-speaking recruiting roles in EMEA countries where English is not the first language.",
+    "cities": [
+      "Berlin",
+      "Munich",
+      "Hamburg",
+      "Frankfurt",
+      "Amsterdam",
+      "Rotterdam",
+      "Eindhoven",
+      "Brussels",
+      "Luxembourg",
+      "Paris",
+      "Lyon",
+      "Barcelona",
+      "Madrid",
+      "Lisbon",
+      "Porto",
+      "Milan",
+      "Zurich",
+      "Geneva",
+      "Vienna",
+      "Prague",
+      "Warsaw",
+      "Krakow",
+      "Budapest",
+      "Bucharest",
+      "Stockholm",
+      "Copenhagen",
+      "Oslo",
+      "Helsinki",
+      "Tallinn",
+      "Athens",
+      "Istanbul",
+      "Tel Aviv"
+    ],
+    "phrases": [
+      "\"working language is English\"",
+      "\"English-speaking\"",
+      "\"no German required\" OR \"no Dutch required\" OR \"no French required\"",
+      "\"relocation\" \"visa\""
+    ]
+  },
+  "hidden_platforms": {
+    "_note": "Careers platforms with no public job feed; results are kept as web jobs.",
+    "domains": [
+      "successfactors.com",
+      "successfactors.eu",
+      "icims.com",
+      "jobs.jobvite.com",
+      "teamtailor.com",
+      "bamboohr.com",
+      "applytojob.com",
+      "pinpointhq.com",
+      "careers-page.com",
+      "zohorecruit.com",
+      "oraclecloud.com",
+      "taleo.net",
+      "eightfold.ai",
+      "phenompeople.com",
+      "avature.net",
+      "rippling-ats.com",
+      "dover.com",
+      "freshteam.com"
+    ]
+  },
+  "queries_per_day_by_provider": {
+    "tavily": 15,
+    "serper": 20
+  }
 }

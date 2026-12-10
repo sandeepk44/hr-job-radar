@@ -1,17 +1,15 @@
 {
-  "_note": "Edit this file to change what the daily run searches for. Search terms are sent to the APIs; title rules in src/classify.py decide what counts as an HR / Talent / People job.",
+  "_note": "Scope: Talent Acquisition / Recruiting, recruiting-tech and talent/people analytics, and HR roles with recruitment in scope (rules in src/classify.py: ta_function).",
   "max_age_days": 30,
   "search_terms": [
     "recruiter",
     "talent acquisition",
-    "human resources",
-    "HR business partner",
-    "people operations",
-    "HR manager",
-    "HR generalist",
-    "compensation benefits",
-    "learning development",
-    "HR operations"
+    "recruitment",
+    "sourcer",
+    "resourcing",
+    "people analytics",
+    "talent analytics",
+    "recruiting operations"
   ],
   "india": {
     "cities_to_query": [
@@ -60,8 +58,8 @@
   "jooble": {
     "_note": "Jooble serves each country from its own site (in.jooble.org, ae.jooble.org ...). Keys may be valid for one country site only, and some reports say a key has a lifetime limit of ~500 requests; usage is counted in data/jooble_usage.json and stopped at lifetime_cap_per_key. Set JOOBLE_KEYS='in=KEY,ae=KEY,...' or JOOBLE_API_KEY (tried on every site).",
     "terms": [
-      "human resources",
-      "recruiter"
+      "recruiter",
+      "talent acquisition"
     ],
     "calls_per_country_per_day": 2,
     "lifetime_cap_per_key": 480,
@@ -83,6 +81,21 @@
       "ng": "Nigeria",
       "eg": "Egypt",
       "ie": "Ireland"
+    }
+  },
+  "discovery": {
+    "_note": "Careers-site probing: guesses each employer's board name and checks Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters and Breezy directly. Employers seen in job results go first, then the official sponsor registers in this order. register_limit 0 = all names.",
+    "probe_requests_per_day": 2500,
+    "max_discovered_boards": 1500,
+    "registers_in_order": [
+      "nl",
+      "us",
+      "uk"
+    ],
+    "register_limit": {
+      "nl": 0,
+      "us": 20000,
+      "uk": 20000
     }
   }
 }

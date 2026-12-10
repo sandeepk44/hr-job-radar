@@ -6,7 +6,7 @@ from classify import is_hr_title
 
 
 def himalayas(http, cfg, ctx):
-    terms = ["recruiter", "talent acquisition", "human resources", "people operations", "HR business partner"]
+    terms = ["recruiter", "talent acquisition", "sourcer", "recruiting", "people analytics"]
     pages_budget = cfg["budgets"]["himalayas_pages"]
     per_term = max(1, pages_budget // len(terms))
     out, seen = [], set()

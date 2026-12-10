@@ -19,12 +19,12 @@ FIXTURES = {
          "locationRestrictions": [], "description": "<p>Hire great people</p>", "pubDate": EPOCH,
          "applicationLink": "https://himalayas.app/a", "guid": "https://himalayas.app/a",
          "minSalary": 40000, "maxSalary": 60000, "currency": "USD", "salaryPeriod": "annual"},
-        {"title": "HR Generalist", "companyName": "USCo", "employmentType": "Full Time",
+        {"title": "Technical Recruiter", "companyName": "USCo", "employmentType": "Full Time",
          "locationRestrictions": ["United States"], "description": "US only", "pubDate": EPOCH,
          "applicationLink": "https://himalayas.app/b", "guid": "https://himalayas.app/b"},
     ]},
     "remotive.com": {"jobs": [
-        {"id": 1, "url": "https://remotive.com/1", "title": "People Operations Specialist", "company_name": "Globex",
+        {"id": 1, "url": "https://remotive.com/1", "title": "Recruiting Operations Specialist", "company_name": "Globex",
          "job_type": "contract", "publication_date": D0 + "T10:00:00", "candidate_required_location": "APAC",
          "salary": "$50k - $70k", "description": "<p>Remote APAC</p>"},
     ]},
@@ -37,9 +37,9 @@ FIXTURES = {
                      {"id": 6, "position": "Recruiter", "company": "Y", "location": "Worldwide",
                       "url": "https://remoteok.com/6", "date": D0 + "T00:00:00+00:00", "description": "Global"}],
     "arbeitnow.com": {"data": [
-        {"slug": "s1", "company_name": "Berlin GmbH", "title": "HR Business Partner (m/w/d)", "remote": False,
+        {"slug": "s1", "company_name": "Berlin GmbH", "title": "Recruiter (m/w/d)", "remote": False,
          "url": "https://arbeitnow.com/s1", "job_types": ["Full Time"], "location": "Berlin", "created_at": EPOCH,
-         "description": "We offer visa sponsorship and relocation support. Salary EUR 62,000 per year."},
+         "description": "We are looking for a recruiter to join our team in Berlin. You will work with hiring managers on all roles. We offer visa sponsorship and relocation support. Salary EUR 62,000 per year."},
         {"slug": "s2", "company_name": "Koch", "title": "Koch (m/w/d)", "remote": False, "url": "x", "location": "Berlin",
          "created_at": EPOCH, "description": ""},
     ], "links": {"next": None}},
@@ -47,7 +47,7 @@ FIXTURES = {
         {"id": 11, "title": "Recruiting Lead, India", "location": {"name": "Bengaluru, India"},
          "absolute_url": "https://stripe.com/jobs/11", "content": "&lt;p&gt;Lead recruiting in India&lt;/p&gt;",
          "first_published": D0 + "T05:00:00-04:00"},
-        {"id": 12, "title": "HR Business Partner", "location": {"name": "London, UK"},
+        {"id": 12, "title": "Talent Acquisition Partner", "location": {"name": "London, UK"},
          "absolute_url": "https://stripe.com/jobs/12", "content": "&lt;p&gt;Partner with leaders&lt;/p&gt;",
          "first_published": D0 + "T05:00:00-04:00"},
         {"id": 13, "title": "Software Engineer", "location": {"name": "Dublin"}, "absolute_url": "x", "content": ""},
@@ -59,7 +59,7 @@ FIXTURES = {
          "country": "IN", "workplaceType": "onsite"},
     ],
     "api.ashbyhq.com/posting-api/job-board/openai": {"jobs": [
-        {"id": "a1", "title": "People Partner", "location": "Dubai", "isRemote": False, "employmentType": "FullTime",
+        {"id": "a1", "title": "Talent Partner", "location": "Dubai", "isRemote": False, "employmentType": "FullTime",
          "jobUrl": "https://jobs.ashbyhq.com/openai/a1", "descriptionPlain": "Join us in Dubai",
          "publishedAt": D0 + "T00:00:00.000+00:00"},
         {"id": "a2", "title": "Recruiter", "location": "New York, NY", "isRemote": False, "employmentType": "FullTime",
@@ -67,17 +67,17 @@ FIXTURES = {
          "publishedAt": D0 + "T00:00:00.000+00:00"},
     ]},
     "api.adzuna.com": {"results": [
-        {"id": 777, "title": "HR Manager", "description": "HR for plant", "created": D0 + "T03:00:00Z",
+        {"id": 777, "title": "Recruitment Manager", "description": "Hiring for plant", "created": D0 + "T03:00:00Z",
          "redirect_url": "https://adzuna/777", "company": {"display_name": "Tata Steel"},
          "location": {"display_name": "Pune, Maharashtra", "area": ["India", "Maharashtra", "Pune"]},
          "salary_min": 900000, "salary_max": 1200000, "salary_is_predicted": "0", "contract_time": "full_time"},
     ]},
     "jooble.org": {"jobs": [
-        {"id": 31, "title": "HR Manager", "location": "Dubai", "snippet": "Employment visa provided. AED 18,000 per month",
+        {"id": 31, "title": "Recruitment Manager", "location": "Dubai", "snippet": "Employment visa provided. AED 18,000 per month",
          "salary": "AED 15,000 - 18,000 per month", "link": "https://jooble/31", "company": "Gulf Co", "updated": D0 + "T00:00:00"},
     ]},
     "reed.co.uk": {"results": [
-        {"jobId": 41, "employerName": "Stripe Payments UK Ltd", "jobTitle": "HR Business Partner", "locationName": "London",
+        {"jobId": 41, "employerName": "Stripe Payments UK Ltd", "jobTitle": "Talent Acquisition Partner", "locationName": "London",
          "minimumSalary": 60000, "maximumSalary": 70000, "date": date.today().strftime("%d/%m/%Y"),
          "jobDescription": "Partner with leaders", "jobUrl": "https://reed/41"},
     ]},
@@ -123,6 +123,12 @@ def test_end_to_end(tmp_path, monkeypatch):
     for m in (ats, remote_boards, aggregators):
         monkeypatch.setattr(m, "polite_sleep", lambda s: None)
     monkeypatch.setattr(aggregators, "DATA", tmp_path)
+    from sources import discovery, web_search
+    monkeypatch.setattr(discovery, "CACHE", tmp_path / "probe_cache.json")
+    monkeypatch.setattr(discovery, "BOARDS", tmp_path / "boards.json")
+    monkeypatch.setattr(discovery, "SPONSOR_DIR", tmp_path / "sponsors")
+    monkeypatch.setattr(web_search, "BOARDS", tmp_path / "boards.json")
+    monkeypatch.setattr(web_search, "STATE", tmp_path / "ws.json")
     companies = {"greenhouse": ["stripe", "badslug"], "lever": ["razorpay"], "ashby": ["openai"], "smartrecruiters": []}
     real_load = main.load_json
     monkeypatch.setattr(main, "load_json", lambda p, d=None: companies if p.name == "companies.json" else real_load(p, d))
@@ -138,24 +144,29 @@ def test_end_to_end(tmp_path, monkeypatch):
     assert jobs[("Recruiting Lead, India", "Stripe")]["bucket"] == "india"
     assert jobs[("Recruiting Lead, India", "Stripe")]["city"] == "Bengaluru"
     assert jobs[("Talent Acquisition Specialist", "Razorpay")]["city"] == "Gurugram"
-    assert jobs[("HR Manager", "Tata Steel")]["city"] == "Pune"
+    assert jobs[("Recruitment Manager", "Tata Steel")]["city"] == "Pune"
     # remote from India
     assert jobs[("Talent Acquisition Partner", "Acme Remote")]["bucket"] == "remote_india"
-    assert jobs[("People Operations Specialist", "Globex")]["bucket"] == "remote_india"
-    assert jobs[("People Operations Specialist", "Globex")]["employment_type"] == "contract"
-    assert ("HR Generalist", "USCo") not in jobs          # US-only remote hidden
+    assert jobs[("Recruiting Operations Specialist", "Globex")]["bucket"] == "remote_india"
+    assert jobs[("Recruiting Operations Specialist", "Globex")]["employment_type"] == "contract"
+    assert ("Technical Recruiter", "USCo") not in jobs          # US-only remote hidden
     assert ("Senior Full-Cycle Recruiter", "Coco") not in jobs
     # abroad
-    gb = jobs[("HR Business Partner", "Stripe Payments UK Ltd")]
+    gb = jobs[("Talent Acquisition Partner", "Stripe Payments UK Ltd")]
     assert gb["bucket"] == "abroad" and gb["sponsor_level"] == "licensed"
     assert gb["salary_check"]["status"] == "meets"
-    assert jobs[("HR Business Partner", "Stripe")]["sponsor_level"] == "licensed"   # partial-name match
-    de = jobs[("HR Business Partner (m/w/d)", "Berlin GmbH")]
+    assert jobs[("Talent Acquisition Partner", "Stripe")]["sponsor_level"] == "licensed"   # partial-name match
+    de = jobs[("Recruiter (m/w/d)", "Berlin GmbH")]
     assert de["sponsor_level"] == "stated" and de["relocation"]
-    ae = jobs[("HR Manager", "Gulf Co")]
+    ae = jobs[("Recruitment Manager", "Gulf Co")]
     assert ae["sponsor_level"] == "stated" and ae["currency"] == "AED"
-    assert jobs[("People Partner", "Openai")]["sponsor_level"] == "employer_standard"
+    assert jobs[("Talent Partner", "Openai")]["sponsor_level"] == "employer_standard"
     assert jobs[("Recruiter", "Openai")]["sponsor_level"] == "excluded"
+    # language + scope
+    assert jobs[("Recruiter (m/w/d)", "Berlin GmbH")]["lang"] == "en"
+    assert jobs[("Recruiter (m/w/d)", "Berlin GmbH")]["region"] == "Europe (non-English-speaking)"
+    assert jobs[("Recruiter (m/w/d)", "Berlin GmbH")]["emea_non_english"] is True
+    assert all(j["function"] != "Other HR" for j in feed["jobs"])
     # health
     assert health["boards"]["greenhouse:badslug"]["ok"] is False
     assert health["boards"]["greenhouse:stripe"]["ok"] is True
@@ -168,7 +179,7 @@ def test_end_to_end(tmp_path, monkeypatch):
     feed2 = json.loads((tmp_path / "jobs.json").read_text())
     titles = {j["title"] for j in feed2["jobs"]}
     assert "Recruiting Lead, India" not in titles
-    assert "HR Manager" in titles
+    assert "Recruitment Manager" in titles
 
 
 def test_nl_register_parser():

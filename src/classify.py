@@ -12,7 +12,9 @@ import re
 
 _HR_INCLUDE = re.compile(
     r"""(
-      \brecruit | \brecrut | \breclut | \bwerving\b | \btalent\b | \bsourc(er|ing\ (specialist|partner|lead|manager))
+      \brecruit | \brecrut | \breclut | \bwerving\b | \btalent\b | \bsourc(er|ing\ (specialist|partner|lead|manager|engineer))
+    | \bresourc(ing|er)\b | \bcandidate\ (experience|care)\b | \bworkforce\ analytics\b | \bhiring\ (coordinator|partner|specialist|lead)\b
+    | \bpersonal(beschaffung|gewinnung)\b | \bselecci[oó]n\b
     | \bheadhunt | \bexecutive\ search\b | \bcampus\ (hiring|relations) | \bstaffing\ (specialist|coordinator|manager|consultant|partner)
     | \bhr\b | \bhrbp\b | \bhris\b | \bhrms\b | \bhrd\b | \bhuman\ resources?\b | \bhuman\ capital\b | \bpersonnel\b
     | \bpeople\ (partner|operations|ops|team|business|experience|analytics|programs?|lead|manager|director|generalist
@@ -63,33 +65,61 @@ def is_hr_title(title: str) -> bool:
 
 
 # --------------------------------------------------------------------------
-# HR function & seniority
+# Talent Acquisition scope & function
 # --------------------------------------------------------------------------
+# Scope: recruiting / talent acquisition roles, recruiting-tech & talent/people analytics,
+# and HR roles whose description shows recruitment responsibility.
 
-FUNCTIONS = [
-    ("Talent Acquisition & Recruiting",
-     r"\brecruit|\brecrut|\breclut|\bwerving|talent acquisition|talent partner|\bsourc(er|ing)\b|headhunt|executive search|\bcampus\b|\bstaffing\b|\bhiring\b|talent scout"),
-    ("HR Tech & People Analytics",
-     r"hris|hrms|people analytics|hr analytics|workday|successfactors|hr system|hr technology|hr tech|hr data|people systems"),
-    ("Compensation, Benefits & Payroll",
-     r"compensation|benefit|total reward|payroll|entgelt|lohn|reward"),
-    ("Learning & Org Development",
-     r"learning|l&d|training|organi[sz]ational (development|effectiveness)|talent management|leadership development|personalentwicklung|capability|\bod\b"),
-    ("Employee Relations, Engagement & DEI",
-     r"employee relations|engagement|employee experience|culture|diversity|inclusion|\bdei\b|wellbeing|employer brand|industrial relations|labou?r relations"),
-    ("HR Business Partner / Generalist",
-     r"hrbp|business partner|generalist|people partner|personalreferent|hr[- ]adviseur|hr advis|hr manager|people manager|head of (hr|people)|chief people|chro|director.*(hr|human|people)"),
-    ("People / HR Operations",
-     r"operations|\bops\b|coordinator|administrator|assistant|executive|onboarding|shared services|personnel|personalsachbearbeiter|hr services|hr specialist|hr officer"),
+_NOISE_PREFIX = re.compile(r"^\W*(now\s+|urgently\s+)?(recruiting|hiring|we('re| are)\s+(recruiting|hiring))(\s+now)?\s*[:!\-–|]+\s*", re.I)
+
+TA_FUNCTIONS = [
+    ("Talent / People Analytics & Recruiting Tech",
+     r"\b(talent|recruit\w*|people|workforce|hr|hiring|ta)\s+(analytics|intelligence|insights|data|science|reporting)\b"
+     r"|\b(talent|recruiting|recruitment|sourcing)\s+engineer|\b(recruiting|recruitment|talent|ta|hiring)\s+(systems?|technology|tech|tools|platforms?|automation)\b"
+     r"|\bats\b|applicant tracking|\bpeople analyst|\bhr data analyst|\bworkday recruiting|\bgreenhouse (admin|administrator)"),
+    ("Agency / RPO Recruitment",
+     r"recruitment consultant|recruiting consultant|\brpo\b|\bresourcer\b|delivery consultant|recruitment (account|business) manager|360 recruit|\bpersonalberater"),
+    ("Executive Search & Leadership Hiring",
+     r"executive search|headhunt|leadership hiring|executive (recruit|talent)|search (consultant|associate|researcher)|\bresearch(er)? associate.*search"),
+    ("Campus & Early Careers",
+     r"\bcampus\b|university (recruit|relations|hiring)|early (careers?|talent)|graduate (recruit|hiring|talent)|emerging talent|intern(ship)? recruit"),
+    ("Sourcing & Talent Research",
+     r"\bsourc(er|ing)\b|talent (research|mapping|scout)|market mapping|resourcing specialist"),
+    ("Recruiting Operations & Coordination",
+     r"recruit\w* (coordinator|operations|ops|administrator|assistant|scheduler)|talent acquisition (coordinator|operations|ops|assistant|administrator)"
+     r"|\bta (operations|ops|coordinator)\b|interview (coordinator|scheduler)|hiring coordinator|candidate (experience|care)"),
+    ("Employer Brand & Talent Attraction",
+     r"employer brand|talent attraction|recruitment marketing|talent marketing|recruiting marketing"),
+    ("Recruiter / Talent Acquisition",
+     r"\brecruit|\brecrut|\breclut|\bwerving|talent acquisition|talent advis|talent partner|\bresourcing\b|personalbeschaffung|personalgewinnung"
+     r"|\btalent (lead|manager|specialist|consultant|director|head|business partner)\b|\bhead of talent\b|\bhiring (partner|specialist|lead)\b|\bselecci[oó]n\b"),
 ]
-_FUNCTIONS = [(name, re.compile(rx, re.I)) for name, rx in FUNCTIONS]
+_TA_FUNCTIONS = [(n, re.compile(rx, re.I)) for n, rx in TA_FUNCTIONS]
+_PRODUCT_ENG = re.compile(r"\b(software|backend|back[- ]end|front[- ]?end|full[- ]?stack|mobile|ios|android|site reliability|platform|qa|test)\s+(engineer|developer)", re.I)
+_NOT_TA = re.compile(r"talent (management|development|review|programs?)\b(?!.*(acquisition|recruit))|\bpatient recruit|clinical trial", re.I)
+_TA_DUTIES = re.compile(r"\brecruit\w*|talent acquisition|\bsourcing\b|\bhiring\b|\binterview(s|ing)?\b|headhunt|\bselection process|job (postings?|adverts?)|\bcandidates?\b", re.I)
 
 
-def hr_function(title: str) -> str:
-    for name, rx in _FUNCTIONS:
-        if rx.search(title):
-            return name
-    return "HR General"
+def ta_function(title: str, description: str = "") -> str | None:
+    """Return the TA sub-function, or None if the job is out of scope."""
+    t = _NOISE_PREFIX.sub("", _HR_NOISE.sub(" ", title or "")).strip()
+    if not t or _HR_EXCLUDE.search(t):
+        return None
+    if _PRODUCT_ENG.search(t) and not re.search(r"\b(talent|recruiting|recruitment|sourcing) engineer", t, re.I):
+        return None  # e.g. "Software Engineer, Recruiting Platform" builds software; not a recruiting role
+    if not _NOT_TA.search(t):
+        for name, rx in _TA_FUNCTIONS:
+            if rx.search(t):
+                if name == "Talent / People Analytics & Recruiting Tech" or not (_TECH_TITLE.search(t) and not _TECH_OK.search(t)):
+                    return name
+    # HR roles with recruitment in scope (needs evidence in the description)
+    if is_hr_title(t) and len(_TA_DUTIES.findall(description or "")) >= 3:
+        return "HR with Recruitment Scope"
+    return None
+
+
+def hr_function(title: str, description: str = "") -> str:  # backwards compatible name
+    return ta_function(title, description) or "Other HR"
 
 
 _SEN = [

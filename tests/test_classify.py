@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -25,17 +26,59 @@ def test_non_hr_titles_excluded():
 
 
 def test_function_and_seniority():
-    assert C.hr_function("Senior Technical Recruiter") == "Talent Acquisition & Recruiting"
-    assert C.hr_function("HRBP") == "HR Business Partner / Generalist"
-    assert C.hr_function("Compensation Analyst") == "Compensation, Benefits & Payroll"
-    assert C.hr_function("HRIS Analyst") == "HR Tech & People Analytics"
-    assert C.hr_function("Director of Human Resources") != "Talent Acquisition & Recruiting"
-    assert C.hr_function("Sourcer, APAC") == "Talent Acquisition & Recruiting"
+    assert C.ta_function("Senior Technical Recruiter") == "Recruiter / Talent Acquisition"
+    assert C.ta_function("People Analytics Lead") == "Talent / People Analytics & Recruiting Tech"
+    assert C.ta_function("Talent Engineer") == "Talent / People Analytics & Recruiting Tech"
+    assert C.ta_function("Sourcer, APAC") == "Sourcing & Talent Research"
+    assert C.ta_function("Recruiting Coordinator") == "Recruiting Operations & Coordination"
+    assert C.ta_function("Campus Recruiter") == "Campus & Early Careers"
+    assert C.ta_function("Executive Search Researcher") == "Executive Search & Leadership Hiring"
+    assert C.ta_function("Recruitment Consultant") == "Agency / RPO Recruitment"
+    assert C.ta_function("Employer Branding Manager") == "Employer Brand & Talent Attraction"
+    assert C.ta_function("HR Business Partner") is None
+    assert C.ta_function("HR Business Partner", "Own recruitment, sourcing and interviews for all hiring") == "HR with Recruitment Scope"
+    assert C.ta_function("Compensation Analyst") is None
+    assert C.ta_function("Talent Management Partner") is None
+    assert C.ta_function("Recruiting now: Care Assistant") is None
+    assert C.ta_function("Software Engineer, Recruiting Platform") is None
     assert C.seniority("Head of Talent") == "Director+"
     assert C.seniority("HR Manager") == "Manager"
     assert C.seniority("Sr. Recruiter") == "Senior"
     assert C.seniority("HR Intern") == "Intern"
     assert C.seniority("Recruiter") == "Mid"
+
+
+def test_language():
+    import language as L
+    r = L.language_signals("Join our international team in Amsterdam. Our working language is English and no Dutch is required. You will own recruitment.")
+    assert r["lang"] == "en" and r["english_workplace"] and r["local_language_required"] == []
+    assert L.language_signals("Fluent German and English required for our recruiter in Berlin with the team.")["local_language_required"] == ["de"]
+    assert L.detect("Wir suchen eine/n Recruiter (m/w/d) für unser Team in München. Sie sind verantwortlich für die Personalgewinnung.") == "de"
+    assert L.detect("Wij zoeken een recruiter voor ons team in Utrecht. Je bent verantwoordelijk voor de werving van collega's.") == "nl"
+    assert L.region_of("DE") == "Europe (non-English-speaking)" and L.region_of("AE") == "Gulf & Middle East"
+
+
+def test_discovery_slugs_and_probe(tmp_path, monkeypatch):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "sources"))
+    from sources import discovery as D
+    assert D.slug_candidates("Booking.com B.V.") == ["bookingcom", "booking-com", "booking"]
+    assert D.slug_candidates("Adyen N.V.") == ["adyen"]
+
+    class H:
+        def get_json(self, url, params=None, timeout=None, **kw):
+            if url == "https://boards-api.greenhouse.io/v1/boards/adyen":
+                return {"name": "Adyen"}
+            if url == "https://apply.workable.com/api/v1/widget/accounts/acmegulf":
+                return {"name": "Some Other Company"}   # name mismatch -> rejected
+            raise Exception("404")
+    monkeypatch.setattr(D, "CACHE", tmp_path / "c.json")
+    monkeypatch.setattr(D, "BOARDS", tmp_path / "b.json")
+    ctx = {"raws": [{"company": "Adyen N.V."}, {"company": "Acme Gulf"}, {"company": "Hays Recruitment"}], "feed_jobs": []}
+    D.probe(H(), {"discovery": {"registers_in_order": []}}, ctx)
+    boards = json.loads((tmp_path / "b.json").read_text())
+    assert list(boards) == ["greenhouse:adyen"]
+    cache = json.loads((tmp_path / "c.json").read_text())
+    assert "hays recruitment" not in cache and cache["acme gulf"]["hit"] is None
 
 
 def test_location():

@@ -14,7 +14,7 @@ from datetime import date
 from urllib.parse import urlparse, parse_qs
 
 from common import CONFIG, DATA, load_json, log, raw_job, save_json, polite_sleep, today_iso
-from classify import is_hr_title, sponsorship_clause, detect_country
+from classify import detect_country, ta_function
 
 STATE = DATA / "web_search_state.json"
 BOARDS = DATA / "discovered_boards.json"
@@ -29,7 +29,9 @@ _PATTERNS = [
     ("workable", re.compile(r"^https?://apply\.workable\.com/([A-Za-z0-9_-]+)")),
     ("recruitee", re.compile(r"^https?://([A-Za-z0-9-]+)\.recruitee\.com")),
     ("personio", re.compile(r"^https?://([A-Za-z0-9-]+)\.jobs\.personio\.(?:de|com)")),
+    ("breezy", re.compile(r"^https?://([A-Za-z0-9-]+)\.breezy\.hr")),
 ]
+_ORACLE = re.compile(r"^https?://([A-Za-z0-9.-]+\.oraclecloud\.com)/hcmUI/CandidateExperience/[a-z]{2}(?:-[A-Z]{2})?/sites/([A-Za-z0-9_]+)")
 _WORKDAY = re.compile(r"^https?://([A-Za-z0-9-]+\.wd\d+\.myworkdayjobs\.com)/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)")
 _BAD_SLUGS = {"jobs", "embed", "api", "v1", "search", "en", "www", "careers", "job", "apply", "j", "o", "p"}
 
@@ -41,6 +43,9 @@ def board_from_url(url: str):
     m = _WORKDAY.match(url)
     if m:
         return "workday", f"https://{m.group(1)}/{m.group(2)}"
+    m = _ORACLE.match(url)
+    if m:
+        return "oracle", f"https://{m.group(1)}/{m.group(2)}"
     if "greenhouse.io/embed/job_app" in url:
         q = parse_qs(urlparse(url).query)
         if q.get("for"):
@@ -55,16 +60,29 @@ def board_from_url(url: str):
 # --------------------------------------------------------------------------- query plan
 
 def build_queries(wcfg):
-    sites = wcfg["career_site_domains"]
-    a = [{"q": f"{p} {r}", "sites": sites} for r in wcfg["roles"] for p in wcfg["sponsorship_phrases"]]
+    """Four interleaved query sets:
+      A careers platforms with job APIs  x  roles x sponsorship phrases  -> discovers boards
+      B open web: roles x regions with visa wording                       -> sponsor-friendly jobs
+      C EMEA (non-English-speaking): roles x cities x English wording     -> English-speaking roles
+      D careers platforms without APIs (SuccessFactors, iCIMS, Taleo...)  -> hidden postings
+    """
+    roles = wcfg["roles"]
+    a = [{"q": f"{p} {r}", "sites": wcfg["career_site_domains"]} for r in roles for p in wcfg["sponsorship_phrases"]]
     b = [{"q": f"{r} {reg} \"visa sponsorship\" OR \"employment visa\" OR \"visa provided\"", "sites": None}
-         for reg in wcfg["regions"] for r in wcfg["roles"]]
-    out = []
-    for i in range(max(len(a), len(b))):  # interleave career-site and open-web queries
-        if i < len(b):
-            out.append(b[i])
-        if i < len(a):
-            out.append(a[i])
+         for reg in wcfg["regions"] for r in roles]
+    em = wcfg.get("emea_english", {})
+    c = [{"q": f"{r} {city} {ph}", "sites": None}
+         for i, city in enumerate(em.get("cities", [])) for j, r in enumerate(roles)
+         for ph in [em.get("phrases", ["English"])[(i + j) % max(1, len(em.get("phrases", [1])))]]]
+    hid = wcfg.get("hidden_platforms", {}).get("domains", [])
+    d = [{"q": f"\"{r}\"", "sites": [dom]} for dom in hid for r in roles[:6]]
+    sets = [b, a, c, d]
+    out, i = [], 0
+    while any(i < len(x) for x in sets):
+        for x in sets:
+            if i < len(x):
+                out.append(x[i])
+        i += 1
     return out
 
 
@@ -136,80 +154,82 @@ def _skip(url, skip):
 
 def web_search(http, cfg, ctx):
     wcfg = load_json(CONFIG / "web_search.json", {})
-    tkey, skey = os.getenv("TAVILY_API_KEY"), os.getenv("SERPER_API_KEY")
-    if not wcfg or not (tkey or skey):
+    providers = [(name, os.getenv(env), fn) for name, env, fn in
+                 (("tavily", "TAVILY_API_KEY", _tavily), ("serper", "SERPER_API_KEY", _serper)) if os.getenv(env)]
+    if not wcfg or not providers:
         return None
-    provider, key, fn = ("tavily", tkey, _tavily) if tkey else ("serper", skey, _serper)
 
     state = load_json(STATE, {})
     month = date.today().strftime("%Y-%m")
     if state.get("month") != month:
-        state["month"], state["used_this_month"] = month, 0
-    cap = wcfg.get("monthly_cap", {}).get(provider, 450)
-    per_day = min(wcfg.get("queries_per_day", 15), max(0, cap - state.get("used_this_month", 0)))
-    report = {"provider": provider, "queries": 0, "results": 0, "new_boards": [], "web_jobs": 0,
-              "used_this_month": state.get("used_this_month", 0), "monthly_cap": cap}
-    ctx["web_search"] = report
-    if per_day <= 0:
-        report["note"] = "monthly cap reached"
-        save_json(STATE, state)
-        return []
-
+        state["month"], state["used"] = month, {}
+    state.setdefault("used", {})
     boards = load_json(BOARDS, {})
-    queries = todays_slice(build_queries(wcfg), per_day, state)
+    all_queries = build_queries(wcfg)
+    report = {"providers": {}, "queries": 0, "results": 0, "new_boards": [], "web_jobs": 0,
+              "query_cycle_length": len(all_queries)}
+    ctx["web_search"] = report
     out, seen_urls = [], set()
     n = wcfg.get("results_per_query", 10)
-    for q in queries:
-        try:
-            results = fn(http, key, q, q["sites"], wcfg["skip_domains"], n)
-        except Exception as e:  # noqa: BLE001
-            report.setdefault("errors", []).append(str(e)[:120])
-            log.warning("web search %s: %s", provider, e)
-            if "401" in str(e) or "403" in str(e) or "432" in str(e):
-                break
-            continue
-        finally:
-            state["used_this_month"] = state.get("used_this_month", 0) + 1
-            report["queries"] += 1
-        report["results"] += len(results)
-        for r in results:
-            url = r.get("url") or ""
-            if not url or url in seen_urls:
-                continue
-            seen_urls.add(url)
-            b = board_from_url(url)
-            if b:
-                kind, slug = b
-                bid = f"{kind}:{slug}"
-                if bid not in boards and len(boards) < wcfg.get("max_discovered_boards", 400):
-                    boards[bid] = {"kind": kind, "slug": slug, "found": today_iso(), "via": q["q"][:80], "fails": 0}
-                    report["new_boards"].append(bid)
-                continue  # the board fetcher reads the full posting
-            if _skip(url, wcfg["skip_domains"]):
-                continue
-            title, company = clean_title(r.get("title"))
-            snippet = r.get("snippet") or ""
-            if not is_hr_title(title):
-                continue
-            if sponsorship_clause(title + "\n" + snippet)["clause"] != "offered":
-                continue
-            region_hint = next((reg for reg in wcfg["regions"] if reg.lower() in q["q"].lower()), "")
-            text_country = detect_country(title + " " + snippet)   # the result's own words win
-            out.append(raw_job(
-                source="web",
-                source_id=url,
-                title=title,
-                company=company or _domain_company(url),
-                location="" if text_country else region_hint,
-                country_hint=text_country or detect_country(region_hint),
-                url=url,
-                description=snippet,
-                posted=(r.get("date") or "")[:10] if re.match(r"\d{4}-\d{2}-\d{2}", r.get("date") or "") else None,
-            ))
-            report["web_jobs"] += 1
-        polite_sleep(1.0)
 
-    report["used_this_month"] = state["used_this_month"]
+    for provider, key, fn in providers:
+        cap = wcfg.get("monthly_cap", {}).get(provider, 450)
+        used = state["used"].get(provider, 0)
+        per_day = min(wcfg.get("queries_per_day_by_provider", {}).get(provider, wcfg.get("queries_per_day", 15)),
+                      max(0, cap - used))
+        pr = {"queries": 0, "used_this_month": used, "monthly_cap": cap}
+        report["providers"][provider] = pr
+        for q in todays_slice(all_queries, per_day, state):
+            try:
+                results = fn(http, key, q, q["sites"], wcfg["skip_domains"], n)
+            except Exception as e:  # noqa: BLE001
+                pr.setdefault("errors", []).append(str(e)[:120])
+                log.warning("web search %s: %s", provider, e)
+                if any(code in str(e) for code in ("401", "403", "432", "429")):
+                    break
+                continue
+            finally:
+                state["used"][provider] = state["used"].get(provider, 0) + 1
+                pr["queries"] += 1
+                report["queries"] += 1
+            report["results"] += len(results)
+            for r in results:
+                url = r.get("url") or ""
+                if not url or url in seen_urls:
+                    continue
+                seen_urls.add(url)
+                b = board_from_url(url)
+                if b:
+                    kind, slug = b
+                    bid = f"{kind}:{slug}"
+                    if bid not in boards and len(boards) < wcfg.get("max_discovered_boards", 1500):
+                        boards[bid] = {"kind": kind, "slug": slug, "found": today_iso(), "via": q["q"][:80], "fails": 0}
+                        report["new_boards"].append(bid)
+                    continue  # the board fetcher reads the full posting
+                if _skip(url, wcfg["skip_domains"]):
+                    continue
+                title, company = clean_title(r.get("title"))
+                snippet = r.get("snippet") or ""
+                if not ta_function(title, snippet):
+                    continue  # keep every recruiting / TA result; sponsorship is judged later like any job
+                region_hint = next((reg for reg in wcfg["regions"] + wcfg.get("emea_english", {}).get("cities", [])
+                                    if reg.lower() in q["q"].lower()), "")
+                text_country = detect_country(title + " " + snippet)   # the result's own words win
+                out.append(raw_job(
+                    source="web",
+                    source_id=url,
+                    title=title,
+                    company=company or _domain_company(url),
+                    location="" if text_country else region_hint,
+                    country_hint=text_country or detect_country(region_hint),
+                    url=url,
+                    description=snippet,
+                    posted=(r.get("date") or "")[:10] if re.match(r"\d{4}-\d{2}-\d{2}", r.get("date") or "") else None,
+                ))
+                report["web_jobs"] += 1
+            polite_sleep(1.0)
+        pr["used_this_month"] = state["used"].get(provider, 0)
+
     save_json(STATE, state)
     save_json(BOARDS, boards)
     return out

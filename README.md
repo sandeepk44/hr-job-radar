@@ -1,6 +1,9 @@
-# HR Job Radar
+# TA Job Radar
 
-A free, self-updating job board for **HR, Talent Acquisition, People and Recruiting roles**:
+A free, self-updating job board for **Talent Acquisition and recruiting roles**:
+recruiters, sourcers, executive search, campus / early careers, recruiting operations, employer brand,
+agency / RPO recruitment, **recruiting-tech and talent / people analytics** (Talent Engineer, Recruiting Systems,
+People Analytics), and **HR roles whose description includes recruitment**.
 
 - **India**: jobs across Indian cities, with a filter for each city.
 - **Abroad, visa sponsored**: on-site or hybrid roles outside India that show evidence the *employer* will handle the visa or work permit.
@@ -20,7 +23,10 @@ GitHub Actions (daily, free)
    │              + company careers sites (Greenhouse, Lever, Ashby, SmartRecruiters, Workday,
    │                Workable, Recruitee, Personio)
    │              + open-web search for "visa sponsorship" HR jobs (Tavily or Serper)
-   ├─ keep HR / Talent / People titles only (rules in src/classify.py)
+   ├─ careers-site discovery: probes employers seen in results + official sponsor registers
+   │     for Greenhouse / Lever / Ashby / Workable / Recruitee / SmartRecruiters / Breezy boards
+   ├─ keep Talent Acquisition / recruiting-tech roles only (src/classify.py → ta_function)
+   ├─ detect posting language + "English is the working language" / "German required" etc.
    ├─ classify: city, country, function, seniority, employment type, work model
    ├─ sponsorship evidence:
    │     posting text ("visa sponsorship available" / "no sponsorship")
@@ -99,6 +105,21 @@ From then on it runs every morning automatically. Share the URL with friends.
 
 ---
 
+## Finding jobs that aren't on job boards
+Many recruiting jobs are posted only on a company's own careers site and are barely indexed by Google. The tool reaches them three ways:
+1. **Careers-site probing** (`src/sources/discovery.py`, no quota): for every employer seen in job results, and every company on the official sponsor registers (Dutch IND first, then US H-1B filers and UK licensed sponsors), it checks whether the company has a Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters or Breezy board. Found boards are saved in `data/discovered_boards.json` and read in full every day. About 2,500 checks a day; results are cached in `data/probe_cache.json`.
+2. **Web search discovery** (Tavily and/or Serper): rotating searches across careers platforms (with visa wording), the open web by region, English-speaking roles in EMEA cities, and careers platforms with no public feed (SuccessFactors, iCIMS, Taleo, Jobvite, Teamtailor and others). Workday and Oracle Cloud careers sites found this way are read directly.
+3. **Direct careers-site readers** for Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Oracle Cloud, Workable, Recruitee, Personio and Breezy.
+
+Jobs that are never published (filled by referral or private search) can't be found by any tool.
+
+## Language and English-speaking roles
+Every posting gets a detected language (English, German, Dutch, French, Spanish, Arabic, …) and two signals:
+- **English-speaking role**: the posting is in English and doesn't require another language, or says English is the working language;
+- **X required**: the posting asks for fluent German / Dutch / Arabic / etc.
+
+Filters: *Language*, *English-speaking roles only*, *In EMEA countries where English isn't the first language*, and *Region* (Europe non-English-speaking, Gulf & Middle East, Africa, Asia-Pacific, Australia & NZ, North America, UK & Ireland).
+
 ## Using the dashboard
 - **Keywords**: words are AND-ed; `"talent acquisition"` for phrases, `-intern` to exclude, `hrbp|people partner` for either.
 - **Filters**: city (India), country and sponsorship evidence (Abroad), HR function, seniority, employment type, work model, posting date, salary shown, salary meets visa threshold, hide agencies.
@@ -108,7 +129,7 @@ From then on it runs every morning automatically. Share the URL with friends.
 - **Export CSV** downloads the current filtered list.
 
 ## Customising
-- `config/search.json`: search terms, Indian cities and Gulf/other locations queried, daily call budgets.
+- `config/search.json`: search terms, countries queried, daily call budgets, and the `discovery` section (probe budget, which sponsor registers to probe and how many names).
 - `config/companies.json`: company career boards to watch. After each run, `docs/data/health.json` lists boards that failed (wrong slug), so fix or remove them there. To find a slug, open the company's jobs page: `boards.greenhouse.io/<slug>`, `jobs.lever.co/<slug>`, `jobs.ashbyhq.com/<slug>`.
 - `config/visa_rules.json`: thresholds. **Update every January** (Germany's 2027 figures are already included; the Netherlands publishes in December).
 - `src/classify.py`: which titles count as HR, and the sponsorship phrases.
