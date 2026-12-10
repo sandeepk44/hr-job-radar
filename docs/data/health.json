@@ -1,28 +1,32 @@
 {
-  "run_at": "2026-12-10T07:49:33+00:00",
+  "run_at": "2026-12-10T08:47:20+00:00",
   "sources": {
+    "web_search": {
+      "ok": true,
+      "fetched": 2,
+      "seconds": 31.2
+    },
     "adzuna": {
       "ok": true,
-      "fetched": 1600,
-      "seconds": 45.5,
-      "kept": 499
+      "fetched": 2752,
+      "seconds": 80.7,
+      "kept": 660
     },
     "jooble": {
       "ok": true,
-      "fetched": 266,
-      "seconds": 28.9,
-      "kept": 105
+      "fetched": 0,
+      "seconds": 31.1
     },
     "reed": {
       "ok": true,
       "fetched": 1200,
-      "seconds": 9.1,
+      "seconds": 10.1,
       "kept": 1064
     },
     "himalayas": {
       "ok": true,
       "fetched": 299,
-      "seconds": 16.7,
+      "seconds": 17.4,
       "kept": 20
     },
     "remotive": {
@@ -33,43 +37,68 @@
     "jobicy": {
       "ok": true,
       "fetched": 49,
-      "seconds": 0.3
+      "seconds": 0.5
     },
     "remoteok": {
       "ok": true,
       "fetched": 3,
-      "seconds": 0.7,
+      "seconds": 1.0,
       "kept": 1
     },
     "arbeitnow": {
       "ok": true,
-      "fetched": 156,
-      "seconds": 17.2,
-      "kept": 149
+      "fetched": 157,
+      "seconds": 22.6,
+      "kept": 150
     },
     "greenhouse": {
       "ok": true,
-      "fetched": 180,
-      "seconds": 32.2,
-      "kept": 137
+      "fetched": 293,
+      "seconds": 55.2,
+      "kept": 238
     },
     "lever": {
       "ok": true,
-      "fetched": 20,
-      "seconds": 9.7,
-      "kept": 20
+      "fetched": 24,
+      "seconds": 23.9,
+      "kept": 22
     },
     "ashby": {
       "ok": true,
-      "fetched": 63,
-      "seconds": 10.8,
-      "kept": 62
+      "fetched": 88,
+      "seconds": 21.3,
+      "kept": 84
     },
     "smartrecruiters": {
       "ok": true,
-      "fetched": 37,
-      "seconds": 16.7,
-      "kept": 33
+      "fetched": 134,
+      "seconds": 59.3,
+      "kept": 130
+    },
+    "workable": {
+      "ok": true,
+      "fetched": 3,
+      "seconds": 2.5,
+      "kept": 3
+    },
+    "recruitee": {
+      "ok": true,
+      "fetched": 0,
+      "seconds": 1.4
+    },
+    "personio": {
+      "ok": true,
+      "fetched": 0,
+      "seconds": 0.0
+    },
+    "workday": {
+      "ok": true,
+      "fetched": 12,
+      "seconds": 70.3,
+      "kept": 9
+    },
+    "web": {
+      "kept": 2
     }
   },
   "boards": {
@@ -107,7 +136,7 @@
     },
     "greenhouse:datadog": {
       "ok": true,
-      "hr_jobs": 27
+      "hr_jobs": 26
     },
     "greenhouse:mongodb": {
       "ok": true,
@@ -149,25 +178,9 @@
       "ok": true,
       "hr_jobs": 6
     },
-    "greenhouse:postman": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/postman/jobs?content=true"
-    },
-    "greenhouse:browserstack": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/browserstack/jobs?content=true"
-    },
-    "greenhouse:phonepe": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/phonepe/jobs?content=true"
-    },
     "greenhouse:remotecom": {
       "ok": true,
       "hr_jobs": 0
-    },
-    "greenhouse:hubspot": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/hubspot/jobs?content=true"
     },
     "greenhouse:samsara": {
       "ok": true,
@@ -177,17 +190,101 @@
       "ok": true,
       "hr_jobs": 5
     },
-    "greenhouse:grammarly": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/grammarly/jobs?content=true"
+    "greenhouse:careem": {
+      "ok": true,
+      "hr_jobs": 0
     },
-    "greenhouse:canva": {
+    "greenhouse:andela": {
       "ok": false,
-      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/canva/jobs?content=true"
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/andela/jobs?content=true"
     },
-    "lever:razorpay": {
+    "greenhouse:airwallex": {
       "ok": false,
-      "error": "404 Client Error: Not Found for url: https://api.lever.co/v0/postings/razorpay?mode=json"
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/airwallex/jobs?content=true"
+    },
+    "greenhouse:anduril": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/anduril/jobs?content=true"
+    },
+    "greenhouse:wise": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:sustainabletalent": {
+      "ok": true,
+      "hr_jobs": 9
+    },
+    "greenhouse:gusto": {
+      "ok": true,
+      "hr_jobs": 13
+    },
+    "greenhouse:kettle": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "greenhouse:fanaticsfbg": {
+      "ok": true,
+      "hr_jobs": 4
+    },
+    "greenhouse:accenturefederalservices": {
+      "ok": true,
+      "hr_jobs": 13
+    },
+    "greenhouse:thesciongroupllc": {
+      "ok": true,
+      "hr_jobs": 6
+    },
+    "greenhouse:world4822stri986des": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "greenhouse:verkada": {
+      "ok": true,
+      "hr_jobs": 23
+    },
+    "greenhouse:orenda": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "greenhouse:endeavourinspiredinfrastructure": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "greenhouse:eikontherapeutics": {
+      "ok": true,
+      "hr_jobs": 5
+    },
+    "greenhouse:nationalpublicradioinc": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:wppmedia": {
+      "ok": true,
+      "hr_jobs": 6
+    },
+    "greenhouse:datacor": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "greenhouse:engine": {
+      "ok": true,
+      "hr_jobs": 4
+    },
+    "greenhouse:digitalassetcorp": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "greenhouse:link": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "greenhouse:anthropic": {
+      "ok": true,
+      "hr_jobs": 17
+    },
+    "greenhouse:stratolaunch-huntsville": {
+      "ok": true,
+      "hr_jobs": 1
     },
     "lever:cred": {
       "ok": true,
@@ -209,13 +306,33 @@
       "ok": true,
       "hr_jobs": 11
     },
-    "lever:atlan": {
+    "lever:kitopi": {
       "ok": false,
-      "error": "404 Client Error: Not Found for url: https://api.lever.co/v0/postings/atlan?mode=json"
+      "error": "404 Client Error: Not Found for url: https://api.lever.co/v0/postings/kitopi?mode=json"
     },
-    "lever:plaid": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://api.lever.co/v0/postings/plaid?mode=json"
+    "lever:binance": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "lever:ethena": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "lever:cologix": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "lever:mojave-energy-systems": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "lever:apolloresearch": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "lever:lyrahealth": {
+      "ok": true,
+      "hr_jobs": 2
     },
     "ashby:openai": {
       "ok": true,
@@ -253,9 +370,49 @@
       "ok": true,
       "hr_jobs": 1
     },
-    "ashby:rippling": {
+    "ashby:ThinkingMachines": {
+      "ok": true,
+      "hr_jobs": 4
+    },
+    "ashby:wispr-flow": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "ashby:odysseyml": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:evenup": {
       "ok": false,
-      "error": "404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/rippling?includeCompensation=true"
+      "error": "404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/evenup?includeCompensation=true"
+    },
+    "ashby:securebio": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:render": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "ashby:parloa": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:remanence": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:harmattan-ai": {
+      "ok": true,
+      "hr_jobs": 12
+    },
+    "ashby:cartesia": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "ashby:clickup": {
+      "ok": true,
+      "hr_jobs": 1
     },
     "smartrecruiters:Visa": {
       "ok": true,
@@ -263,7 +420,7 @@
     },
     "smartrecruiters:BoschGroup": {
       "ok": true,
-      "hr_jobs": 31
+      "hr_jobs": 30
     },
     "smartrecruiters:ServiceNow": {
       "ok": true,
@@ -276,30 +433,270 @@
     "smartrecruiters:Equinix": {
       "ok": true,
       "hr_jobs": 0
+    },
+    "smartrecruiters:Canva": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "smartrecruiters:DeliveryHero": {
+      "ok": true,
+      "hr_jobs": 43
+    },
+    "smartrecruiters:Talabat": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "smartrecruiters:Atlassian": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "smartrecruiters:NBCUniversal3": {
+      "ok": true,
+      "hr_jobs": 15
+    },
+    "smartrecruiters:InformaGroupPlc": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "smartrecruiters:Bertelsmann-Jobs": {
+      "ok": true,
+      "hr_jobs": 37
+    },
+    "workable:sigmausjobs": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "workable:caddi": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "recruitee:support": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://support.recruitee.com/api/offers/"
+    },
+    "workday:https://workiva.wd503.myworkdayjobs.com/careers": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "workday:https://visa.wd5.myworkdayjobs.com/Visa": {
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='visa.wd5.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/visa/Visa/jobs (Caused by ResponseError('too many 429"
+    },
+    "workday:https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers": {
+      "ok": true,
+      "hr_jobs": 9
+    },
+    "workday:https://hntb.wd5.myworkdayjobs.com/HNTB_Careers": {
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='hntb.wd5.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/hntb/HNTB_Careers/jobs (Caused by ResponseError('too "
+    },
+    "workday:https://ag.wd3.myworkdayjobs.com/Airbus": {
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='ag.wd3.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/ag/Airbus/jobs (Caused by ResponseError('too many 429 e"
     }
   },
+  "jooble_by_country": {
+    "in": {
+      "host": "in.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 1,
+      "error": "403 Client Error: Forbidden for url: https://in.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "ae": {
+      "host": "ae.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 2,
+      "error": "403 Client Error: Forbidden for url: https://ae.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "sa": {
+      "host": "sa.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 3,
+      "error": "403 Client Error: Forbidden for url: https://sa.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "qa": {
+      "host": "qa.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 4,
+      "error": "403 Client Error: Forbidden for url: https://qa.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "om": {
+      "host": "om.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 5,
+      "error": "HTTPSConnectionPool(host='om.jooble.org', port=443): Max retries exceeded with url: /api/1e237cd8-d40d-41e3-aeec-1e6e404"
+    },
+    "kw": {
+      "host": "kw.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 6,
+      "error": "403 Client Error: Forbidden for url: https://kw.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "bh": {
+      "host": "bh.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 7,
+      "error": "403 Client Error: Forbidden for url: https://bh.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "sg": {
+      "host": "sg.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 8,
+      "error": "403 Client Error: Forbidden for url: https://sg.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "my": {
+      "host": "my.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 9,
+      "error": "403 Client Error: Forbidden for url: https://my.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "hk": {
+      "host": "hk.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 10,
+      "error": "403 Client Error: Forbidden for url: https://hk.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "au": {
+      "host": "au.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 11,
+      "error": "403 Client Error: Forbidden for url: https://au.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "nz": {
+      "host": "nz.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 12,
+      "error": "403 Client Error: Forbidden for url: https://nz.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "za": {
+      "host": "za.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 13,
+      "error": "403 Client Error: Forbidden for url: https://za.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "ke": {
+      "host": "ke.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 14,
+      "error": "HTTPSConnectionPool(host='ke.jooble.org', port=443): Max retries exceeded with url: /api/1e237cd8-d40d-41e3-aeec-1e6e404"
+    },
+    "ng": {
+      "host": "ng.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 15,
+      "error": "403 Client Error: Forbidden for url: https://ng.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "eg": {
+      "host": "eg.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 16,
+      "error": "403 Client Error: Forbidden for url: https://eg.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    },
+    "ie": {
+      "host": "ie.jooble.org",
+      "calls": 0,
+      "jobs": 0,
+      "key_used_total": 17,
+      "error": "403 Client Error: Forbidden for url: https://ie.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+    }
+  },
+  "web_search": {
+    "provider": "tavily",
+    "queries": 15,
+    "results": 149,
+    "new_boards": [
+      "ashby:ThinkingMachines",
+      "lever:ethena",
+      "workday:https://workiva.wd503.myworkdayjobs.com/careers",
+      "workday:https://visa.wd5.myworkdayjobs.com/Visa",
+      "greenhouse:sustainabletalent",
+      "greenhouse:gusto",
+      "greenhouse:gitlab",
+      "greenhouse:kettle",
+      "greenhouse:fanaticsfbg",
+      "ashby:wispr-flow",
+      "greenhouse:accenturefederalservices",
+      "smartrecruiters:NBCUniversal3",
+      "ashby:odysseyml",
+      "lever:cologix",
+      "greenhouse:thesciongroupllc",
+      "greenhouse:world4822stri986des",
+      "ashby:evenup",
+      "lever:mojave-energy-systems",
+      "smartrecruiters:InformaGroupPlc",
+      "smartrecruiters:Wise",
+      "recruitee:support",
+      "greenhouse:verkada",
+      "workday:https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers",
+      "workday:https://hntb.wd5.myworkdayjobs.com/HNTB_Careers",
+      "ashby:securebio",
+      "ashby:render",
+      "greenhouse:orenda",
+      "greenhouse:endeavourinspiredinfrastructure",
+      "greenhouse:eikontherapeutics",
+      "greenhouse:nationalpublicradioinc",
+      "greenhouse:wppmedia",
+      "greenhouse:datacor",
+      "greenhouse:engine",
+      "greenhouse:digitalassetcorp",
+      "ashby:parloa",
+      "ashby:remanence",
+      "workable:sigmausjobs",
+      "ashby:harmattan-ai",
+      "lever:apolloresearch",
+      "lever:lyrahealth",
+      "greenhouse:link",
+      "workable:caddi",
+      "workday:https://ag.wd3.myworkdayjobs.com/Airbus",
+      "ashby:cartesia",
+      "greenhouse:anthropic",
+      "ashby:clickup",
+      "smartrecruiters:Bertelsmann-Jobs",
+      "greenhouse:stratolaunch-huntsville"
+    ],
+    "web_jobs": 2,
+    "used_this_month": 15,
+    "monthly_cap": 450
+  },
+  "discovered_boards": 48,
   "sponsor_registers": {
     "uk": {
       "updated": "2026-12-10T07:49:31",
       "count": 126958,
       "ok": true
     },
-    "nl": {
-      "updated": "2026-12-10T07:49:33",
-      "count": 13121,
-      "ok": true
-    },
     "us": {
       "ok": false,
-      "error": "no H-1B export URL worked (set US_H1B_CSV_URLS or add data/sponsors/manual/us_*.csv)",
-      "last_attempt": "2026-12-10T07:49:33"
+      "error": "no DOL LCA file could be read (set repo variable US_H1B_URLS to the xlsx link, or add data/sponsors/manual/us_*.csv)",
+      "last_attempt": "2026-12-10T08:47:20"
+    },
+    "nl": {
+      "updated": "2026-12-10T08:47:19",
+      "count": 12975,
+      "ok": true
     }
   },
-  "http_calls": 229,
-  "new_today": 1345,
+  "http_calls": 432,
+  "new_today": 1688,
   "counts": {
-    "india": 103,
-    "abroad": 1235,
-    "remote_india": 7
+    "india": 102,
+    "abroad": 1575,
+    "remote_india": 11
   }
 }
