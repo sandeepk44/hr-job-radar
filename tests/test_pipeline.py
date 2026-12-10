@@ -122,6 +122,7 @@ def test_end_to_end(tmp_path, monkeypatch):
     from sources import ats, remote_boards, aggregators
     for m in (ats, remote_boards, aggregators):
         monkeypatch.setattr(m, "polite_sleep", lambda s: None)
+    monkeypatch.setattr(aggregators, "DATA", tmp_path)
     companies = {"greenhouse": ["stripe", "badslug"], "lever": ["razorpay"], "ashby": ["openai"], "smartrecruiters": []}
     real_load = main.load_json
     monkeypatch.setattr(main, "load_json", lambda p, d=None: companies if p.name == "companies.json" else real_load(p, d))
@@ -158,6 +159,8 @@ def test_end_to_end(tmp_path, monkeypatch):
     # health
     assert health["boards"]["greenhouse:badslug"]["ok"] is False
     assert health["boards"]["greenhouse:stripe"]["ok"] is True
+    assert health["jooble_by_country"]["ae"]["host"] == "ae.jooble.org"
+    assert json.loads((tmp_path / "jooble_usage.json").read_text())
 
     # second run: a closed board job disappears, others persist
     FIXTURES["boards-api.greenhouse.io/v1/boards/stripe"]["jobs"] = FIXTURES["boards-api.greenhouse.io/v1/boards/stripe"]["jobs"][1:]
@@ -166,3 +169,31 @@ def test_end_to_end(tmp_path, monkeypatch):
     titles = {j["title"] for j in feed2["jobs"]}
     assert "Recruiting Lead, India" not in titles
     assert "HR Manager" in titles
+
+
+def test_nl_register_parser():
+    html = "<table><tr><th>Organisation</th><th>KvK number</th></tr>" + "".join(
+        f"<tr><td>Company {i} B.V.</td><td>{10000000 + i}</td></tr>" for i in range(1200)) + "</table>"
+
+    class H:
+        def get_text(self, url, timeout=60):
+            return html
+    names = sponsors._fetch_nl(H())
+    assert "Company 5 B.V." in names and not any(n.isdigit() for n in names)
+
+
+def test_us_lca_parser(monkeypatch):
+    import io
+    from openpyxl import Workbook
+    wb = Workbook(); ws = wb.active
+    ws.append(["CASE_NUMBER", "CASE_STATUS", "VISA_CLASS", "EMPLOYER_NAME"])
+    ws.append(["1", "Certified", "H-1B", "Stripe, Inc."])
+    ws.append(["2", "Denied", "H-1B", "Nope LLC"])
+    ws.append(["3", "Certified", "E-3 Australian", "Aussie Co"])
+    buf = io.BytesIO(); wb.save(buf)
+    monkeypatch.setenv("US_H1B_URLS", "https://x/LCA_Disclosure_Data_FY2026_Q4.xlsx")
+
+    class H:
+        def get_bytes(self, url, timeout=120):
+            return buf.getvalue()
+    assert sponsors._fetch_us(H()) == {"Stripe, Inc."}

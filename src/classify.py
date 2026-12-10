@@ -68,7 +68,7 @@ def is_hr_title(title: str) -> bool:
 
 FUNCTIONS = [
     ("Talent Acquisition & Recruiting",
-     r"recruit|recrut|reclut|werving|talent acquisition|talent partner|sourc|headhunt|executive search|campus|staffing|hiring|talent scout"),
+     r"\brecruit|\brecrut|\breclut|\bwerving|talent acquisition|talent partner|\bsourc(er|ing)\b|headhunt|executive search|\bcampus\b|\bstaffing\b|\bhiring\b|talent scout"),
     ("HR Tech & People Analytics",
      r"hris|hrms|people analytics|hr analytics|workday|successfactors|hr system|hr technology|hr tech|hr data|people systems"),
     ("Compensation, Benefits & Payroll",
@@ -158,7 +158,7 @@ COUNTRY_ALIASES = {
     "CA": ["canada", "toronto", "vancouver", "montreal", "montréal", "ottawa", "calgary"],
     "AU": ["australia", "sydney", "melbourne", "brisbane", "perth"],
     "SG": ["singapore"],
-    "AE": ["united arab emirates", "uae", "dubai", "abu dhabi", "sharjah"],
+    "AE": ["united arab emirates", "uae", "u.a.e", "dubai", "abu dhabi", "sharjah", "ajman", "ras al khaimah", "fujairah", "difc", "jebel ali"],
     "SA": ["saudi arabia", "ksa", "riyadh", "jeddah", "dammam", "khobar"],
     "QA": ["qatar", "doha"],
     "OM": ["oman", "muscat"],
@@ -173,7 +173,16 @@ COUNTRY_ALIASES = {
     "JP": ["japan", "tokyo"],
     "PH": ["philippines", "manila"],
     "MY": ["malaysia", "kuala lumpur"],
-    "NZ": ["new zealand", "auckland"],
+    "NZ": ["new zealand", "auckland", "wellington", "christchurch"],
+    "HK": ["hong kong", "kowloon"],
+    "ZA": ["south africa", "johannesburg", "cape town", "durban", "pretoria", "sandton"],
+    "KE": ["kenya", "nairobi"],
+    "NG": ["nigeria", "lagos", "abuja"],
+    "EG": ["egypt", "cairo"],
+    "MA": ["morocco", "casablanca"],
+    "TR": ["turkey", "türkiye", "istanbul"],
+    "AT": ["austria", "vienna", "wien"],
+    "BE": ["belgium", "brussels", "antwerp"],
 }
 _COUNTRY_RX = [
     (code, re.compile(r"(?<![\w.])(" + "|".join(re.escape(a) for a in aliases) + r")(?![\w])", re.I))

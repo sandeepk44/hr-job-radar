@@ -1,8 +1,9 @@
-"""Official sponsor registers: download (weekly), normalise employer names, match.
+"""Official sponsor registers: download (weekly; US monthly), normalise employer names, match.
 
   uk  - Home Office Register of licensed sponsors: workers (CSV, Skilled Worker route)
   nl  - IND Public Register of recognised sponsors, regular labour & highly skilled migrants
-  us  - USCIS H-1B Employer Data Hub annual export (employers that filed H-1B petitions)
+  us  - US Dept of Labor LCA disclosure data: employers with certified H-1B applications
+        (the USCIS H-1B Employer Data Hub went offline in 2025-26)
 
 Manual override: drop a CSV/TXT whose first column is the employer name into
 data/sponsors/manual/ named uk_*.csv, nl_*.csv or us_*.csv - it is merged in.
@@ -29,13 +30,33 @@ NL_PAGE = "https://ind.nl/en/public-register-recognised-sponsors/public-register
 NL_PDF = "https://ind.nl/en/Documents/Public_Register_Regular_Labour_and_Highly_Skilled_Migrants.pdf"
 
 
-def _us_urls():
-    env = os.getenv("US_H1B_CSV_URLS")
+DOL_PAGE = "https://www.dol.gov/agencies/eta/foreign-labor/performance"
+REFRESH_DAYS_BY_KEY = {"us": 30}   # US files are large and quarterly
+
+
+def _us_urls(http):
+    """Latest DOL LCA (H-1B) disclosure xlsx links, newest first. Override with US_H1B_URLS."""
+    env = os.getenv("US_H1B_URLS") or os.getenv("US_H1B_CSV_URLS")
     if env:
         return [u.strip() for u in env.split(",") if u.strip()]
-    y = date.today().year
-    return [f"https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-{yr}.csv"
-            for yr in (y, y - 1, y - 2)]
+    urls = []
+    try:
+        page = http.get_text(DOL_PAGE)
+        for href in re.findall(r'href="([^"]*LCA_Disclosure_Data_FY\d{4}_Q\d[^"]*\.xlsx)"', page, re.I):
+            urls.append(href if href.startswith("http") else "https://www.dol.gov" + href)
+    except Exception as e:  # noqa: BLE001
+        log.info("DOL page: %s", e)
+    if not urls:  # guess recent file names in both folder layouts
+        y = date.today().year + (1 if date.today().month >= 10 else 0)
+        for fy in (y, y - 1):
+            for q in (4, 3, 2, 1):
+                base = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/"
+                urls += [f"{base}FY{fy % 100}Q{q}/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx",
+                         f"{base}LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"]
+    def key(u):
+        m = re.search(r"FY(\d{4})_Q(\d)", u)
+        return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    return sorted(dict.fromkeys(urls), key=key, reverse=True)
 
 
 # --------------------------------------------------------------------------
@@ -89,16 +110,22 @@ def _fetch_uk(http):
 
 def _fetch_nl(http):
     names = set()
+
+    def pick(cells):
+        # the row holds the organisation name and its 8-digit KvK number, in either order
+        for c in cells:
+            c = c.strip()
+            if c and not re.fullmatch(r"[\d\s.]+", c) and len(c) > 1:
+                return c
+        return None
+
     try:
         from bs4 import BeautifulSoup
-        html = http.get_text(NL_PAGE)
-        soup = BeautifulSoup(html, "html.parser")
+        soup = BeautifulSoup(http.get_text(NL_PAGE), "html.parser")
         for tr in soup.select("table tr"):
-            tds = tr.find_all("td")
-            if tds:
-                n = tds[0].get_text(" ", strip=True)
-                if n:
-                    names.add(n)
+            n = pick([c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])])
+            if n and n.lower() not in ("organisation", "organization", "name", "kvk number", "kvk"):
+                names.add(n)
     except Exception as e:  # noqa: BLE001
         log.warning("IND html failed (%s), trying PDF", e)
     if len(names) < 1000:
@@ -106,28 +133,54 @@ def _fetch_nl(http):
         reader = PdfReader(io.BytesIO(http.get_bytes(NL_PDF)))
         for page in reader.pages:
             for line in (page.extract_text() or "").splitlines():
-                m = re.match(r"^(.*?\S)\s+(\d{8})\s*$", line.strip())
+                line = line.strip()
+                m = re.match(r"^(.*?\S)\s+(\d{8})$", line) or re.match(r"^(\d{8})\s+(.*\S)$", line)
                 if m:
-                    names.add(m.group(1))
+                    n = pick([m.group(1), m.group(2)])
+                    if n:
+                        names.add(n)
+    if len(names) < 1000:
+        raise RuntimeError(f"IND register parse found only {len(names)} names")
     return names
 
 
 def _fetch_us(http):
-    for url in _us_urls():
+    from openpyxl import load_workbook
+    tried = []
+    names = set()
+    for url in _us_urls(http)[:6]:
+        if len(tried) >= 2 and names:
+            break
         try:
-            text = http.get_bytes(url, timeout=180).decode("utf-8-sig", errors="replace")
+            data = http.get_bytes(url, timeout=600)
         except Exception as e:  # noqa: BLE001
-            log.info("H-1B export %s: %s", url, e)
+            log.info("LCA file %s: %s", url, e)
             continue
-        reader = csv.DictReader(io.StringIO(text))
-        cols = reader.fieldnames or []
-        name_col = next((c for c in cols if "employer" in c.lower()), None)
-        if not name_col:
+        tried.append(url)
+        wb = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+        ws = wb.worksheets[0]
+        rows = ws.iter_rows(values_only=True)
+        header = [str(h or "").strip().upper() for h in next(rows)]
+        try:
+            i_name = header.index("EMPLOYER_NAME")
+        except ValueError:
             continue
-        names = {row[name_col] for row in reader if row.get(name_col)}
-        if names:
-            return names
-    raise RuntimeError("no H-1B export URL worked (set US_H1B_CSV_URLS or add data/sponsors/manual/us_*.csv)")
+        i_status = header.index("CASE_STATUS") if "CASE_STATUS" in header else None
+        i_visa = header.index("VISA_CLASS") if "VISA_CLASS" in header else None
+        for r in rows:
+            if i_status is not None and not str(r[i_status] or "").lower().startswith("certified"):
+                continue
+            if i_visa is not None and "H-1B" not in str(r[i_visa] or "").upper():
+                continue
+            if r[i_name]:
+                names.add(str(r[i_name]))
+        wb.close()
+        del data
+        log.info("LCA %s -> %d employers so far", url.rsplit("/", 1)[-1], len(names))
+    if not names:
+        raise RuntimeError("no DOL LCA file could be read (set repo variable US_H1B_URLS to the xlsx link, "
+                           "or add data/sponsors/manual/us_*.csv)")
+    return names
 
 
 FETCHERS = {"uk": _fetch_uk, "nl": _fetch_nl, "us": _fetch_us}
@@ -147,7 +200,7 @@ def refresh(http, force=False):
     for key, fn in FETCHERS.items():
         info = meta.get(key, {})
         last = info.get("updated")
-        fresh = last and (datetime.utcnow() - datetime.fromisoformat(last)).days < REFRESH_DAYS
+        fresh = last and (datetime.utcnow() - datetime.fromisoformat(last)).days < REFRESH_DAYS_BY_KEY.get(key, REFRESH_DAYS)
         if fresh and not force and (SPONSOR_DIR / f"{key}.txt.gz").exists():
             continue
         try:

@@ -86,6 +86,8 @@ mark{background:#fff1a8;padding:0 1px;border-radius:2px}
 .details .desc{white-space:pre-line;max-height:320px;overflow:auto;color:#33404d;background:#fafbfc;border-radius:8px;padding:10px}
 .details .kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;margin-bottom:10px}
 .details .kv div:nth-child(odd){color:var(--muted)}
+.notice{background:#fff8e6;border:1px solid #f0d9a0;border-radius:var(--radius);padding:10px 14px;margin-bottom:10px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.notice .spacer{flex:1}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
 .more{display:block;margin:14px auto}
 .modal-bg{position:fixed;inset:0;background:rgba(10,20,25,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -183,6 +185,7 @@ footer{color:var(--muted);font-size:12px;padding:0 20px 30px;text-align:center}
       <button class="btn" id="btnShare" type="button" title="Copy a link to this filtered view">Copy link</button>
       <button class="btn" id="btnCsv" type="button">Export CSV</button>
     </div>
+    <div id="notice"></div>
     <div id="list"></div>
     <button class="btn more" id="btnMore" type="button" hidden>Show more</button>
   </main>
@@ -487,7 +490,8 @@ function renderTabs() {
     if (j.bucket === "abroad" && !LEVEL_DEFAULT.includes(j.sponsor_level)) continue;
     c[j.bucket] = (c[j.bucket] || 0) + 1;
   }
-  $("tabs").innerHTML = TABS.map((t) => `<button type="button" class="tab ${S.tab === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}<span class="n">${(c[t.id] || 0).toLocaleString()}</span></button>`).join("");
+  const abroadAll = DATA.filter((j) => j.bucket === "abroad" && j.sponsor_level !== "excluded" && !(S.hideHidden && hidden.has(j.id))).length;
+  $("tabs").innerHTML = TABS.map((t) => `<button type="button" class="tab ${S.tab === t.id ? "active" : ""}" data-tab="${t.id}" ${t.id === "abroad" ? `title="${(c.abroad || 0)} with sponsorship evidence, ${abroadAll} abroad in total"` : ""}>${t.label}<span class="n">${(c[t.id] || 0).toLocaleString()}${t.id === "abroad" && abroadAll > (c.abroad || 0) ? ` / ${abroadAll.toLocaleString()}` : ""}</span></button>`).join("");
 }
 
 // ---------------------------------------------------------------- render list
@@ -575,6 +579,16 @@ function render() {
   const shown = current.slice(0, S.limit);
   $("list").innerHTML = shown.length ? shown.map((j) => card(j, terms)).join("") :
     `<div class="empty">${DATA.length ? "No jobs match these filters. Try removing a filter or keyword." : "No jobs yet. The first daily run fills this page."}</div>`;
+  // Abroad: say how many jobs are filtered out for lack of sponsorship evidence
+  let note = "";
+  if (S.tab === "abroad") {
+    const weak = ["unverified", "relocation"];
+    const hiddenWeak = DATA.filter((j) => weak.includes(j.sponsor_level) && !S.level.includes(j.sponsor_level) && passes(j, terms, "level")).length;
+    const showingWeak = weak.some((k) => S.level.includes(k));
+    if (hiddenWeak) note = `<div class="notice"><span><b>${hiddenWeak.toLocaleString()} more jobs abroad</b> match your filters but show no sponsorship evidence (the posting doesn't mention visas and the employer isn't on an official sponsor list).</span><span class="spacer"></span><button class="btn small" id="showWeak" type="button">Show them too</button></div>`;
+    else if (showingWeak) note = `<div class="notice"><span>Including jobs <b>without sponsorship evidence</b>. For these you may need to ask the employer about visa support, or arrange it yourself.</span><span class="spacer"></span><button class="btn small" id="hideWeak" type="button">Evidence only</button></div>`;
+  }
+  $("notice").innerHTML = note;
   $("btnMore").hidden = current.length <= S.limit;
   $("btnMore").textContent = `Show more (${(current.length - S.limit).toLocaleString()} left)`;
 }
@@ -641,6 +655,8 @@ document.addEventListener("click", (e) => {
   if (tab) { S.tab = tab.dataset.tab; S.limit = 40; render(); window.scrollTo({ top: 0 }); return; }
   const chip = e.target.closest(".chip[data-key]");
   if (chip) { toggleIn(S[chip.dataset.key], chip.dataset.val); S.limit = 40; render(); return; }
+  if (e.target.id === "showWeak") { for (const k of ["relocation", "unverified"]) if (!S.level.includes(k)) S.level.push(k); render(); return; }
+  if (e.target.id === "hideWeak") { S.level = S.level.filter((k) => k !== "relocation" && k !== "unverified"); render(); return; }
   const act = e.target.closest("[data-act]");
   if (act) {
     const id = act.closest(".card").dataset.id; const j = DATA.find((x) => x.id === id);

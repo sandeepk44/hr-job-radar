@@ -22,7 +22,7 @@ GitHub Actions (daily, free)
    ├─ classify: city, country, function, seniority, employment type, work model
    ├─ sponsorship evidence:
    │     posting text ("visa sponsorship available" / "no sponsorship")
-   │     + official registers (UK Home Office, Dutch IND, US H-1B)
+   │     + official registers (UK Home Office, Dutch IND, US Dept of Labor H-1B filings)
    │     + country rules (Gulf = employer visa standard, Germany = Blue Card salary)
    │     + salary vs 2026 thresholds (config/visa_rules.json)
    └─ write docs/data/jobs.json  →  GitHub Pages serves docs/index.html
@@ -61,10 +61,17 @@ The tool works without keys (remote boards, Arbeitnow and company boards), but I
 | Secret name | Where to get it | Free limit |
 |---|---|---|
 | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | developer.adzuna.com → Register | ~250 calls/day (tool uses ≤120) |
-| `JOOBLE_API_KEY` | jooble.org/api/about → request key | tool uses ≤60/day |
+| `JOOBLE_API_KEY` | jooble.org/api/about → request key | see Jooble note below |
 | `REED_API_KEY` | reed.co.uk/developers/jobseeker | UK jobs |
 
 In the repo: **Settings → Secrets and variables → Actions → New repository secret**, then add each one.
+
+**Jooble note (needed for UAE / Gulf / Africa / APAC coverage).** Jooble runs a separate site per country (`in.jooble.org`, `ae.jooble.org`, `sa.jooble.org` ...), and a key may only work on the site where it was requested. Some reports also say each key has a lifetime limit of about 500 requests. The tool therefore:
+- uses at most 2 calls per country per day, and stops a key at 480 calls (counted in `data/jooble_usage.json`);
+- reads an optional secret **`JOOBLE_KEYS`** in the form `in=KEY1,ae=KEY2,sa=KEY3,qa=KEY4` (one key per country site);
+- otherwise tries `JOOBLE_API_KEY` on every country site.
+
+`health.json → jooble_by_country` shows which country sites worked. To get a key for a country, open that country's `xx.jooble.org/api/about` page (e.g. `ae.jooble.org/api/about`) and fill in the form.
 
 ### 3. Turn on the web page
 **Settings → Pages → Build and deployment**: Source **Deploy from a branch**, Branch **main**, folder **/docs** → Save.
@@ -93,7 +100,7 @@ From then on it runs every morning automatically. Share the URL with friends.
 - `config/companies.json`: company career boards to watch. After each run, `docs/data/health.json` lists boards that failed (wrong slug), so fix or remove them there. To find a slug, open the company's jobs page: `boards.greenhouse.io/<slug>`, `jobs.lever.co/<slug>`, `jobs.ashbyhq.com/<slug>`.
 - `config/visa_rules.json`: thresholds. **Update every January** (Germany's 2027 figures are already included; the Netherlands publishes in December).
 - `src/classify.py`: which titles count as HR, and the sponsorship phrases.
-- If the US H-1B download stops working, set a repository **variable** `US_H1B_CSV_URLS` to the current CSV link from the USCIS H-1B Employer Data Hub, or put a CSV (employer name in column 1) in `data/sponsors/manual/us_h1b.csv`. The same works for `uk_*.csv` / `nl_*.csv`.
+- US sponsor data comes from the Department of Labor's quarterly LCA (H-1B) disclosure files, downloaded monthly. If that stops working, set a repository **variable** `US_H1B_URLS` to the current `LCA_Disclosure_Data_FY....xlsx` link from dol.gov/agencies/eta/foreign-labor/performance, or put a CSV (employer name in column 1) in `data/sponsors/manual/us_h1b.csv`. The same works for `uk_*.csv` / `nl_*.csv`.
 
 ## Checking health
 `https://<you>.github.io/hr-job-radar/data/health.json` shows, per run: each source (fetched / kept / error), each company board, sponsor register status and job counts.

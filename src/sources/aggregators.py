@@ -1,9 +1,10 @@
 """Keyed aggregator APIs: Adzuna, Jooble, Reed. Each is skipped if its key is not set."""
 from __future__ import annotations
 
+import hashlib
 import os
 
-from common import html_to_text, log, raw_job, to_iso_date, polite_sleep
+from common import DATA, html_to_text, load_json, log, raw_job, save_json, to_iso_date, polite_sleep
 
 ADZUNA_CURRENCY = {"gb": "GBP", "in": "INR", "us": "USD", "de": "EUR", "nl": "EUR", "ca": "CAD",
                    "au": "AUD", "sg": "SGD", "nz": "NZD", "fr": "EUR", "es": "EUR", "it": "EUR",
@@ -66,33 +67,59 @@ def adzuna(http, cfg, ctx):
     return out
 
 
+def _jooble_keys():
+    """JOOBLE_KEYS="in=KEY1,ae=KEY2,sa=KEY3" (one key per Jooble country site).
+    JOOBLE_API_KEY alone is tried on every configured country site."""
+    keys = {}
+    for part in (os.getenv("JOOBLE_KEYS") or "").replace(";", ",").split(","):
+        if "=" in part:
+            cc, k = part.split("=", 1)
+            if cc.strip() and k.strip():
+                keys[cc.strip().lower()] = k.strip()
+    return keys, os.getenv("JOOBLE_API_KEY")
+
+
 def jooble(http, cfg, ctx):
-    key = os.getenv("JOOBLE_API_KEY")
-    if not key:
+    keys, default_key = _jooble_keys()
+    if not keys and not default_key:
         return None
-    b = cfg["budgets"]
-    locations = [(c, "IN") for c in cfg["india"]["cities_to_query"]] + \
-                [(c, None) for c in cfg["abroad"]["jooble_locations"]]
-    terms = ["recruiter", "human resources"]
-    out, calls = [], 0
-    for loc, cc in locations:
-        for term in terms:
-            if calls >= b["jooble_calls"]:
+    jcfg = cfg["jooble"]
+    usage_path = DATA / "jooble_usage.json"
+    usage = load_json(usage_path, {})
+    cap = jcfg.get("lifetime_cap_per_key", 480)
+    per_day = jcfg.get("calls_per_country_per_day", 2)
+    report = ctx.setdefault("jooble", {})
+    out = []
+    for cc, loc in jcfg["countries"].items():
+        key = keys.get(cc) or default_key
+        if not key:
+            continue
+        kid = hashlib.sha1(key.encode()).hexdigest()[:8]
+        host = "jooble.org" if cc == "us" else f"{cc}.jooble.org"
+        got, calls, err = 0, 0, None
+        for term in jcfg["terms"]:
+            if calls >= per_day:
+                break
+            if usage.get(kid, 0) >= cap:
+                err = f"key reached safety cap ({cap} calls) - get a new key or raise lifetime_cap_per_key"
                 break
             try:
-                data = http.post_json(f"https://jooble.org/api/{key}", {"keywords": term, "location": loc, "page": "1"})
+                data = http.post_json(f"https://{host}/api/{key}", {"keywords": term, "location": loc, "page": "1"})
             except Exception as e:  # noqa: BLE001
-                log.warning("jooble %s %s: %s", loc, term, e)
-                continue
+                err = str(e)[:120]
+                usage[kid] = usage.get(kid, 0) + 1
+                break
             calls += 1
+            usage[kid] = usage.get(kid, 0) + 1
             for r in data.get("jobs") or []:
+                got += 1
                 out.append(raw_job(
                     source="jooble",
-                    source_id=str(r.get("id")),
+                    source_id=f"{cc}:{r.get('id')}",
                     title=html_to_text(r.get("title")),
                     company=r.get("company") or "",
                     location=r.get("location") or loc,
-                    country_hint=cc,
+                    country_hint=None if cc == "us" else cc.upper(),
                     url=r.get("link", ""),
                     description=html_to_text(r.get("snippet")),
                     posted=to_iso_date(r.get("updated")),
@@ -100,6 +127,9 @@ def jooble(http, cfg, ctx):
                     salary_text=r.get("salary") or "",
                 ))
             polite_sleep(0.5)
+        report[cc] = {"host": host, "calls": calls, "jobs": got, "key_used_total": usage.get(kid, 0),
+                      **({"error": err} if err else {})}
+    save_json(usage_path, usage)
     return out
 
 

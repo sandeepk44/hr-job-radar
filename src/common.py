@@ -21,8 +21,8 @@ DOCS_DATA = ROOT / "docs" / "data"
 log = logging.getLogger("radar")
 
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; hr-job-radar/1.0; personal job search tool; "
-    "+https://github.com/)"
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/124.0 Safari/537.36 hr-job-radar/1.1"
 )
 
 

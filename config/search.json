@@ -1,8 +1,6 @@
 {
   "_note": "Edit this file to change what the daily run searches for. Search terms are sent to the APIs; title rules in src/classify.py decide what counts as an HR / Talent / People job.",
-
   "max_age_days": 30,
-
   "search_terms": [
     "recruiter",
     "talent acquisition",
@@ -15,34 +13,76 @@
     "learning development",
     "HR operations"
   ],
-
   "india": {
     "cities_to_query": [
-      "Bengaluru", "Mumbai", "Delhi", "Gurugram", "Noida", "Hyderabad",
-      "Chennai", "Pune", "Kolkata", "Ahmedabad"
+      "Bengaluru",
+      "Mumbai",
+      "Delhi",
+      "Gurugram",
+      "Noida",
+      "Hyderabad",
+      "Chennai",
+      "Pune",
+      "Kolkata",
+      "Ahmedabad"
     ]
   },
-
   "abroad": {
-    "adzuna_countries": ["gb", "nl", "de", "us", "ca", "au", "sg"],
-    "jooble_locations": [
-      "Dubai", "Abu Dhabi", "Riyadh", "Doha", "Muscat", "Kuwait", "Bahrain",
-      "Singapore", "Dublin", "London", "Amsterdam", "Berlin", "Toronto"
+    "adzuna_countries": [
+      "gb",
+      "nl",
+      "de",
+      "us",
+      "ca",
+      "au",
+      "nz",
+      "sg",
+      "za",
+      "fr",
+      "pl",
+      "ch",
+      "at",
+      "be"
     ]
   },
-
   "budgets": {
     "_note": "Caps per daily run so free-tier quotas are never exceeded.",
-    "adzuna_calls": 120,
+    "adzuna_calls": 150,
     "adzuna_pages_per_query": 2,
-    "jooble_calls": 60,
     "reed_calls": 20,
     "himalayas_pages": 15,
     "arbeitnow_pages": 15,
     "company_board_delay_sec": 1.0
   },
-
   "feed": {
     "description_chars": 1200
+  },
+  "jooble": {
+    "_note": "Jooble serves each country from its own site (in.jooble.org, ae.jooble.org ...). Keys may be valid for one country site only, and some reports say a key has a lifetime limit of ~500 requests; usage is counted in data/jooble_usage.json and stopped at lifetime_cap_per_key. Set JOOBLE_KEYS='in=KEY,ae=KEY,...' or JOOBLE_API_KEY (tried on every site).",
+    "terms": [
+      "human resources",
+      "recruiter"
+    ],
+    "calls_per_country_per_day": 2,
+    "lifetime_cap_per_key": 480,
+    "countries": {
+      "in": "India",
+      "ae": "United Arab Emirates",
+      "sa": "Saudi Arabia",
+      "qa": "Qatar",
+      "om": "Oman",
+      "kw": "Kuwait",
+      "bh": "Bahrain",
+      "sg": "Singapore",
+      "my": "Malaysia",
+      "hk": "Hong Kong",
+      "au": "Australia",
+      "nz": "New Zealand",
+      "za": "South Africa",
+      "ke": "Kenya",
+      "ng": "Nigeria",
+      "eg": "Egypt",
+      "ie": "Ireland"
+    }
   }
 }

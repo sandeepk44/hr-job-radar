@@ -3,3 +3,4 @@ rapidfuzz>=3.6
 beautifulsoup4>=4.12
 pypdf>=4.0
 pytest>=8.0
+openpyxl>=3.1

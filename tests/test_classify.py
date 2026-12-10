@@ -29,6 +29,8 @@ def test_function_and_seniority():
     assert C.hr_function("HRBP") == "HR Business Partner / Generalist"
     assert C.hr_function("Compensation Analyst") == "Compensation, Benefits & Payroll"
     assert C.hr_function("HRIS Analyst") == "HR Tech & People Analytics"
+    assert C.hr_function("Director of Human Resources") != "Talent Acquisition & Recruiting"
+    assert C.hr_function("Sourcer, APAC") == "Talent Acquisition & Recruiting"
     assert C.seniority("Head of Talent") == "Director+"
     assert C.seniority("HR Manager") == "Manager"
     assert C.seniority("Sr. Recruiter") == "Senior"

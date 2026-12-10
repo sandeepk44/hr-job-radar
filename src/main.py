@@ -217,6 +217,7 @@ def run(args) -> int:
     }
     save_json(FEED, feed, compact=True)
     health["boards"] = ctx["boards"]
+    health["jooble_by_country"] = ctx.get("jooble", {})
     health["sponsor_registers"] = sponsor_meta or load_json(sponsors.META, {})
     health["http_calls"] = http.calls
     health["new_today"] = sum(1 for j in final if j.get("first_seen") == today)
