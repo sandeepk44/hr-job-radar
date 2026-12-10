@@ -121,12 +121,13 @@ Every posting gets a detected language (English, German, Dutch, French, Spanish,
 Filters: *Language*, *English-speaking roles only*, *In EMEA countries where English isn't the first language*, and *Region* (Europe non-English-speaking, Gulf & Middle East, Africa, Asia-Pacific, Australia & NZ, North America, UK & Ireland).
 
 ## Using the dashboard
-- **Keywords**: words are AND-ed; `"talent acquisition"` for phrases, `-intern` to exclude, `hrbp|people partner` for either.
-- **Filters**: city (India), country and sponsorship evidence (Abroad), HR function, seniority, employment type, work model, posting date, salary shown, salary meets visa threshold, hide agencies.
-- **Copy link** copies the URL with your filters in it, so you can send a friend "Bengaluru + TA + Senior" in one link.
-- **Save / Hide**, the resume and your outreach profile are stored only in your own browser.
-- **Draft outreach** fills in a 4-sentence email (role, your best result, visa line, ask). You still find the recruiter and send it yourself.
-- **Export CSV** downloads the current filtered list.
+- **Tabs:** All jobs, India, Abroad (visa sponsored) and Remote from India. Each tab shows how many jobs match your current filters.
+- **Search box** (press `/` to jump to it): words are combined; use `"quotes"` for phrases, `-word` to exclude, `a|b` for either.
+- **Shortcuts:** one click for common views: visa stated or standard, English-speaking roles in non-English EMEA, Gulf & Middle East, posted this week, senior & leadership, recruiting tech & analytics.
+- **Filters panel:** location (region, country, city), visa evidence, language, recruiting function, seniority, job type and work model, date posted, salary and agencies. Every active filter appears as a chip above the results; click × to remove it.
+- **The visa stamp** on each job abroad shows the strength of the evidence (see "How it works" on the site).
+- **Logo:** click "TA Job Radar" at any time to start over. It clears the search and all filters; saved jobs, hidden jobs and your resume are kept.
+- **Saved, Hide, Copy link, Export, Draft outreach** work as before; everything personal stays in your own browser.
 
 ## Customising
 - `config/search.json`: search terms, countries queried, daily call budgets, and the `discovery` section (probe budget, which sponsor registers to probe and how many names).

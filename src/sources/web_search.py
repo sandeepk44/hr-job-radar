@@ -137,6 +137,17 @@ def clean_title(t: str):
     return t.strip(), (company or "").strip() or None
 
 
+def plausible_job_title(t: str) -> bool:
+    """Reject social posts and article headlines that happen to mention recruiting."""
+    if not t or len(t) > 110 or t.endswith(("...", "…", "?", "!")):
+        return False
+    words = t.split()
+    if len(words) > 14:
+        return False
+    return not re.search(r"\b(i|my|we're hiring\?|how to|why|tips|guide|scam|red flags|salary in|salaries|interview questions|"
+                         r"reddit|thread|news|blog)\b", t, re.I)
+
+
 def _domain_company(url):
     host = urlparse(url).netloc.lower().removeprefix("www.")
     parts = [p for p in host.split(".") if p not in ("careers", "jobs", "career", "apply", "work", "join")]
@@ -210,7 +221,7 @@ def web_search(http, cfg, ctx):
                     continue
                 title, company = clean_title(r.get("title"))
                 snippet = r.get("snippet") or ""
-                if not ta_function(title, snippet):
+                if not plausible_job_title(title) or not ta_function(title, snippet):
                     continue  # keep every recruiting / TA result; sponsorship is judged later like any job
                 region_hint = next((reg for reg in wcfg["regions"] + wcfg.get("emea_english", {}).get("cities", [])
                                     if reg.lower() in q["q"].lower()), "")

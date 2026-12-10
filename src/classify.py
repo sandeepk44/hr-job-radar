@@ -178,10 +178,10 @@ _INDIA_CITY_RX = [
 
 COUNTRY_ALIASES = {
     "IN": ["india", "bharat"],
-    "GB": ["united kingdom", "uk", "u.k.", "england", "scotland", "wales", "northern ireland", "great britain", "london",
+    "GB": ["united kingdom", "uk", "u.k.", "england", "great britain", "scotland", "wales", "northern ireland", "great britain", "london",
            "manchester", "birmingham", "edinburgh", "glasgow", "leeds", "bristol", "cambridge", "oxford", "reading"],
     "IE": ["ireland", "dublin", "cork", "galway", "limerick"],
-    "NL": ["netherlands", "the netherlands", "holland", "amsterdam", "rotterdam", "utrecht", "eindhoven", "the hague", "den haag"],
+    "NL": ["netherlands", "the netherlands", "nederland", "holland", "amsterdam", "rotterdam", "utrecht", "eindhoven", "the hague", "den haag"],
     "DE": ["germany", "deutschland", "berlin", "munich", "münchen", "hamburg", "frankfurt", "cologne", "köln", "stuttgart", "düsseldorf", "dusseldorf"],
     "US": ["united states", "usa", "u.s.", "us", "new york", "san francisco", "seattle", "austin", "boston", "chicago",
            "los angeles", "denver", "atlanta", "miami", "dallas", "washington, dc", "bay area"],
@@ -252,15 +252,29 @@ def detect_country(location: str, hint: str | None = None) -> str | None:
     return hint
 
 
+COUNTRY_WORDS = {
+    "india", "bharat", "united kingdom", "uk", "u.k.", "england", "scotland", "wales", "northern ireland", "great britain", "ireland",
+    "netherlands", "the netherlands", "nederland", "holland", "germany", "deutschland", "united states", "united states of america",
+    "usa", "u.s.", "us", "canada", "australia", "united arab emirates", "uae", "u.a.e", "saudi arabia", "ksa", "kingdom of saudi arabia",
+    "qatar", "oman", "bahrain", "france", "spain", "poland", "portugal", "switzerland", "sweden", "japan", "philippines", "malaysia",
+    "new zealand", "south africa", "kenya", "nigeria", "egypt", "morocco", "turkey", "türkiye", "austria", "belgium", "italy",
+    "denmark", "norway", "finland", "czech republic", "czechia", "romania", "hungary", "greece", "israel", "europe", "emea", "apac",
+}
+
+
 def city_from_location(location: str, country: str | None, city_hint: str | None = None) -> str | None:
     if country == "IN":
         return india_city(location) or india_city(city_hint or "")
     if city_hint:
         return city_hint.strip().title()
-    first = re.split(r"[,;/|(]| - ", location or "")[0].strip()
-    if not first or re.search(r"remote|anywhere|worldwide|hybrid|multiple", first, re.I):
-        return None
-    return first[:40]
+    for part in re.split(r"[,;/|(]| - ", location or ""):
+        c = part.strip()
+        if not c or re.search(r"remote|anywhere|worldwide|hybrid|multiple|\d", c, re.I) or len(c) < 3:
+            continue  # skip postcodes, "Remote", empty parts
+        if re.fullmatch(r"[A-Z]{2,3}", c) or c.lower() in COUNTRY_WORDS:
+            continue  # a country name or code, not a city
+        return c[:40]
+    return None
 
 
 # --------------------------------------------------------------------------

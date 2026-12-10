@@ -48,6 +48,7 @@ SOURCES = [
 ]
 
 FEED = DOCS_DATA / "jobs.json"
+WEB_SKIP = (load_json(CONFIG / "web_search.json", {}) or {}).get("skip_domains", [])
 ATS_SOURCES = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "personio", "workday", "breezy", "oracle"}
 
 
@@ -175,6 +176,10 @@ def merge(existing: dict, new_jobs: list, boards_ok: set, max_age: int, today: s
             f = C.ta_function(j.get("title", ""), j.get("description", ""))
             if not f:
                 continue
+            if j.get("sources") == ["web"] and (not web_search.plausible_job_title(j.get("title", ""))
+                                                 or web_search._skip(j.get("url", ""), WEB_SKIP)):
+                continue
+            j["city"] = C.city_from_location(j.get("location", ""), j.get("country")) if j.get("country") != "IN" else j.get("city")
             j["function"] = f
             if "lang" not in j:
                 lg = LANG.language_signals(j.get("title", "") + "\n" + (j.get("description") or ""))

@@ -130,3 +130,14 @@ def test_names():
     assert norm_name("Booking.com B.V.") == "booking com"
     assert is_agency("Hays Specialist Recruitment Ltd")
     assert not is_agency("Stripe")
+
+
+def test_city_cleanup_and_web_titles():
+    assert C.city_from_location("Basildon, CM11DB, UK", "GB") == "Basildon"
+    assert C.city_from_location("Amsterdam, Nederland", "NL") == "Amsterdam"
+    assert C.city_from_location("UK", "GB") is None
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "sources"))
+    from sources.web_search import plausible_job_title as ok
+    assert ok("Talent Acquisition Partner") and ok("Senior Recruiter (m/w/d)")
+    assert not ok("that's got all the classic red flags. Genuine Dubai employers recruit ...")
+    assert not ok("How to become a recruiter in Dubai")
