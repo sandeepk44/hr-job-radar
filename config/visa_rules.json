@@ -1,0 +1,93 @@
+{
+  "_note": "Statutory figures used for the salary check and the visa notes on each job. Review every January (most countries index thresholds on 1 Jan). Each threshold carries an effective_from date; the newest one that has started is used. Figures checked December 2026.",
+
+  "countries": {
+    "IN": {
+      "name": "India",
+      "model": "home",
+      "note": "No work permit needed for Indian citizens."
+    },
+
+    "GB": {
+      "name": "United Kingdom",
+      "model": "register",
+      "register": "uk",
+      "currency": "GBP",
+      "thresholds": [
+        {"effective_from": "2025-07-22", "general_annual": 41700}
+      ],
+      "hr_rules": [
+        {
+          "applies_to": "officer",
+          "label": "HR officer level (SOC 3571) - Temporary Shortage List",
+          "min_annual": 33400,
+          "valid_until": "2026-12-31",
+          "after_expiry_note": "The Temporary Shortage List ends 31 Dec 2026; officer-level HR roles may not be sponsorable after that unless the list is extended."
+        },
+        {
+          "applies_to": "manager",
+          "label": "HR managers and directors (SOC 1136) - degree level",
+          "min_annual": 52900
+        }
+      ],
+      "note": "Employer must hold a Skilled Worker sponsor licence. Since 22 Jul 2025 new roles generally need RQF 6 (degree level)."
+    },
+
+    "NL": {
+      "name": "Netherlands",
+      "model": "register",
+      "register": "nl",
+      "currency": "EUR",
+      "thresholds": [
+        {"effective_from": "2026-01-01", "hsm_monthly_30_plus": 5942, "hsm_monthly_under_30": 4357, "hsm_monthly_reduced": 3122}
+      ],
+      "note": "Highly Skilled Migrant permit: employer MUST be an IND recognised sponsor. Salary is gross monthly excluding 8% holiday allowance. 2027 figures are published in December."
+    },
+
+    "DE": {
+      "name": "Germany",
+      "model": "any_employer",
+      "currency": "EUR",
+      "thresholds": [
+        {"effective_from": "2026-01-01", "blue_card_annual": 50700, "blue_card_reduced_annual": 45934.20},
+        {"effective_from": "2027-01-01", "blue_card_annual": 53100, "blue_card_reduced_annual": 48108.60}
+      ],
+      "note": "EU Blue Card: no employer licence needed. Requires a recognised degree and salary at or above the threshold. HR is usually not a shortage occupation, so the standard threshold applies."
+    },
+
+    "US": {
+      "name": "United States",
+      "model": "register",
+      "register": "us",
+      "currency": "USD",
+      "note": "Registry match means the employer has filed H-1B petitions before - not that this role is sponsored. New H-1B hires from abroad go through an annual lottery and US policy changed significantly in 2025; check current rules."
+    },
+
+    "CA": {"name": "Canada", "model": "statement_only", "currency": "CAD",
+           "note": "Employer usually needs a positive LMIA. Only postings that state sponsorship or LMIA support are shown."},
+    "IE": {"name": "Ireland", "model": "statement_only", "currency": "EUR",
+           "note": "Employment permits are applied for with employer support. Only postings that state sponsorship are shown."},
+    "AU": {"name": "Australia", "model": "statement_only", "currency": "AUD",
+           "note": "Employer-sponsored visas need an approved sponsor. Only postings that state sponsorship are shown."},
+    "SG": {"name": "Singapore", "model": "statement_only", "currency": "SGD",
+           "note": "Employment Pass is applied for by the employer (COMPASS points). Only postings that state they hire foreigners / support EP are shown."},
+
+    "AE": {"name": "United Arab Emirates", "model": "employer_standard", "currency": "AED",
+           "note": "Employment visa and work permit are always applied for by the employer (MOHRE / free zone). Degree attestation usually required."},
+    "SA": {"name": "Saudi Arabia", "model": "employer_standard", "currency": "SAR",
+           "note": "Work visa is sponsored by the employer. Check for Saudization (Nitaqat) restrictions on HR roles - some HR positions are reserved for Saudi nationals."},
+    "QA": {"name": "Qatar", "model": "employer_standard", "currency": "QAR",
+           "note": "Work visa is sponsored by the employer."},
+    "OM": {"name": "Oman", "model": "employer_standard", "currency": "OMR",
+           "note": "Work visa is sponsored by the employer. Some HR roles are reserved for Omani nationals (Omanisation)."},
+    "KW": {"name": "Kuwait", "model": "employer_standard", "currency": "KWD",
+           "note": "Work visa is sponsored by the employer."},
+    "BH": {"name": "Bahrain", "model": "employer_standard", "currency": "BHD",
+           "note": "Work permit is sponsored by the employer (LMRA)."}
+  },
+
+  "default": {
+    "model": "statement_only",
+    "note": "Only postings that explicitly state visa sponsorship or relocation are shown."
+  }
+}

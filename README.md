@@ -1,0 +1,113 @@
+# HR Job Radar
+
+A free, self-updating job board for **HR, Talent Acquisition, People and Recruiting roles**:
+
+- **India**: jobs across Indian cities, with a filter for each city.
+- **Abroad, visa sponsored**: on-site or hybrid roles outside India that show evidence the *employer* will handle the visa or work permit.
+- **Remote from India**: remote roles that accept candidates based in India.
+
+It refreshes every morning at 06:00 IST on GitHub's free servers and publishes a web page you can share with friends. **Running cost: ₹0.**
+
+The resume is optional. Anyone can upload or paste one to get a match % on each job. It is processed only inside their own browser and never uploaded anywhere.
+
+---
+
+## How it works
+
+```
+GitHub Actions (daily, free)
+   ├─ fetch jobs ─ Adzuna · Jooble · Reed · Himalayas · Remotive · Jobicy · RemoteOK · Arbeitnow
+   │              + company career boards (Greenhouse, Lever, Ashby, SmartRecruiters)
+   ├─ keep HR / Talent / People titles only (rules in src/classify.py)
+   ├─ classify: city, country, function, seniority, employment type, work model
+   ├─ sponsorship evidence:
+   │     posting text ("visa sponsorship available" / "no sponsorship")
+   │     + official registers (UK Home Office, Dutch IND, US H-1B)
+   │     + country rules (Gulf = employer visa standard, Germany = Blue Card salary)
+   │     + salary vs 2026 thresholds (config/visa_rules.json)
+   └─ write docs/data/jobs.json  →  GitHub Pages serves docs/index.html
+```
+
+No LLM is used, so there are no AI quotas to run out and results are repeatable.
+
+## Sponsorship labels (Abroad tab)
+
+| Label | Meaning | Shown by default |
+|---|---|---|
+| Sponsorship stated in posting | The ad says visa / work permit / sponsorship is provided | ✅ |
+| Employer-sponsored visa is standard here | UAE, Saudi, Qatar, Oman, Kuwait, Bahrain: the employer always applies | ✅ |
+| Employer is a licensed visa sponsor | Company is on the UK or Dutch official sponsor register | ✅ |
+| Salary meets Blue Card threshold | Germany: any employer can hire through the EU Blue Card at this salary | ✅ |
+| Employer has filed H-1B petitions | US: weak signal (lottery) | ✅ |
+| Relocation support mentioned | No visa wording | off |
+| No sponsorship evidence | — | off |
+| Posting excludes sponsorship | "Must have right to work", "no sponsorship" | off |
+
+**HR-specific note (UK):** since July 2025 new Skilled Worker roles generally need degree level (RQF 6). HR officers (SOC 3571) qualify only through the Temporary Shortage List, which ends 31 Dec 2026. HR managers and directors (SOC 1136) need £52,900+. The salary check uses these rules.
+
+---
+
+## Set it up (about 20 minutes, no coding)
+
+### 1. Create the repository
+1. Sign in at github.com (create a free account if needed).
+2. Click **+ → New repository**. Name it `hr-job-radar` and choose **Public** (needed for free GitHub Pages; the repo holds only job data, no personal info).
+3. Click **uploading an existing file**, drag in **everything inside this folder** (including the hidden `.github` folder), and commit.
+   *Tip: if your file browser hides `.github`, use GitHub Desktop or `git push` instead.*
+
+### 2. Add free API keys (optional, but strongly recommended)
+The tool works without keys (remote boards, Arbeitnow and company boards), but India coverage comes mainly from Adzuna and Jooble.
+
+| Secret name | Where to get it | Free limit |
+|---|---|---|
+| `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | developer.adzuna.com → Register | ~250 calls/day (tool uses ≤120) |
+| `JOOBLE_API_KEY` | jooble.org/api/about → request key | tool uses ≤60/day |
+| `REED_API_KEY` | reed.co.uk/developers/jobseeker | UK jobs |
+
+In the repo: **Settings → Secrets and variables → Actions → New repository secret**, then add each one.
+
+### 3. Turn on the web page
+**Settings → Pages → Build and deployment**: Source **Deploy from a branch**, Branch **main**, folder **/docs** → Save.
+Your page will be at `https://<your-username>.github.io/hr-job-radar/`.
+
+### 4. Allow the daily job to save data
+**Settings → Actions → General → Workflow permissions** → choose **Read and write permissions** → Save.
+
+### 5. Run it the first time
+**Actions** tab → **Daily HR job refresh** → **Run workflow**. It takes about 5–10 minutes (the first run also downloads the sponsor registers). When it turns green, open your Pages URL.
+
+From then on it runs every morning automatically. Share the URL with friends.
+
+---
+
+## Using the dashboard
+- **Keywords**: words are AND-ed; `"talent acquisition"` for phrases, `-intern` to exclude, `hrbp|people partner` for either.
+- **Filters**: city (India), country and sponsorship evidence (Abroad), HR function, seniority, employment type, work model, posting date, salary shown, salary meets visa threshold, hide agencies.
+- **Copy link** copies the URL with your filters in it, so you can send a friend "Bengaluru + TA + Senior" in one link.
+- **Save / Hide**, the resume and your outreach profile are stored only in your own browser.
+- **Draft outreach** fills in a 4-sentence email (role, your best result, visa line, ask). You still find the recruiter and send it yourself.
+- **Export CSV** downloads the current filtered list.
+
+## Customising
+- `config/search.json`: search terms, Indian cities and Gulf/other locations queried, daily call budgets.
+- `config/companies.json`: company career boards to watch. After each run, `docs/data/health.json` lists boards that failed (wrong slug), so fix or remove them there. To find a slug, open the company's jobs page: `boards.greenhouse.io/<slug>`, `jobs.lever.co/<slug>`, `jobs.ashbyhq.com/<slug>`.
+- `config/visa_rules.json`: thresholds. **Update every January** (Germany's 2027 figures are already included; the Netherlands publishes in December).
+- `src/classify.py`: which titles count as HR, and the sponsorship phrases.
+- If the US H-1B download stops working, set a repository **variable** `US_H1B_CSV_URLS` to the current CSV link from the USCIS H-1B Employer Data Hub, or put a CSV (employer name in column 1) in `data/sponsors/manual/us_h1b.csv`. The same works for `uk_*.csv` / `nl_*.csv`.
+
+## Checking health
+`https://<you>.github.io/hr-job-radar/data/health.json` shows, per run: each source (fetched / kept / error), each company board, sponsor register status and job counts.
+
+## Limits (by design)
+- No LinkedIn, Naukri, Indeed or Glassdoor scraping (their terms forbid it). Job volume depends on the free APIs above.
+- Sponsorship labels are evidence, not guarantees, and not legal advice. Always confirm with the employer.
+- Register matching is by company name. Large groups have many legal entities, so check the "Register match" line in Details.
+- GitHub may start the daily run late when it's busy. A step in the workflow keeps the schedule from being auto-disabled.
+
+## Run locally (optional)
+```bash
+pip install -r requirements.txt
+python -m pytest -q tests
+python src/main.py                 # keys read from environment variables if set
+cd docs && python -m http.server   # open http://localhost:8000
+```

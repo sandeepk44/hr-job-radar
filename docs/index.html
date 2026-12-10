@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR Job Radar</title>
+<meta name="description" content="HR, Talent and People jobs in India and visa-sponsored roles abroad.">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#18212b; --muted:#5b6673; --line:#e3e7ec; --accent:#0f6e6e; --accent-2:#e6f2f2;
+  --green:#1f7a3f; --green-bg:#e5f4ea; --teal:#0f6e6e; --teal-bg:#e3f1f1; --blue:#1d5fae; --blue-bg:#e6eefa;
+  --purple:#6a3fa0; --purple-bg:#efe8f8; --amber:#8a5a00; --amber-bg:#fbf0d9; --gray:#5b6673; --gray-bg:#eef0f3;
+  --red:#a2302a; --red-bg:#fbe7e5; --radius:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:#102a33;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;letter-spacing:.2px}
+header .meta{color:#b9cbd1;font-size:12.5px}
+header .spacer{flex:1}
+header button{background:transparent;border:1px solid #476470;color:#e6f0f2;border-radius:8px;padding:6px 10px;cursor:pointer}
+header button:hover{background:#1b3c47}
+.tabs{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap;background:var(--bg);position:sticky;top:0;z-index:5}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:550}
+.tab .n{color:var(--muted);font-weight:500;margin-left:4px}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab.active .n{color:#d3eaea}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:18px;padding:14px 20px 40px;align-items:start}
+aside{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:58px;max-height:calc(100vh - 72px);overflow:auto}
+aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:16px 0 6px}
+aside > h3:first-child{margin-top:0}
+.search{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fbfcfd}
+.search:focus{outline:2px solid var(--accent-2);border-color:var(--accent)}
+.hint{color:var(--muted);font-size:12px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:12.5px;cursor:pointer;user-select:none}
+.chip.on{background:var(--accent-2);border-color:var(--accent);color:var(--accent);font-weight:600}
+.chip .c{color:var(--muted);font-weight:400;margin-left:3px;font-size:11.5px}
+.checks label{display:flex;gap:7px;align-items:flex-start;padding:2px 0;cursor:pointer;font-size:13px}
+.checks label .c{color:var(--muted);margin-left:auto;font-size:12px}
+select.full{width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{display:flex;gap:8px;align-items:center}
+.linkbtn{background:none;border:none;color:var(--accent);cursor:pointer;padding:0;font-size:12.5px}
+main{min-width:0}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.toolbar .count{font-weight:600}
+.toolbar .spacer{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;text-decoration:none;display:inline-block;color:var(--ink)}
+.btn:hover{border-color:#c5ccd4}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.actions .spacer{flex:1}
+.btn.small{padding:4px 9px;font-size:12.5px}
+.resume{background:var(--card);border:1px dashed #b8c4cc;border-radius:var(--radius);padding:12px 14px;margin-bottom:12px}
+.resume.has{border-style:solid;border-color:#bfdcdc;background:#f8fcfc}
+.resume summary{cursor:pointer;font-weight:600}
+.resume textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+.skills{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.skill{background:var(--teal-bg);color:var(--teal);border-radius:6px;padding:1px 7px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
+.card:hover{border-color:#cdd5dc}
+.card .top{display:flex;gap:12px;align-items:flex-start}
+.card h2{font-size:15.5px;margin:0 0 2px;line-height:1.3}
+.card h2 a{color:var(--ink);text-decoration:none}
+.card h2 a:hover{color:var(--accent);text-decoration:underline}
+.card .sub{color:var(--muted);font-size:13px}
+.card .sub b{color:var(--ink);font-weight:600}
+.card .right{margin-left:auto;text-align:right;flex-shrink:0}
+.match{font-weight:700;font-size:13px;border-radius:8px;padding:3px 8px;display:inline-block}
+.m-hi{background:var(--green-bg);color:var(--green)} .m-mid{background:var(--amber-bg);color:var(--amber)} .m-lo{background:var(--gray-bg);color:var(--gray)}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.b{font-size:12px;border-radius:6px;padding:2px 7px;background:var(--gray-bg);color:var(--gray);white-space:nowrap}
+.b.lv-stated{background:var(--green-bg);color:var(--green);font-weight:600}
+.b.lv-employer_standard{background:var(--teal-bg);color:var(--teal);font-weight:600}
+.b.lv-licensed,.b.lv-salary_eligible{background:var(--blue-bg);color:var(--blue);font-weight:600}
+.b.lv-h1b_history{background:var(--purple-bg);color:var(--purple)}
+.b.lv-relocation{background:var(--amber-bg);color:var(--amber)}
+.b.lv-excluded{background:var(--red-bg);color:var(--red)}
+.b.ok{background:var(--green-bg);color:var(--green)} .b.warn{background:var(--amber-bg);color:var(--amber)}
+.b.new{background:#102a33;color:#fff}
+.snip{color:#33404d;font-size:13px;margin-top:6px}
+mark{background:#fff1a8;padding:0 1px;border-radius:2px}
+.actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.details .desc{white-space:pre-line;max-height:320px;overflow:auto;color:#33404d;background:#fafbfc;border-radius:8px;padding:10px}
+.details .kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;margin-bottom:10px}
+.details .kv div:nth-child(odd){color:var(--muted)}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+.more{display:block;margin:14px auto}
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,25,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:12px;max-width:680px;width:100%;max-height:90vh;overflow:auto;padding:18px 20px}
+.modal h2{margin:0 0 10px;font-size:17px}
+.modal textarea{width:100%;min-height:240px;border:1px solid var(--line);border-radius:8px;padding:10px;line-height:1.5}
+.modal input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+.modal .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.modal label{font-size:12px;color:var(--muted)}
+.legend div{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.legend .b{flex-shrink:0;min-width:200px}
+footer{color:var(--muted);font-size:12px;padding:0 20px 30px;text-align:center}
+.filters-toggle{display:none}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;padding:10px}
+  aside{position:static;max-height:none;display:none}
+  aside.open{display:block}
+  .filters-toggle{display:inline-block}
+  .tabs{padding:10px 10px 0}
+  .details .kv{grid-template-columns:1fr}
+  .legend .b{min-width:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>HR Job Radar</h1>
+  <span class="meta" id="meta">Loading…</span>
+  <span class="spacer"></span>
+  <button id="btnHelp" type="button">How to read this</button>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Job groups"></nav>
+
+<div class="wrap">
+  <aside id="filters" aria-label="Filters">
+    <h3>Keywords</h3>
+    <input class="search" id="q" type="search" placeholder='e.g. recruiter, "talent acquisition" -intern' autocomplete="off">
+    <div class="hint">Words are AND-ed. Use "quotes" for phrases, -word to exclude, a|b for either.</div>
+
+    <div id="fCityWrap"><h3>Indian city</h3><div class="chips" id="fCity"></div></div>
+    <div id="fCountryWrap"><h3>Country</h3><div class="chips" id="fCountry"></div></div>
+    <div id="fLevelWrap">
+      <h3>Sponsorship evidence</h3>
+      <div class="checks" id="fLevel"></div>
+    </div>
+
+    <h3>HR function</h3><div class="checks" id="fFunction"></div>
+    <h3>Seniority</h3><div class="chips" id="fSeniority"></div>
+    <h3>Employment type</h3><div class="chips" id="fEmp"></div>
+    <div id="fWorkWrap"><h3>Work model</h3><div class="chips" id="fWork"></div></div>
+
+    <h3>Posted within</h3>
+    <select class="full" id="fDays">
+      <option value="0">Any time (last 30 days)</option>
+      <option value="1">24 hours</option><option value="3">3 days</option>
+      <option value="7">7 days</option><option value="14">14 days</option>
+    </select>
+
+    <h3>More</h3>
+    <div class="checks">
+      <label><input type="checkbox" id="fSalary"> Salary shown</label>
+      <label><input type="checkbox" id="fSalaryOk"> Salary meets visa threshold</label>
+      <label><input type="checkbox" id="fNoAgency"> Hide recruitment agencies</label>
+      <label><input type="checkbox" id="fHideHidden" checked> Hide jobs I've hidden</label>
+    </div>
+    <p><button class="linkbtn" id="btnReset" type="button">Reset all filters</button></p>
+  </aside>
+
+  <main>
+    <details class="resume" id="resumeBox">
+      <summary id="resumeSummary">Match jobs to my resume (optional)</summary>
+      <p class="hint">Your resume stays in this browser and is never uploaded. Upload a PDF, DOCX or TXT file, or paste the text.</p>
+      <div class="row" style="flex-wrap:wrap">
+        <input type="file" id="resumeFile" accept=".pdf,.docx,.txt,.md">
+        <label class="hint"><input type="checkbox" id="resumeRemember"> Remember on this device</label>
+        <button class="btn small" id="resumeClear" type="button">Clear</button>
+      </div>
+      <textarea id="resumeText" placeholder="…or paste your resume text here"></textarea>
+      <div class="skills" id="resumeSkills"></div>
+    </details>
+
+    <div class="toolbar">
+      <button class="btn filters-toggle" id="btnFilters" type="button">Filters</button>
+      <span class="count" id="count"></span>
+      <span class="spacer"></span>
+      <label class="hint" for="sort">Sort</label>
+      <select id="sort" class="btn">
+        <option value="new">Newest</option>
+        <option value="match">Best resume match</option>
+        <option value="sponsor">Strongest sponsorship</option>
+        <option value="salary">Highest salary</option>
+      </select>
+      <button class="btn" id="btnShare" type="button" title="Copy a link to this filtered view">Copy link</button>
+      <button class="btn" id="btnCsv" type="button">Export CSV</button>
+    </div>
+    <div id="list"></div>
+    <button class="btn more" id="btnMore" type="button" hidden>Show more</button>
+  </main>
+</div>
+
+<footer id="footer">
+  Data from public job APIs and official sponsor registers. Sponsorship labels are signals, not legal advice — confirm with the employer.
+  Jobs by <a href="https://www.adzuna.in" rel="noopener">Adzuna</a>, <a href="https://jooble.org" rel="noopener">Jooble</a>,
+  <a href="https://www.reed.co.uk" rel="noopener">Reed</a>, <a href="https://himalayas.app" rel="noopener">Himalayas</a>,
+  <a href="https://remotive.com" rel="noopener">Remotive</a>, <a href="https://jobicy.com" rel="noopener">Jobicy</a>,
+  <a href="https://remoteok.com" rel="noopener">Remote OK</a>, <a href="https://www.arbeitnow.com" rel="noopener">Arbeitnow</a> and company career pages.
+</footer>
+
+<div class="modal-bg" id="emailModal" role="dialog" aria-modal="true" aria-labelledby="emailTitle">
+  <div class="modal">
+    <h2 id="emailTitle">Outreach draft</h2>
+    <div class="grid2">
+      <div><label for="pName">Your name</label><input type="text" id="pName"></div>
+      <div><label for="pHeadline">Your headline</label><input type="text" id="pHeadline" placeholder="HR Business Partner with 7 years in tech"></div>
+      <div><label for="pWin">Your strongest relevant result</label><input type="text" id="pWin" placeholder="cut time-to-hire from 45 to 28 days across 120 roles"></div>
+      <div><label for="pNotice">Notice period / availability</label><input type="text" id="pNotice" placeholder="30 days"></div>
+    </div>
+    <label for="emailText">Edit before sending. Find the recruiter or hiring manager yourself (LinkedIn or the company site). Nothing is sent automatically.</label>
+    <textarea id="emailText"></textarea>
+    <div class="actions">
+      <button class="btn primary" id="emailCopy" type="button">Copy</button>
+      <a class="btn" id="emailMailto" href="#">Open in mail app</a>
+      <span class="spacer"></span>
+      <button class="btn" id="emailClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal">
+    <h2 id="helpTitle">How to read this</h2>
+    <p><b>India</b> lists HR, Talent and People roles across Indian cities. <b>Abroad</b> lists on-site or hybrid roles outside India that show some sign the employer will handle the visa or work permit, so you don't have to arrange it yourself. <b>Remote from India</b> lists remote roles that accept candidates in India (no visa needed).</p>
+    <div class="legend" id="legend"></div>
+    <p class="hint">Salary checks compare the posted salary with the official 2026 thresholds (UK Skilled Worker, Dutch Highly Skilled Migrant, German EU Blue Card). Since July 2025, the UK generally sponsors HR roles only at manager level and above; officer-level roles rely on a temporary list ending 31 Dec 2026.</p>
+    <p class="hint">"Licensed sponsor" means the company name matches the official register. Large companies have many legal entities, so treat partial matches as a lead, not a guarantee. For roles posted by recruitment agencies, the register status belongs to the agency, not the end employer.</p>
+    <div class="actions"><button class="btn" id="helpClose" type="button">Close</button></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- storage (fails soft)
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("hjr:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("hjr:" + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem("hjr:" + k); } catch (e) {} }
+};
+
+// ---------------------------------------------------------------- constants
+const TABS = [
+  { id: "india", label: "India" },
+  { id: "abroad", label: "Abroad · visa sponsored" },
+  { id: "remote_india", label: "Remote from India" },
+  { id: "saved", label: "Saved" }
+];
+const LEVEL_ORDER = ["stated", "employer_standard", "licensed", "salary_eligible", "h1b_history", "relocation", "unverified", "excluded"];
+const LEVEL_DEFAULT = ["stated", "employer_standard", "licensed", "salary_eligible", "h1b_history"];
+const LEVEL_RANK = { stated: 5, employer_standard: 4, licensed: 3, salary_eligible: 3, h1b_history: 2, relocation: 1, unverified: 0, excluded: -1 };
+const LEVEL_HELP = {
+  stated: "The posting itself says visa sponsorship, a work permit or a visa will be provided.",
+  employer_standard: "Gulf countries (UAE, Saudi, Qatar, Oman, Kuwait, Bahrain): the employer always applies for the work visa. Check any nationality restrictions on HR roles.",
+  licensed: "The employer appears on the official UK or Dutch sponsor register. It is allowed to sponsor, but this posting doesn't say it will.",
+  salary_eligible: "Germany: any employer can hire through the EU Blue Card if the salary is above the threshold and your degree is recognised.",
+  h1b_history: "The employer has filed US H-1B petitions before. New H-1B hires go through a lottery, so this is a weak signal.",
+  relocation: "Relocation support is mentioned, but the posting doesn't say anything about visas.",
+  unverified: "No sponsorship signal found. Hidden by default.",
+  excluded: "The posting says it will not sponsor or requires existing right to work. Hidden by default."
+};
+const EMP_LABEL = { full_time: "Full-time", part_time: "Part-time", contract: "Contract", freelance: "Freelance", internship: "Internship" };
+const WORK_LABEL = { onsite: "On-site", hybrid: "Hybrid", remote: "Remote" };
+const SEN_ORDER = ["Intern", "Entry", "Mid", "Senior", "Manager", "Director+"];
+const CUR_SYM = { INR: "₹", GBP: "£", EUR: "€", USD: "$", AED: "AED ", SAR: "SAR ", QAR: "QAR ", SGD: "S$", CAD: "C$", AUD: "A$" };
+
+// HR skill vocabulary used for resume matching (lower-case; multi-word ok)
+const SKILLS = ["talent acquisition","recruitment","recruiting","sourcing","boolean","linkedin recruiter","headhunting","executive search",
+"leadership hiring","lateral hiring","campus hiring","volume hiring","high volume","tech hiring","technical recruiting","non-it","it recruitment",
+"rpo","agency","vendor management","employer branding","candidate experience","offer negotiation","ats","applicant tracking","greenhouse","lever",
+"workday","successfactors","oracle hcm","darwinbox","keka","zoho people","greythr","sap hr","bamboohr","hibob","rippling","icims","taleo","smartrecruiters",
+"naukri","hrbp","business partner","generalist","employee relations","grievance","disciplinary","investigations","performance management",
+"appraisal","okr","talent management","succession planning","career development","learning and development","l&d","training",
+"training needs","leadership development","coaching","organizational development","org design","change management","culture",
+"engagement","employee experience","retention","attrition","dei","diversity","inclusion","wellbeing","compensation","benefits","total rewards",
+"salary benchmarking","job evaluation","payroll","statutory compliance","labour law","labor law","employment law","pf","esic","gratuity","posh",
+"policy","handbook","onboarding","offboarding","exit interviews","hris","hr analytics","people analytics","dashboard","excel","power bi","tableau",
+"sql","workforce planning","headcount","budgeting","hr operations","shared services","audit","compliance","immigration","global mobility",
+"visa","relocation","stakeholder management","startup","scale-up","saas","fintech","bfsi","manufacturing","consulting","healthcare","retail",
+"cipd","shrm","shrm-cp","phr","sphr","mba","pgdm","gdpr","union","industrial relations","mergers","m&a","integration","apac","emea","global"];
+
+// ---------------------------------------------------------------- state
+let DATA = [], META = {};
+const S = {
+  tab: "india", q: "", city: [], country: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], emp: [], work: [],
+  days: 0, salary: false, salaryOk: false, noAgency: false, hideHidden: true, sort: "new", limit: 40
+};
+let saved = new Set(store.get("saved", []));
+let hidden = new Set(store.get("hidden", []));
+let resume = { text: "", skills: new Set(), tokens: new Set() };
+let openDetails = new Set();
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---------------------------------------------------------------- URL hash <-> state
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.toString()) return false;
+  const arr = (k) => (h.get(k) ? h.get(k).split("~").filter(Boolean) : []);
+  if (h.get("tab")) S.tab = h.get("tab");
+  S.q = h.get("q") || "";
+  S.city = arr("city"); S.country = arr("country"); S.fn = arr("fn"); S.sen = arr("sen"); S.emp = arr("emp"); S.work = arr("work");
+  if (h.get("level")) S.level = arr("level");
+  S.days = +(h.get("days") || 0); S.salary = h.get("sal") === "1"; S.salaryOk = h.get("salok") === "1"; S.noAgency = h.get("noag") === "1";
+  if (h.get("sort")) S.sort = h.get("sort");
+  return true;
+}
+function writeHash() {
+  const h = new URLSearchParams();
+  h.set("tab", S.tab);
+  if (S.q) h.set("q", S.q);
+  for (const [k, v] of [["city", S.city], ["country", S.country], ["fn", S.fn], ["sen", S.sen], ["emp", S.emp], ["work", S.work]]) if (v.length) h.set(k, v.join("~"));
+  if (S.level.join() !== LEVEL_DEFAULT.join()) h.set("level", S.level.join("~"));
+  if (S.days) h.set("days", S.days);
+  if (S.salary) h.set("sal", "1"); if (S.salaryOk) h.set("salok", "1"); if (S.noAgency) h.set("noag", "1");
+  if (S.sort !== "new") h.set("sort", S.sort);
+  history.replaceState(null, "", "#" + h.toString());
+}
+
+// ---------------------------------------------------------------- keyword query
+function parseQuery(q) {
+  const terms = [];
+  const re = /(-?)"([^"]+)"|(-?)(\S+)/g; let m;
+  while ((m = re.exec(q.toLowerCase()))) {
+    const neg = !!(m[1] || m[3]); const raw = m[2] || m[4];
+    if (!raw || raw === "-") continue;
+    terms.push({ neg, alts: raw.split("|").map((s) => s.trim()).filter(Boolean) });
+  }
+  return terms;
+}
+function hayOf(j) {
+  if (!j._hay) j._hay = [j.title, j.company, j.location, j.city, j.country_name, j.function, j.description].join(" \n ").toLowerCase();
+  return j._hay;
+}
+function matchQuery(j, terms) {
+  const hay = hayOf(j);
+  for (const t of terms) {
+    const hit = t.alts.some((a) => hay.includes(a));
+    if (t.neg ? hit : !hit) return false;
+  }
+  return true;
+}
+
+// ---------------------------------------------------------------- resume matching
+function extractSkills(text) {
+  const t = " " + text.toLowerCase().replace(/[^a-z0-9&+\- ]+/g, " ").replace(/\s+/g, " ") + " ";
+  const out = new Set();
+  for (const s of SKILLS) if (t.includes(" " + s + " ") || t.includes(" " + s + "s ")) out.add(s);
+  return out;
+}
+const STOP = new Set("the and for with you your our are will this that from have has into who what about their they them all any can not but job role team work years year experience including such other across within more than using".split(" "));
+function tokens(text) {
+  return new Set(text.toLowerCase().split(/[^a-z0-9+&]+/).filter((w) => w.length > 2 && !STOP.has(w)));
+}
+function matchScore(j) {
+  if (!resume.text) return null;
+  if (j._m !== undefined && j._mfor === resume.text.length) return j._m;
+  if (!j._skills) j._skills = extractSkills(j.title + " " + (j.description || ""));
+  let score;
+  const js = j._skills;
+  const titleToks = tokens(j.title);
+  const titleHit = [...titleToks].filter((w) => resume.tokens.has(w)).length / Math.max(1, titleToks.size);
+  if (js.size >= 3) {
+    const hit = [...js].filter((s) => resume.skills.has(s)).length;
+    score = 0.7 * (hit / js.size) + 0.3 * titleHit;
+  } else {
+    const jt = tokens(j.title + " " + (j.description || "").slice(0, 800));
+    const hit = [...jt].filter((w) => resume.tokens.has(w)).length;
+    score = 0.6 * Math.min(1, hit / Math.max(8, jt.size * 0.5)) + 0.4 * titleHit;
+  }
+  j._m = Math.round(Math.min(1, score) * 100); j._mfor = resume.text.length;
+  return j._m;
+}
+function setResume(text, persist) {
+  resume.text = (text || "").trim();
+  resume.skills = extractSkills(resume.text);
+  resume.tokens = tokens(resume.text);
+  $("resumeText").value = resume.text;
+  $("resumeSkills").innerHTML = resume.text
+    ? [...resume.skills].slice(0, 40).map((s) => `<span class="skill">${esc(s)}</span>`).join("") || '<span class="hint">No HR skills recognised yet. Paste more of your resume.</span>'
+    : "";
+  $("resumeBox").classList.toggle("has", !!resume.text);
+  $("resumeSummary").textContent = resume.text ? `Resume loaded: ${resume.skills.size} HR skills recognised (stays in this browser)` : "Match jobs to my resume (optional)";
+  if (persist ?? $("resumeRemember").checked) store.set("resume", resume.text); else store.del("resume");
+  if (resume.text && S.sort === "new") { S.sort = "match"; $("sort").value = "match"; }
+  render();
+}
+function loadScript(src) {
+  return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+}
+async function readResumeFile(file) {
+  const name = file.name.toLowerCase();
+  try {
+    if (name.endsWith(".pdf")) {
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      let text = "";
+      for (let i = 1; i <= pdf.numPages; i++) { const c = await (await pdf.getPage(i)).getTextContent(); text += c.items.map((x) => x.str).join(" ") + "\n"; }
+      return text;
+    }
+    if (name.endsWith(".docx")) {
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
+      return (await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value;
+    }
+    return await file.text();
+  } catch (e) {
+    alertBox("Couldn't read that file. Try pasting the text instead.");
+    return "";
+  }
+}
+function alertBox(msg) { $("resumeSkills").innerHTML = `<span class="hint">${esc(msg)}</span>`; }
+
+// ---------------------------------------------------------------- filtering
+function inTab(j, tab) {
+  if (tab === "saved") return saved.has(j.id);
+  return j.bucket === tab;
+}
+function passes(j, terms, skip) {
+  if (!inTab(j, S.tab)) return false;
+  if (S.hideHidden && S.tab !== "saved" && hidden.has(j.id)) return false;
+  if (skip !== "city" && S.city.length && S.tab === "india" && !S.city.includes(j.city || "Other")) return false;
+  if (skip !== "country" && S.country.length && S.tab === "abroad" && !S.country.includes(j.country_name || "Other")) return false;
+  if (skip !== "level" && S.tab === "abroad" && !S.level.includes(j.sponsor_level)) return false;
+  if (skip !== "fn" && S.fn.length && !S.fn.includes(j.function)) return false;
+  if (skip !== "sen" && S.sen.length && !S.sen.includes(j.seniority)) return false;
+  if (skip !== "emp" && S.emp.length && !S.emp.includes(j.employment_type)) return false;
+  if (skip !== "work" && S.work.length && S.tab !== "remote_india" && !S.work.includes(j.work_model)) return false;
+  if (S.days) {
+    const cut = new Date(Date.now() - S.days * 864e5).toISOString().slice(0, 10);
+    if ((j.posted || j.first_seen) < cut) return false;
+  }
+  if (S.salary && !(j.salary_min || j.salary_max)) return false;
+  if (S.salaryOk && !(j.salary_check && j.salary_check.status === "meets")) return false;
+  if (S.noAgency && j.agency) return false;
+  if (terms.length && !matchQuery(j, terms)) return false;
+  return true;
+}
+function filtered() {
+  const terms = parseQuery(S.q);
+  const out = DATA.filter((j) => passes(j, terms));
+  const by = {
+    new: (a, b) => (b.posted || "").localeCompare(a.posted || "") || (b.first_seen || "").localeCompare(a.first_seen || ""),
+    match: (a, b) => (matchScore(b) ?? -1) - (matchScore(a) ?? -1),
+    sponsor: (a, b) => (LEVEL_RANK[b.sponsor_level] ?? -2) - (LEVEL_RANK[a.sponsor_level] ?? -2) || (b.posted || "").localeCompare(a.posted || ""),
+    salary: (a, b) => (b.salary_max_annual || b.salary_min_annual || 0) - (a.salary_max_annual || a.salary_min_annual || 0)
+  };
+  return out.sort(by[S.sort] || by.new);
+}
+function facetCounts(field, skip, mapFn) {
+  const terms = parseQuery(S.q);
+  const c = {};
+  for (const j of DATA) if (passes(j, terms, skip)) { const k = mapFn ? mapFn(j) : j[field]; c[k] = (c[k] || 0) + 1; }
+  return c;
+}
+
+// ---------------------------------------------------------------- render filters
+function renderChips(el, key, counts, labels, order) {
+  const keys = order ? order.filter((k) => counts[k] || S[key].includes(k)) : Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  for (const k of S[key]) if (!keys.includes(k)) keys.push(k);
+  el.innerHTML = keys.map((k) => `<span class="chip ${S[key].includes(k) ? "on" : ""}" data-key="${key}" data-val="${esc(k)}" role="button" tabindex="0">${esc((labels && labels[k]) || k)}<span class="c">${counts[k] || 0}</span></span>`).join("") || '<span class="hint">—</span>';
+}
+function renderChecks(el, key, counts, labels, order) {
+  const keys = order || Object.keys(counts).sort();
+  el.innerHTML = keys.filter((k) => counts[k] || S[key].includes(k) || order).map((k) =>
+    `<label><input type="checkbox" data-key="${key}" data-val="${esc(k)}" ${S[key].includes(k) ? "checked" : ""}> <span>${esc((labels && labels[k]) || k)}</span><span class="c">${counts[k] || 0}</span></label>`).join("");
+}
+function renderFilters() {
+  const t = S.tab;
+  $("fCityWrap").hidden = t !== "india";
+  $("fCountryWrap").hidden = t !== "abroad";
+  $("fLevelWrap").hidden = t !== "abroad";
+  $("fWorkWrap").hidden = t === "remote_india";
+  if (t === "india") renderChips($("fCity"), "city", facetCounts("city", "city", (j) => j.city || "Other"));
+  if (t === "abroad") {
+    renderChips($("fCountry"), "country", facetCounts("country_name", "country", (j) => j.country_name || "Other"));
+    renderChecks($("fLevel"), "level", facetCounts("sponsor_level", "level"), META.levels || {}, LEVEL_ORDER);
+  }
+  renderChecks($("fFunction"), "fn", facetCounts("function", "fn"));
+  renderChips($("fSeniority"), "sen", facetCounts("seniority", "sen"), null, SEN_ORDER);
+  renderChips($("fEmp"), "emp", facetCounts("employment_type", "emp"), EMP_LABEL, Object.keys(EMP_LABEL));
+  renderChips($("fWork"), "work", facetCounts("work_model", "work"), WORK_LABEL, Object.keys(WORK_LABEL));
+  $("q").value = S.q; $("fDays").value = String(S.days); $("fSalary").checked = S.salary; $("fSalaryOk").checked = S.salaryOk;
+  $("fNoAgency").checked = S.noAgency; $("fHideHidden").checked = S.hideHidden; $("sort").value = S.sort;
+}
+function renderTabs() {
+  const c = { saved: DATA.filter((j) => saved.has(j.id)).length };
+  for (const j of DATA) if (!(S.hideHidden && hidden.has(j.id))) {
+    if (j.bucket === "abroad" && !LEVEL_DEFAULT.includes(j.sponsor_level)) continue;
+    c[j.bucket] = (c[j.bucket] || 0) + 1;
+  }
+  $("tabs").innerHTML = TABS.map((t) => `<button type="button" class="tab ${S.tab === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}<span class="n">${(c[t.id] || 0).toLocaleString()}</span></button>`).join("");
+}
+
+// ---------------------------------------------------------------- render list
+function money(v, cur) { if (!v) return ""; const s = CUR_SYM[cur] || (cur ? cur + " " : ""); return s + (v >= 100000 && cur === "INR" ? (v / 100000).toFixed(v % 100000 ? 1 : 0) + "L" : v >= 10000 ? Math.round(v / 1000) + "k" : Math.round(v).toLocaleString()); }
+function salaryText(j) {
+  if (!(j.salary_min || j.salary_max)) return "";
+  const per = { month: "/mo", hour: "/hr", day: "/day" }[j.salary_period] || (j.salary_period === "year" ? "/yr" : "");
+  const a = money(j.salary_min, j.currency), b = money(j.salary_max, j.currency);
+  return (a && b && a !== b ? `${a}–${b}` : a || b) + per;
+}
+function ago(d) {
+  if (!d) return "";
+  const days = Math.floor((Date.now() - new Date(d + "T12:00:00Z")) / 864e5);
+  return days <= 0 ? "today" : days === 1 ? "yesterday" : days < 30 ? `${days}d ago` : d;
+}
+function highlight(text, terms) {
+  let s = esc(text);
+  const words = terms.filter((t) => !t.neg).flatMap((t) => t.alts).filter((w) => w.length > 1);
+  for (const w of words) s = s.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>");
+  return s;
+}
+function snippet(j, terms) {
+  const d = (j.description || "").replace(/\s+/g, " ");
+  const words = terms.filter((t) => !t.neg).flatMap((t) => t.alts);
+  let i = -1; for (const w of words) { i = d.toLowerCase().indexOf(w); if (i >= 0) break; }
+  const start = i > 80 ? i - 80 : 0;
+  return (start ? "…" : "") + d.slice(start, start + 240) + (d.length > start + 240 ? "…" : "");
+}
+function card(j, terms) {
+  const m = matchScore(j);
+  const today = new Date().toISOString().slice(0, 10);
+  const badges = [];
+  if (j.first_seen === today) badges.push('<span class="b new">New</span>');
+  if (j.bucket === "abroad" && j.sponsor_level) badges.push(`<span class="b lv-${j.sponsor_level}" title="${esc(LEVEL_HELP[j.sponsor_level])}">${esc((META.levels || {})[j.sponsor_level] || j.sponsor_level)}</span>`);
+  if (j.bucket === "remote_india") badges.push(`<span class="b ${j.remote_unclear ? "warn" : "ok"}">${j.remote_unclear ? "Remote: check India eligibility" : "Open to India"}</span>`);
+  badges.push(`<span class="b" ${j.work_model_inferred ? 'title="Not stated in the posting; assumed"' : ""}>${esc(WORK_LABEL[j.work_model] || j.work_model)}${j.work_model_inferred ? " (likely)" : ""}</span>`);
+  badges.push(`<span class="b">${esc(EMP_LABEL[j.employment_type] || j.employment_type)}</span>`);
+  badges.push(`<span class="b">${esc(j.seniority)}</span>`);
+  const sal = salaryText(j); if (sal) badges.push(`<span class="b">${esc(sal)}</span>`);
+  if (j.salary_check) badges.push(`<span class="b ${j.salary_check.status === "meets" ? "ok" : "warn"}" title="${esc(j.salary_check.detail)}">${j.salary_check.status === "meets" ? "Meets visa salary" : "Below visa salary"}</span>`);
+  if (j.agency) badges.push('<span class="b warn">Recruitment agency</span>');
+  const where = [j.city, j.bucket === "india" ? "" : j.country_name].filter(Boolean).join(", ") || j.location;
+  const open = openDetails.has(j.id);
+  return `<article class="card" data-id="${j.id}">
+    <div class="top">
+      <div>
+        <h2><a href="${esc(j.url)}" target="_blank" rel="noopener">${highlight(j.title, terms)}</a></h2>
+        <div class="sub"><b>${highlight(j.company, terms)}</b> · ${esc(where)} · ${esc(ago(j.posted))} · <span title="${esc(j.function)}">${esc(j.function)}</span></div>
+      </div>
+      <div class="right">${m !== null ? `<span class="match ${m >= 60 ? "m-hi" : m >= 35 ? "m-mid" : "m-lo"}" title="Resume match">${m}% match</span>` : ""}</div>
+    </div>
+    <div class="badges">${badges.join("")}</div>
+    <div class="snip">${highlight(snippet(j, terms), terms)}</div>
+    <div class="actions">
+      <a class="btn small primary" href="${esc(j.url)}" target="_blank" rel="noopener">Apply ↗</a>
+      <button class="btn small" data-act="details" type="button">${open ? "Hide details" : "Details"}</button>
+      <button class="btn small" data-act="email" type="button">Draft outreach</button>
+      <button class="btn small" data-act="save" type="button">${saved.has(j.id) ? "★ Saved" : "☆ Save"}</button>
+      <button class="btn small" data-act="hide" type="button">${hidden.has(j.id) ? "Unhide" : "Hide"}</button>
+    </div>
+    ${open ? details(j) : ""}
+  </article>`;
+}
+function details(j) {
+  const rows = [
+    ["Location", j.location],
+    ["Visa / permit", j.visa_note],
+    j.sponsor_evidence ? ["From the posting", "“" + j.sponsor_evidence + "”"] : null,
+    j.sponsor_match ? ["Register match", `${j.sponsor_match.register.toUpperCase()} register: “${j.sponsor_match.name}”`] : null,
+    j.salary_check ? ["Salary check", j.salary_check.detail] : null,
+    ["Sources", (j.sources || []).join(", ")],
+    ["First seen", j.first_seen]
+  ].filter(Boolean);
+  return `<div class="details"><div class="kv">${rows.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join("")}</div>
+    <div class="desc">${esc(j.description || "No description provided by the source. Open the posting for full details.")}</div></div>`;
+}
+let current = [];
+function render() {
+  writeHash();
+  renderTabs();
+  renderFilters();
+  current = filtered();
+  const terms = parseQuery(S.q);
+  $("count").textContent = `${current.length.toLocaleString()} job${current.length === 1 ? "" : "s"}`;
+  const shown = current.slice(0, S.limit);
+  $("list").innerHTML = shown.length ? shown.map((j) => card(j, terms)).join("") :
+    `<div class="empty">${DATA.length ? "No jobs match these filters. Try removing a filter or keyword." : "No jobs yet. The first daily run fills this page."}</div>`;
+  $("btnMore").hidden = current.length <= S.limit;
+  $("btnMore").textContent = `Show more (${(current.length - S.limit).toLocaleString()} left)`;
+}
+
+// ---------------------------------------------------------------- outreach draft
+let emailJob = null;
+const VISA_LINE = {
+  stated: (j) => `I noticed the role offers visa sponsorship. I'm an Indian national, ready to relocate to ${j.city || j.country_name}`,
+  employer_standard: (j) => `I'm an Indian national ready to relocate to ${j.city || j.country_name} on an employer-sponsored employment visa, with degree attestation in progress or ready`,
+  licensed: (j) => `As ${j.company} is a licensed visa sponsor, I can join on a ${j.country === "NL" ? "Highly Skilled Migrant permit" : "Skilled Worker visa"} and relocate from India`,
+  salary_eligible: (j) => `I hold a recognised degree, so I'm eligible for the EU Blue Card at this salary level and can relocate from India`,
+  h1b_history: (j) => `I'm based in India and would need H-1B sponsorship, which I understand ${j.company} has supported before`,
+  relocation: (j) => `I'm based in India and would need visa support along with relocation`,
+  unverified: (j) => `I'm based in India and would need visa sponsorship to relocate`
+};
+function buildEmail() {
+  const j = emailJob; if (!j) return;
+  const p = { name: $("pName").value.trim(), headline: $("pHeadline").value.trim(), win: $("pWin").value.trim(), notice: $("pNotice").value.trim() };
+  store.set("profile", p);
+  let visaLine = "";
+  if (j.bucket === "abroad") visaLine = (VISA_LINE[j.sponsor_level] || VISA_LINE.unverified)(j) + (p.notice ? `, with a ${p.notice} notice period.` : ".");
+  else if (j.bucket === "remote_india") visaLine = `I'm based in India and can work remotely in your required hours${p.notice ? `, starting within ${p.notice}` : ""}.`;
+  else visaLine = p.notice ? `I can join within ${p.notice}.` : "";
+  const body = [
+    `Hi [Name],`,
+    ``,
+    `I'm reaching out about the ${j.title} role at ${j.company}${j.city ? ` (${j.city})` : ""}. I'm ${p.headline ? (/^(a|an|the)\s/i.test(p.headline) ? p.headline : "a " + p.headline) : "[your headline]"}, and the role is a strong match for my background.`,
+    `Most relevant to this role: I ${p.win || "[your strongest relevant result, with a number]"}.`,
+    visaLine,
+    `Would you be open to a 10-minute call this week? My resume is attached.`,
+    ``,
+    `Best regards,`,
+    p.name || "[Your name]"
+  ].filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
+  $("emailText").value = body;
+  const subj = `${j.title} at ${j.company}${p.name ? " - " + p.name : ""}`;
+  $("emailMailto").href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+function openEmail(j) {
+  emailJob = j;
+  const p = store.get("profile", {});
+  $("pName").value = p.name || ""; $("pHeadline").value = p.headline || ""; $("pWin").value = p.win || ""; $("pNotice").value = p.notice || "";
+  buildEmail();
+  $("emailModal").classList.add("show");
+}
+
+// ---------------------------------------------------------------- CSV
+function exportCsv() {
+  const cols = ["title", "company", "city", "country_name", "location", "function", "seniority", "employment_type", "work_model", "sponsor_level", "salary", "posted", "url"];
+  const rows = [cols.join(",")].concat(current.map((j) => cols.map((c) => {
+    const v = c === "salary" ? salaryText(j) : c === "sponsor_level" ? ((META.levels || {})[j[c]] || "") : j[c];
+    return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  }).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + rows.join("\n")], { type: "text/csv" }));
+  a.download = `hr-jobs-${S.tab}-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+}
+
+// ---------------------------------------------------------------- events
+function toggleIn(arr, v) { const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); }
+document.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-tab]");
+  if (tab) { S.tab = tab.dataset.tab; S.limit = 40; render(); window.scrollTo({ top: 0 }); return; }
+  const chip = e.target.closest(".chip[data-key]");
+  if (chip) { toggleIn(S[chip.dataset.key], chip.dataset.val); S.limit = 40; render(); return; }
+  const act = e.target.closest("[data-act]");
+  if (act) {
+    const id = act.closest(".card").dataset.id; const j = DATA.find((x) => x.id === id);
+    const a = act.dataset.act;
+    if (a === "details") openDetails.has(id) ? openDetails.delete(id) : openDetails.add(id);
+    if (a === "save") { saved.has(id) ? saved.delete(id) : saved.add(id); store.set("saved", [...saved]); }
+    if (a === "hide") { hidden.has(id) ? hidden.delete(id) : hidden.add(id); store.set("hidden", [...hidden]); }
+    if (a === "email") { openEmail(j); return; }
+    render(); return;
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".chip[data-key]")) { e.preventDefault(); e.target.click(); }
+  if (e.key === "Escape") document.querySelectorAll(".modal-bg.show").forEach((m) => m.classList.remove("show"));
+});
+document.addEventListener("change", (e) => {
+  const cb = e.target.closest("input[type=checkbox][data-key]");
+  if (cb) { toggleIn(S[cb.dataset.key], cb.dataset.val); S.limit = 40; render(); }
+});
+let qTimer;
+$("q").addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.q = e.target.value; S.limit = 40; render(); }, 180); });
+$("fDays").addEventListener("change", (e) => { S.days = +e.target.value; render(); });
+$("fSalary").addEventListener("change", (e) => { S.salary = e.target.checked; render(); });
+$("fSalaryOk").addEventListener("change", (e) => { S.salaryOk = e.target.checked; render(); });
+$("fNoAgency").addEventListener("change", (e) => { S.noAgency = e.target.checked; render(); });
+$("fHideHidden").addEventListener("change", (e) => { S.hideHidden = e.target.checked; render(); });
+$("sort").addEventListener("change", (e) => { S.sort = e.target.value; render(); });
+$("btnMore").addEventListener("click", () => { S.limit += 40; render(); });
+$("btnReset").addEventListener("click", () => {
+  Object.assign(S, { q: "", city: [], country: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], emp: [], work: [], days: 0, salary: false, salaryOk: false, noAgency: false, limit: 40 });
+  render();
+});
+$("btnFilters").addEventListener("click", () => $("filters").classList.toggle("open"));
+$("btnCsv").addEventListener("click", exportCsv);
+$("btnShare").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(location.href); $("btnShare").textContent = "Link copied"; } catch (e) { $("btnShare").textContent = "Copy from address bar"; }
+  setTimeout(() => ($("btnShare").textContent = "Copy link"), 1800);
+});
+$("btnHelp").addEventListener("click", () => {
+  $("legend").innerHTML = LEVEL_ORDER.map((k) => `<div><span class="b lv-${k}">${esc((META.levels || {})[k] || k)}</span><span>${esc(LEVEL_HELP[k])}</span></div>`).join("");
+  $("helpModal").classList.add("show");
+});
+$("helpClose").addEventListener("click", () => $("helpModal").classList.remove("show"));
+$("emailClose").addEventListener("click", () => $("emailModal").classList.remove("show"));
+for (const id of ["pName", "pHeadline", "pWin", "pNotice"]) $(id).addEventListener("input", buildEmail);
+$("emailCopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("emailText").value); $("emailCopy").textContent = "Copied"; }
+  catch (e) { $("emailText").select(); $("emailCopy").textContent = "Press Ctrl/Cmd+C"; }
+  setTimeout(() => ($("emailCopy").textContent = "Copy"), 1600);
+});
+document.querySelectorAll(".modal-bg").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("show"); }));
+$("resumeFile").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) setResume(await readResumeFile(f)); });
+let rTimer;
+$("resumeText").addEventListener("input", (e) => { clearTimeout(rTimer); rTimer = setTimeout(() => setResume(e.target.value), 500); });
+$("resumeRemember").addEventListener("change", (e) => { store.set("resumeRemember", e.target.checked); e.target.checked ? store.set("resume", resume.text) : store.del("resume"); });
+$("resumeClear").addEventListener("click", () => { $("resumeFile").value = ""; setResume("", false); if (S.sort === "match") { S.sort = "new"; render(); } });
+
+// ---------------------------------------------------------------- boot
+(async function boot() {
+  readHash();
+  $("resumeRemember").checked = !!store.get("resumeRemember", false);
+  try {
+    const r = await fetch("data/jobs.json", { cache: "no-cache" });
+    META = await r.json();
+    DATA = META.jobs || [];
+    const when = META.generated_at ? new Date(META.generated_at) : null;
+    $("meta").textContent = when ? `${DATA.length.toLocaleString()} HR jobs · updated ${when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}` : "No data yet";
+  } catch (e) {
+    $("meta").textContent = "Couldn't load job data";
+  }
+  const saved_resume = store.get("resume", "");
+  if (saved_resume) setResume(saved_resume, true); else render();
+})();
+</script>
+</body>
+</html>

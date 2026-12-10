@@ -1,0 +1,48 @@
+{
+  "_note": "Edit this file to change what the daily run searches for. Search terms are sent to the APIs; title rules in src/classify.py decide what counts as an HR / Talent / People job.",
+
+  "max_age_days": 30,
+
+  "search_terms": [
+    "recruiter",
+    "talent acquisition",
+    "human resources",
+    "HR business partner",
+    "people operations",
+    "HR manager",
+    "HR generalist",
+    "compensation benefits",
+    "learning development",
+    "HR operations"
+  ],
+
+  "india": {
+    "cities_to_query": [
+      "Bengaluru", "Mumbai", "Delhi", "Gurugram", "Noida", "Hyderabad",
+      "Chennai", "Pune", "Kolkata", "Ahmedabad"
+    ]
+  },
+
+  "abroad": {
+    "adzuna_countries": ["gb", "nl", "de", "us", "ca", "au", "sg"],
+    "jooble_locations": [
+      "Dubai", "Abu Dhabi", "Riyadh", "Doha", "Muscat", "Kuwait", "Bahrain",
+      "Singapore", "Dublin", "London", "Amsterdam", "Berlin", "Toronto"
+    ]
+  },
+
+  "budgets": {
+    "_note": "Caps per daily run so free-tier quotas are never exceeded.",
+    "adzuna_calls": 120,
+    "adzuna_pages_per_query": 2,
+    "jooble_calls": 60,
+    "reed_calls": 20,
+    "himalayas_pages": 15,
+    "arbeitnow_pages": 15,
+    "company_board_delay_sec": 1.0
+  },
+
+  "feed": {
+    "description_chars": 1200
+  }
+}

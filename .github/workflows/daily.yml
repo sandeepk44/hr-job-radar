@@ -1,0 +1,64 @@
+name: Daily HR job refresh
+
+on:
+  schedule:
+    - cron: "30 0 * * *"      # 00:30 UTC = 06:00 IST (GitHub may start it a little late)
+  workflow_dispatch:           # "Run workflow" button for manual runs
+    inputs:
+      force_sponsors:
+        description: "Re-download sponsor registers now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write              # commit the refreshed feed
+  actions: write               # keep the schedule from being auto-disabled
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m pytest -q tests
+
+      - name: Fetch, classify and build feed
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
+          REED_API_KEY: ${{ secrets.REED_API_KEY }}
+          US_H1B_CSV_URLS: ${{ vars.US_H1B_CSV_URLS }}
+        run: python src/main.py ${{ inputs.force_sponsors && '--force-sponsors' || '' }}
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data data/sponsors
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Daily refresh $(date -u +%F)"
+            git push
+          fi
+
+      - name: Keep the daily schedule active
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable" || true

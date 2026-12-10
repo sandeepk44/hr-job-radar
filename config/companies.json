@@ -1,0 +1,23 @@
+{
+  "_note": "Company career boards polled directly (no key needed). The slug is the part of the board URL after the domain, e.g. boards.greenhouse.io/<slug>, jobs.lever.co/<slug>, jobs.ashbyhq.com/<slug>, jobs.smartrecruiters.com/<slug>. Slugs that fail are listed in docs/data/health.json after each run - remove or fix them. Add companies you care about.",
+
+  "greenhouse": [
+    "stripe", "airbnb", "databricks", "cloudflare", "coinbase", "gitlab", "okta",
+    "twilio", "datadog", "mongodb", "elastic", "pinterest", "dropbox", "reddit",
+    "discord", "lyft", "instacart", "asana", "figma", "postman", "browserstack",
+    "phonepe", "remotecom", "hubspot", "samsara", "toast", "grammarly", "canva"
+  ],
+
+  "lever": [
+    "razorpay", "cred", "meesho", "zeta", "spotify", "palantir", "atlan", "plaid"
+  ],
+
+  "ashby": [
+    "openai", "notion", "ramp", "linear", "deel", "multiverse", "zapier", "confluent",
+    "sarvam", "rippling"
+  ],
+
+  "smartrecruiters": [
+    "Visa", "BoschGroup", "ServiceNow", "Wise", "Equinix"
+  ]
+}
