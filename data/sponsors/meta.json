@@ -1,0 +1,17 @@
+{
+  "uk": {
+    "updated": "2026-12-10T07:49:31",
+    "count": 126958,
+    "ok": true
+  },
+  "nl": {
+    "updated": "2026-12-10T07:49:33",
+    "count": 13121,
+    "ok": true
+  },
+  "us": {
+    "ok": false,
+    "error": "no H-1B export URL worked (set US_H1B_CSV_URLS or add data/sponsors/manual/us_*.csv)",
+    "last_attempt": "2026-12-10T07:49:33"
+  }
+}

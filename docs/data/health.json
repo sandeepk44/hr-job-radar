@@ -1,0 +1,305 @@
+{
+  "run_at": "2026-12-10T07:49:33+00:00",
+  "sources": {
+    "adzuna": {
+      "ok": true,
+      "fetched": 1600,
+      "seconds": 45.5,
+      "kept": 499
+    },
+    "jooble": {
+      "ok": true,
+      "fetched": 266,
+      "seconds": 28.9,
+      "kept": 105
+    },
+    "reed": {
+      "ok": true,
+      "fetched": 1200,
+      "seconds": 9.1,
+      "kept": 1064
+    },
+    "himalayas": {
+      "ok": true,
+      "fetched": 299,
+      "seconds": 16.7,
+      "kept": 20
+    },
+    "remotive": {
+      "ok": true,
+      "fetched": 13,
+      "seconds": 0.1
+    },
+    "jobicy": {
+      "ok": true,
+      "fetched": 49,
+      "seconds": 0.3
+    },
+    "remoteok": {
+      "ok": true,
+      "fetched": 3,
+      "seconds": 0.7,
+      "kept": 1
+    },
+    "arbeitnow": {
+      "ok": true,
+      "fetched": 156,
+      "seconds": 17.2,
+      "kept": 149
+    },
+    "greenhouse": {
+      "ok": true,
+      "fetched": 180,
+      "seconds": 32.2,
+      "kept": 137
+    },
+    "lever": {
+      "ok": true,
+      "fetched": 20,
+      "seconds": 9.7,
+      "kept": 20
+    },
+    "ashby": {
+      "ok": true,
+      "fetched": 63,
+      "seconds": 10.8,
+      "kept": 62
+    },
+    "smartrecruiters": {
+      "ok": true,
+      "fetched": 37,
+      "seconds": 16.7,
+      "kept": 33
+    }
+  },
+  "boards": {
+    "greenhouse:stripe": {
+      "ok": true,
+      "hr_jobs": 23
+    },
+    "greenhouse:airbnb": {
+      "ok": true,
+      "hr_jobs": 4
+    },
+    "greenhouse:databricks": {
+      "ok": true,
+      "hr_jobs": 11
+    },
+    "greenhouse:cloudflare": {
+      "ok": true,
+      "hr_jobs": 13
+    },
+    "greenhouse:coinbase": {
+      "ok": true,
+      "hr_jobs": 4
+    },
+    "greenhouse:gitlab": {
+      "ok": true,
+      "hr_jobs": 15
+    },
+    "greenhouse:okta": {
+      "ok": true,
+      "hr_jobs": 13
+    },
+    "greenhouse:twilio": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "greenhouse:datadog": {
+      "ok": true,
+      "hr_jobs": 27
+    },
+    "greenhouse:mongodb": {
+      "ok": true,
+      "hr_jobs": 28
+    },
+    "greenhouse:elastic": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:pinterest": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:dropbox": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "greenhouse:reddit": {
+      "ok": true,
+      "hr_jobs": 4
+    },
+    "greenhouse:discord": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:lyft": {
+      "ok": true,
+      "hr_jobs": 7
+    },
+    "greenhouse:instacart": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "greenhouse:asana": {
+      "ok": true,
+      "hr_jobs": 7
+    },
+    "greenhouse:figma": {
+      "ok": true,
+      "hr_jobs": 6
+    },
+    "greenhouse:postman": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/postman/jobs?content=true"
+    },
+    "greenhouse:browserstack": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/browserstack/jobs?content=true"
+    },
+    "greenhouse:phonepe": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/phonepe/jobs?content=true"
+    },
+    "greenhouse:remotecom": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:hubspot": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/hubspot/jobs?content=true"
+    },
+    "greenhouse:samsara": {
+      "ok": true,
+      "hr_jobs": 6
+    },
+    "greenhouse:toast": {
+      "ok": true,
+      "hr_jobs": 5
+    },
+    "greenhouse:grammarly": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/grammarly/jobs?content=true"
+    },
+    "greenhouse:canva": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/canva/jobs?content=true"
+    },
+    "lever:razorpay": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://api.lever.co/v0/postings/razorpay?mode=json"
+    },
+    "lever:cred": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "lever:meesho": {
+      "ok": true,
+      "hr_jobs": 6
+    },
+    "lever:zeta": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "lever:spotify": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "lever:palantir": {
+      "ok": true,
+      "hr_jobs": 11
+    },
+    "lever:atlan": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://api.lever.co/v0/postings/atlan?mode=json"
+    },
+    "lever:plaid": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://api.lever.co/v0/postings/plaid?mode=json"
+    },
+    "ashby:openai": {
+      "ok": true,
+      "hr_jobs": 39
+    },
+    "ashby:notion": {
+      "ok": true,
+      "hr_jobs": 14
+    },
+    "ashby:ramp": {
+      "ok": true,
+      "hr_jobs": 9
+    },
+    "ashby:linear": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "ashby:deel": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "ashby:multiverse": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "ashby:zapier": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "ashby:confluent": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "ashby:sarvam": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:rippling": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://api.ashbyhq.com/posting-api/job-board/rippling?includeCompensation=true"
+    },
+    "smartrecruiters:Visa": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "smartrecruiters:BoschGroup": {
+      "ok": true,
+      "hr_jobs": 31
+    },
+    "smartrecruiters:ServiceNow": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "smartrecruiters:Wise": {
+      "ok": true,
+      "hr_jobs": 6
+    },
+    "smartrecruiters:Equinix": {
+      "ok": true,
+      "hr_jobs": 0
+    }
+  },
+  "sponsor_registers": {
+    "uk": {
+      "updated": "2026-12-10T07:49:31",
+      "count": 126958,
+      "ok": true
+    },
+    "nl": {
+      "updated": "2026-12-10T07:49:33",
+      "count": 13121,
+      "ok": true
+    },
+    "us": {
+      "ok": false,
+      "error": "no H-1B export URL worked (set US_H1B_CSV_URLS or add data/sponsors/manual/us_*.csv)",
+      "last_attempt": "2026-12-10T07:49:33"
+    }
+  },
+  "http_calls": 229,
+  "new_today": 1345,
+  "counts": {
+    "india": 103,
+    "abroad": 1235,
+    "remote_india": 7
+  }
+}
