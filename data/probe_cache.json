@@ -1,0 +1,718 @@
+{
+  "job badger": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "pin": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "9am": {
+    "checked": "2026-12-10",
+    "hit": "workable:9am"
+  },
+  "threads": {
+    "checked": "2026-12-10",
+    "hit": "workable:threads"
+  },
+  "stepstone": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:stepstone"
+  },
+  "arbeitnow": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "arbeitsagentur": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "alleskralle": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "scalerr": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "fratch": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "defencejobs": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "mercierconsultancygroup": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "google": {
+    "checked": "2026-12-10",
+    "hit": "breezy:google"
+  },
+  "remanence": {
+    "checked": "2026-12-10",
+    "hit": "ashby:remanence"
+  },
+  "engine": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:engine"
+  },
+  "gusto": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:gusto"
+  },
+  "clear": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:clear"
+  },
+  "loenbro": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:loenbro"
+  },
+  "metropolis": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:metropolis"
+  },
+  "jobleads": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "beacon ai": {
+    "checked": "2026-12-10",
+    "hit": "ashby:beaconai"
+  },
+  "fanatics": {
+    "checked": "2026-12-10",
+    "hit": "workable:fanatics"
+  },
+  "clera": {
+    "checked": "2026-12-10",
+    "hit": "ashby:clera"
+  },
+  "wsp": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "unitedhealth": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "target": {
+    "checked": "2026-12-10",
+    "hit": "workable:target"
+  },
+  "astellas pharma": {
+    "checked": "2026-12-10",
+    "hit": "workable:astellas-pharma"
+  },
+  "marriott": {
+    "checked": "2026-12-10",
+    "hit": "workable:marriott"
+  },
+  "hyatt": {
+    "checked": "2026-12-10",
+    "hit": "workable:hyatt"
+  },
+  "iqvia": {
+    "checked": "2026-12-10",
+    "hit": "workable:iqvia"
+  },
+  "ihg": {
+    "checked": "2026-12-10",
+    "hit": "workable:ihg"
+  },
+  "icon clinical research": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ibm": {
+    "checked": "2026-12-10",
+    "hit": "workable:ibm"
+  },
+  "edb": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:edb"
+  },
+  "brink s": {
+    "checked": "2026-12-10",
+    "hit": "workable:brinks"
+  },
+  "albertsons companies": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "artech infosystems": {
+    "checked": "2026-12-10",
+    "hit": "workable:artech-infosystems"
+  },
+  "smartdocs business solutions": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "syncup": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "heads up for tails": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "mindtel": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "globelance": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "krwizard": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "indigo": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:indigo"
+  },
+  "iassess consultants": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "headsup": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "commscope": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "cielo": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "phonepe": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "datamark": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "exo edge advantage": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "mailercloud": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ltm": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "pepsico": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "happiest resume": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "trigent software": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "trispoke managed services": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "wtw": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "corning": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "bechtel": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "jobgether": {
+    "checked": "2026-12-10",
+    "hit": "lever:jobgether"
+  },
+  "msd": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "atkinsréalis": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "marriott hotels resorts": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "sagility": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "genpact": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "stefanini": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "apparel": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "kartik consultant": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "revantage": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "athena health": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "adani": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "concentrix": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "paytm payments services": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "amazon": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "micron": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "exl": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "sid s farm": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "indian institute of management bangalore": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "sigmoid": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:sigmoid"
+  },
+  "bny": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "amgen": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "accurate background": {
+    "checked": "2026-12-10",
+    "hit": "smartrecruiters:accuratebackground"
+  },
+  "dc consultants": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ciklum": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "vanderlande industries": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "baxter": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "accenture": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "citco": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "financial services": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "taboola": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:taboola"
+  },
+  "google operations center": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "bank": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "marketstar": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "mondelēz": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "kyara consulting": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "browserstack": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "alight services": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "zebra technologies": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "air liquide": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "qube cinema": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "channel factory": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "n human resources and management systems": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "primum talent": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "agileengine": {
+    "checked": "2026-12-10",
+    "hit": "smartrecruiters:agileengine"
+  },
+  "zscaler": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:zscaler"
+  },
+  "world wide technology": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "veralto": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "vontier": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ups": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ul": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "thermofisher scientific": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "teva pharmaceuticals": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "te connectivity": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "s and p global": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ukg": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "tiaa": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "j and j family of companies": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "diageo": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "general motors": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "hsbc": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "stryker": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "wells fargo": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "jensen hughes": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:jensenhughes"
+  },
+  "ensono": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:ensono"
+  },
+  "cdm smith": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "amdocs": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "vanguard": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ericsson": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "masadir hr services": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "expedia": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "lt larsen and toubro": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "epiq": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "instawork": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:instawork"
+  },
+  "genesys": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "telstra": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "wells fargo bank": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "dxc technology": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "axi": {
+    "checked": "2026-12-10",
+    "hit": "recruitee:axi"
+  },
+  "apex": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:apex"
+  },
+  "allegion": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "genesis": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:genesis"
+  },
+  "mellow vault": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "humppl": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ablecredit": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "goldman sachs": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "dexcom": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "shippeo": {
+    "checked": "2026-12-10",
+    "hit": "smartrecruiters:shippeo"
+  },
+  "rec2 recruitment": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "honeycomb jobs": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:honeycomb"
+  },
+  "summer browning": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:summer"
+  },
+  "springer capital": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "experis": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "cheshire west and chester council": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "rnli": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "middlesbrough council": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "sodexo": {
+    "checked": "2026-12-10",
+    "hit": "smartrecruiters:sodexo"
+  },
+  "usp college": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "connect with": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "boughey": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "homerton college cambridge": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "siamo": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "dean trust": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "agricultural recruitment specialists": {
+    "checked": "2026-12-10",
+    "hit": "smartrecruiters:agriculturalrecruitmentspecialists"
+  },
+  "technical network": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "abacus care": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:abacus"
+  },
+  "salutem care and education": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "rtx": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "mondelez": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "intercontinental exchange": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "acosta": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "awe": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "essential employment": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "webuyvintage": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "resolve to save lives": {
+    "checked": "2026-12-10",
+    "hit": "greenhouse:resolvetosavelives"
+  },
+  "mcs": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "reed": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "ch and": {
+    "checked": "2026-12-10",
+    "hit": null
+  },
+  "cityfibre": {
+    "checked": "2026-12-10",
+    "hit": "smartrecruiters:cityfibre"
+  }
+}
