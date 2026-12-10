@@ -112,6 +112,7 @@ class FakeHttp:
 def test_end_to_end(tmp_path, monkeypatch):
     for k in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "JOOBLE_API_KEY", "REED_API_KEY"):
         monkeypatch.setenv(k, "x")
+    monkeypatch.setenv("JOOBLE_KEYS", "ae=testkeyae1,in=testkeyin1")
     sp = tmp_path / "sponsors"
     (sp / "manual").mkdir(parents=True)
     (sp / "manual" / "uk_test.csv").write_text("Organisation Name\nStripe Payments UK Ltd\n")
@@ -171,6 +172,7 @@ def test_end_to_end(tmp_path, monkeypatch):
     assert health["boards"]["greenhouse:badslug"]["ok"] is False
     assert health["boards"]["greenhouse:stripe"]["ok"] is True
     assert health["jooble_by_country"]["ae"]["host"] == "ae.jooble.org"
+    assert "skipped" in health["jooble_by_country"]["sa"]          # no key for Saudi site
     assert json.loads((tmp_path / "jooble_usage.json").read_text())
 
     # second run: a closed board job disappears, others persist
@@ -208,3 +210,15 @@ def test_us_lca_parser(monkeypatch):
         def get_bytes(self, url, timeout=120):
             return buf.getvalue()
     assert sponsors._fetch_us(H()) == {"Stripe, Inc."}
+
+
+def test_redact(monkeypatch):
+    fake = "00000000-1111-2222-3333-444444444444"   # made-up key
+    monkeypatch.setenv("JOOBLE_API_KEY", fake)
+    monkeypatch.setenv("JOOBLE_KEYS", "ae=abcdef123456,sa=zzzzzz999999")
+    monkeypatch.setenv("ADZUNA_APP_KEY", "adzsecret99")
+    h = {"e": f"403 for url: https://in.jooble.org/api/{fake}",
+         "f": "https://api.adzuna.com/v1/api/jobs/in/search/1?app_id=1&app_key=adzsecret99", "g": "key abcdef123456"}
+    out = json.dumps(main.redact(h))
+    for sec in (fake, "adzsecret99", "abcdef123456"):
+        assert sec not in out

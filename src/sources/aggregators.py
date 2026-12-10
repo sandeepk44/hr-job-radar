@@ -70,7 +70,7 @@ def adzuna(http, cfg, ctx):
 
 def _jooble_keys():
     """JOOBLE_KEYS="in=KEY1,ae=KEY2,sa=KEY3" (one key per Jooble country site).
-    JOOBLE_API_KEY alone is tried on every configured country site."""
+    JOOBLE_API_KEY is used on jooble.org (United States) only - keys are refused on other country sites."""
     keys = {}
     for part in (os.getenv("JOOBLE_KEYS") or "").replace(";", ",").split(","):
         if "=" in part:
@@ -92,8 +92,10 @@ def jooble(http, cfg, ctx):
     report = ctx.setdefault("jooble", {})
     out = []
     for cc, loc in jcfg["countries"].items():
-        key = keys.get(cc) or default_key
+        # Jooble keys are tied to one country site; the plain JOOBLE_API_KEY is used on jooble.org (US) only
+        key = keys.get(cc) or (default_key if cc == "us" else None)
         if not key:
+            report[cc] = {"skipped": f"add a key from https://{cc}.jooble.org/api/about to JOOBLE_KEYS as {cc}=KEY"}
             continue
         kid = hashlib.sha1(key.encode()).hexdigest()[:8]
         host = "jooble.org" if cc == "us" else f"{cc}.jooble.org"
@@ -107,7 +109,7 @@ def jooble(http, cfg, ctx):
             try:
                 data = http.post_json(f"https://{host}/api/{key}", {"keywords": term, "location": loc, "page": "1"})
             except Exception as e:  # noqa: BLE001
-                err = str(e)[:120]
+                err = str(e).replace(key, "***")[:120]
                 usage[kid] = usage.get(kid, 0) + 1
                 break
             calls += 1

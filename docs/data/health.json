@@ -501,28 +501,28 @@
       "calls": 0,
       "jobs": 0,
       "key_used_total": 1,
-      "error": "403 Client Error: Forbidden for url: https://in.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://in.jooble.org/api/***"
     },
     "ae": {
       "host": "ae.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 2,
-      "error": "403 Client Error: Forbidden for url: https://ae.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://ae.jooble.org/api/***"
     },
     "sa": {
       "host": "sa.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 3,
-      "error": "403 Client Error: Forbidden for url: https://sa.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://sa.jooble.org/api/***"
     },
     "qa": {
       "host": "qa.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 4,
-      "error": "403 Client Error: Forbidden for url: https://qa.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://qa.jooble.org/api/***"
     },
     "om": {
       "host": "om.jooble.org",
@@ -536,56 +536,56 @@
       "calls": 0,
       "jobs": 0,
       "key_used_total": 6,
-      "error": "403 Client Error: Forbidden for url: https://kw.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://kw.jooble.org/api/***"
     },
     "bh": {
       "host": "bh.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 7,
-      "error": "403 Client Error: Forbidden for url: https://bh.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://bh.jooble.org/api/***"
     },
     "sg": {
       "host": "sg.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 8,
-      "error": "403 Client Error: Forbidden for url: https://sg.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://sg.jooble.org/api/***"
     },
     "my": {
       "host": "my.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 9,
-      "error": "403 Client Error: Forbidden for url: https://my.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://my.jooble.org/api/***"
     },
     "hk": {
       "host": "hk.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 10,
-      "error": "403 Client Error: Forbidden for url: https://hk.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://hk.jooble.org/api/***"
     },
     "au": {
       "host": "au.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 11,
-      "error": "403 Client Error: Forbidden for url: https://au.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://au.jooble.org/api/***"
     },
     "nz": {
       "host": "nz.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 12,
-      "error": "403 Client Error: Forbidden for url: https://nz.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://nz.jooble.org/api/***"
     },
     "za": {
       "host": "za.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 13,
-      "error": "403 Client Error: Forbidden for url: https://za.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://za.jooble.org/api/***"
     },
     "ke": {
       "host": "ke.jooble.org",
@@ -599,21 +599,21 @@
       "calls": 0,
       "jobs": 0,
       "key_used_total": 15,
-      "error": "403 Client Error: Forbidden for url: https://ng.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://ng.jooble.org/api/***"
     },
     "eg": {
       "host": "eg.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 16,
-      "error": "403 Client Error: Forbidden for url: https://eg.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://eg.jooble.org/api/***"
     },
     "ie": {
       "host": "ie.jooble.org",
       "calls": 0,
       "jobs": 0,
       "key_used_total": 17,
-      "error": "403 Client Error: Forbidden for url: https://ie.jooble.org/api/1e237cd8-d40d-41e3-aeec-1e6e404ba38c"
+      "error": "403 Client Error: Forbidden for url: https://ie.jooble.org/api/***"
     }
   },
   "web_search": {

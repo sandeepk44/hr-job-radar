@@ -51,6 +51,27 @@ FEED = DOCS_DATA / "jobs.json"
 ATS_SOURCES = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "personio", "workday", "breezy", "oracle"}
 
 
+SECRET_ENV = ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "JOOBLE_API_KEY", "JOOBLE_KEYS", "REED_API_KEY",
+              "TAVILY_API_KEY", "SERPER_API_KEY")
+
+
+def redact(obj):
+    """Remove API keys from anything written to the public site (errors can contain request URLs)."""
+    import json as _json
+    import os as _os
+    import re as _re
+    text = _json.dumps(obj, ensure_ascii=False)
+    secrets = []
+    for name in SECRET_ENV:
+        v = _os.getenv(name) or ""
+        secrets += [x.split("=", 1)[-1] for x in _re.split(r"[,;]", v) if x.strip()]
+    for sec in sorted({x.strip() for x in secrets if len(x.strip()) >= 6}, key=len, reverse=True):
+        text = text.replace(sec, "***")
+    text = _re.sub(r"(/api/)[0-9a-f]{8}-[0-9a-f-]{27,}", r"\1***", text)          # Jooble key in URL path
+    text = _re.sub(r"(app_key|app_id|api_key|apikey|key)=[^&\s\"']+", r"\1=***", text, flags=_re.I)
+    return _json.loads(text)
+
+
 def _key(*parts) -> str:
     s = "|".join(sponsors.norm_name(p or "") for p in parts)
     return hashlib.sha1(s.encode()).hexdigest()[:12]
@@ -264,7 +285,7 @@ def run(args) -> int:
     health["http_calls"] = http.calls
     health["new_today"] = sum(1 for j in final if j.get("first_seen") == today)
     health["counts"] = counts
-    save_json(DOCS_DATA / "health.json", health)
+    save_json(DOCS_DATA / "health.json", redact(health))
     log.info("feed written: %d jobs %s (new today: %d)", len(final), counts, health["new_today"])
     ok_sources = sum(1 for v in health["sources"].values() if v.get("ok") and not v.get("skipped"))
     return 0 if ok_sources else 1

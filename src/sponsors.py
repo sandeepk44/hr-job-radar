@@ -46,13 +46,14 @@ def _us_urls(http):
             urls.append(href if href.startswith("http") else "https://www.dol.gov" + href)
     except Exception as e:  # noqa: BLE001
         log.info("DOL page: %s", e)
-    if not urls:  # guess recent file names in both folder layouts
-        y = date.today().year + (1 if date.today().month >= 10 else 0)
-        for fy in (y, y - 1):
-            for q in (4, 3, 2, 1):
-                base = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/"
-                urls += [f"{base}FY{fy % 100}Q{q}/LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx",
-                         f"{base}LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"]
+    # current DOL location is /media/<file>; keep older folder layouts as fallbacks
+    y = date.today().year + (1 if date.today().month >= 10 else 0)
+    for fy in (y, y - 1):
+        for q in (4, 3, 2, 1):
+            name = f"LCA_Disclosure_Data_FY{fy}_Q{q}.xlsx"
+            urls += [f"https://www.dol.gov/media/{name}",
+                     f"https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY{fy % 100}Q{q}/{name}",
+                     f"https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/{name}"]
     def key(u):
         m = re.search(r"FY(\d{4})_Q(\d)", u)
         return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
@@ -148,9 +149,9 @@ def _fetch_us(http):
     from openpyxl import load_workbook
     tried = []
     names = set()
-    for url in _us_urls(http)[:6]:
-        if len(tried) >= 2 and names:
-            break
+    for url in _us_urls(http)[:12]:
+        if names:
+            break  # quarterly files are cumulative for the fiscal year: the newest one is enough
         try:
             data = http.get_bytes(url, timeout=600)
         except Exception as e:  # noqa: BLE001

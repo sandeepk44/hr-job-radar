@@ -56,7 +56,7 @@
     "description_chars": 1200
   },
   "jooble": {
-    "_note": "Jooble serves each country from its own site (in.jooble.org, ae.jooble.org ...). Keys may be valid for one country site only, and some reports say a key has a lifetime limit of ~500 requests; usage is counted in data/jooble_usage.json and stopped at lifetime_cap_per_key. Set JOOBLE_KEYS='in=KEY,ae=KEY,...' or JOOBLE_API_KEY (tried on every site).",
+    "_note": "Jooble keys only work on the country site they were issued for (confirmed: a jooble.org key gets 403 on in./ae./sa./qa.jooble.org). JOOBLE_API_KEY is used for jooble.org (US). For other countries request a key at https://<cc>.jooble.org/api/about and add it to the JOOBLE_KEYS secret as cc=KEY, comma-separated. Usage per key is counted in data/jooble_usage.json and stopped at lifetime_cap_per_key.",
     "terms": [
       "recruiter",
       "talent acquisition"
@@ -64,6 +64,7 @@
     "calls_per_country_per_day": 2,
     "lifetime_cap_per_key": 480,
     "countries": {
+      "us": "United States",
       "in": "India",
       "ae": "United Arab Emirates",
       "sa": "Saudi Arabia",
