@@ -17,7 +17,9 @@ The resume is optional. Anyone can upload or paste one to get a match % on each 
 ```
 GitHub Actions (daily, free)
    ├─ fetch jobs ─ Adzuna · Jooble · Reed · Himalayas · Remotive · Jobicy · RemoteOK · Arbeitnow
-   │              + company career boards (Greenhouse, Lever, Ashby, SmartRecruiters)
+   │              + company careers sites (Greenhouse, Lever, Ashby, SmartRecruiters, Workday,
+   │                Workable, Recruitee, Personio)
+   │              + open-web search for "visa sponsorship" HR jobs (Tavily or Serper)
    ├─ keep HR / Talent / People titles only (rules in src/classify.py)
    ├─ classify: city, country, function, seniority, employment type, work model
    ├─ sponsorship evidence:
@@ -72,6 +74,16 @@ In the repo: **Settings → Secrets and variables → Actions → New repository
 - otherwise tries `JOOBLE_API_KEY` on every country site.
 
 `health.json → jooble_by_country` shows which country sites worked. To get a key for a country, open that country's `xx.jooble.org/api/about` page (e.g. `ae.jooble.org/api/about`) and fill in the form.
+
+### 2b. Open-web search (optional, recommended)
+Searches the web daily for HR jobs that mention visa / work-permit sponsorship, and adds every company careers site it finds to the daily check list (`data/discovered_boards.json`), so coverage grows over time.
+
+| Secret name | Where to get it | Free limit |
+|---|---|---|
+| `TAVILY_API_KEY` | app.tavily.com → sign up (no card) | 1,000 credits/month; tool uses ≤450 searches/month |
+| `SERPER_API_KEY` (alternative) | serper.dev → sign up (no card) | 2,500 searches once; tool uses ≤600/month |
+
+If both are set, Tavily is used. Queries, roles, regions and the monthly cap are in `config/web_search.json`. Jobs found only through search show a "Found by web search" badge; their details come from the search snippet, so open the link before applying.
 
 ### 3. Turn on the web page
 **Settings → Pages → Build and deployment**: Source **Deploy from a branch**, Branch **main**, folder **/docs** → Save.

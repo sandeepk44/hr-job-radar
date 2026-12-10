@@ -1,0 +1,45 @@
+{
+  "_note": "Open-web search for HR jobs that mention visa / work-permit sponsorship. Needs TAVILY_API_KEY (free, 1,000 credits/month, no card) or SERPER_API_KEY (2,500 free queries, one-time). Queries rotate so the full list is covered every few days. Every careers site found (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, Personio, Workday) is added to data/discovered_boards.json and then checked daily for free.",
+
+  "queries_per_day": 15,
+  "monthly_cap": {"tavily": 450, "serper": 600},
+  "results_per_query": 10,
+  "max_discovered_boards": 400,
+
+  "roles": [
+    "recruiter",
+    "talent acquisition",
+    "HR business partner",
+    "HR manager",
+    "people partner",
+    "HR generalist"
+  ],
+
+  "sponsorship_phrases": [
+    "\"visa sponsorship\"",
+    "\"work permit\" sponsorship",
+    "\"employment visa\""
+  ],
+
+  "regions": [
+    "Dubai", "Abu Dhabi", "Saudi Arabia", "Riyadh", "Qatar", "Oman", "Kuwait", "Bahrain",
+    "Singapore", "Malaysia", "Hong Kong", "Japan",
+    "Australia", "New Zealand",
+    "United Kingdom", "Ireland", "Netherlands", "Germany", "Europe",
+    "Canada", "United States",
+    "South Africa", "Kenya", "Nigeria", "Egypt"
+  ],
+
+  "career_site_domains": [
+    "boards.greenhouse.io", "job-boards.greenhouse.io", "jobs.lever.co", "jobs.ashbyhq.com",
+    "jobs.smartrecruiters.com", "apply.workable.com", "recruitee.com", "jobs.personio.de",
+    "jobs.personio.com", "myworkdayjobs.com"
+  ],
+
+  "skip_domains": [
+    "linkedin.com", "indeed.com", "glassdoor.com", "naukri.com", "naukrigulf.com", "bayt.com",
+    "gulftalent.com", "monster.com", "ziprecruiter.com", "simplyhired.com", "jooble.org",
+    "adzuna.com", "reed.co.uk", "facebook.com", "instagram.com", "x.com", "twitter.com",
+    "youtube.com", "reddit.com", "quora.com", "medium.com"
+  ]
+}

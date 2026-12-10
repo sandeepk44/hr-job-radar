@@ -21,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
@@ -43,6 +43,8 @@ jobs:
           JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
           REED_API_KEY: ${{ secrets.REED_API_KEY }}
           JOOBLE_KEYS: ${{ secrets.JOOBLE_KEYS }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           US_H1B_URLS: ${{ vars.US_H1B_URLS }}
         run: python src/main.py ${{ inputs.force_sponsors && '--force-sponsors' || '' }}
 

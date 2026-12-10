@@ -533,6 +533,7 @@ function card(j, terms) {
   const sal = salaryText(j); if (sal) badges.push(`<span class="b">${esc(sal)}</span>`);
   if (j.salary_check) badges.push(`<span class="b ${j.salary_check.status === "meets" ? "ok" : "warn"}" title="${esc(j.salary_check.detail)}">${j.salary_check.status === "meets" ? "Meets visa salary" : "Below visa salary"}</span>`);
   if (j.agency) badges.push('<span class="b warn">Recruitment agency</span>');
+  if ((j.sources || []).length === 1 && j.sources[0] === "web") badges.push('<span class="b" title="Found by open-web search; details come from the search snippet">Found by web search</span>');
   const where = [j.city, j.bucket === "india" ? "" : j.country_name].filter(Boolean).join(", ") || j.location;
   const open = openDetails.has(j.id);
   return `<article class="card" data-id="${j.id}">

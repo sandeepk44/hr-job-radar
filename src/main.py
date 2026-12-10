@@ -21,9 +21,10 @@ import classify as C  # noqa: E402
 import sponsors  # noqa: E402
 import visa  # noqa: E402
 from common import CONFIG, DOCS_DATA, Http, load_json, log, save_json, today_iso  # noqa: E402
-from sources import aggregators, ats, remote_boards  # noqa: E402
+from sources import aggregators, ats, remote_boards, web_search  # noqa: E402
 
 SOURCES = [
+    ("web_search", web_search.web_search),   # first: discovers careers sites polled below
     ("adzuna", aggregators.adzuna),
     ("jooble", aggregators.jooble),
     ("reed", aggregators.reed),
@@ -36,6 +37,10 @@ SOURCES = [
     ("lever", ats.lever),
     ("ashby", ats.ashby),
     ("smartrecruiters", ats.smartrecruiters),
+    ("workable", ats.workable),
+    ("recruitee", ats.recruitee),
+    ("personio", ats.personio),
+    ("workday", ats.workday),
 ]
 
 FEED = DOCS_DATA / "jobs.json"
@@ -87,7 +92,7 @@ def build_job(raw: dict, cfg: dict, rules: dict, registry, today: str) -> dict |
         "city": city,
         "url": raw["url"],
         "sources": [raw["source"]],
-        "board": f"{raw['source']}:{raw['source_id'].split(':')[0]}" if raw.get("ats") else None,
+        "board": raw.get("board"),
         "posted": raw.get("posted") or today,
         "function": C.hr_function(title),
         "seniority": C.seniority(title),
@@ -161,6 +166,9 @@ def run(args) -> int:
         if only and name not in only:
             continue
         t0 = time.time()
+        if name not in ("web_search",) and not ctx.get("_merged"):
+            web_search.merge_discovered(ctx["companies"])  # include careers sites found by web search
+            ctx["_merged"] = True
         try:
             res = fn(http, cfg, ctx)
             if res is None:
@@ -218,6 +226,9 @@ def run(args) -> int:
     save_json(FEED, feed, compact=True)
     health["boards"] = ctx["boards"]
     health["jooble_by_country"] = ctx.get("jooble", {})
+    health["web_search"] = ctx.get("web_search", {})
+    web_search.record_board_health(ctx["boards"])
+    health["discovered_boards"] = len(load_json(web_search.BOARDS, {}) or {})
     health["sponsor_registers"] = sponsor_meta or load_json(sponsors.META, {})
     health["http_calls"] = http.calls
     health["new_today"] = sum(1 for j in final if j.get("first_seen") == today)
