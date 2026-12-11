@@ -1,9 +1,9 @@
 {
   "month": "2026-12",
   "used_this_month": 15,
-  "cursor": 50,
+  "cursor": 85,
   "used": {
-    "tavily": 15,
-    "serper": 20
+    "tavily": 30,
+    "serper": 40
   }
 }

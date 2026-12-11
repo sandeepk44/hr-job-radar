@@ -1,34 +1,34 @@
 {
-  "run_at": "2026-12-10T09:41:21+00:00",
+  "run_at": "2026-12-11T10:00:53+00:00",
   "sources": {
     "web_search": {
       "ok": true,
-      "fetched": 42,
-      "seconds": 74.0
+      "fetched": 34,
+      "seconds": 73.6
     },
     "adzuna": {
       "ok": true,
-      "fetched": 3901,
-      "seconds": 107.1,
-      "kept": 464
+      "fetched": 3942,
+      "seconds": 169.1,
+      "kept": 475
     },
     "jooble": {
       "ok": true,
       "fetched": 240,
-      "seconds": 11.1,
-      "kept": 208
+      "seconds": 9.4,
+      "kept": 209
     },
     "reed": {
       "ok": true,
       "fetched": 1600,
-      "seconds": 12.7,
-      "kept": 476
+      "seconds": 12.9,
+      "kept": 475
     },
     "himalayas": {
       "ok": true,
-      "fetched": 244,
-      "seconds": 17.5,
-      "kept": 9
+      "fetched": 243,
+      "seconds": 15.9,
+      "kept": 8
     },
     "remotive": {
       "ok": true,
@@ -37,60 +37,60 @@
     },
     "jobicy": {
       "ok": true,
-      "fetched": 49,
-      "seconds": 0.3
+      "fetched": 45,
+      "seconds": 0.2
     },
     "remoteok": {
       "ok": true,
-      "fetched": 3,
-      "seconds": 0.8,
+      "fetched": 2,
+      "seconds": 0.4,
       "kept": 1
     },
     "arbeitnow": {
       "ok": true,
-      "fetched": 158,
-      "seconds": 29.5,
-      "kept": 100
+      "fetched": 148,
+      "seconds": 28.9,
+      "kept": 94
     },
     "discovery": {
       "ok": true,
       "fetched": 0,
-      "seconds": 392.6
+      "seconds": 488.3
     },
     "greenhouse": {
       "ok": true,
-      "fetched": 366,
-      "seconds": 80.2,
-      "kept": 256
+      "fetched": 533,
+      "seconds": 94.4,
+      "kept": 415
     },
     "lever": {
       "ok": true,
-      "fetched": 265,
-      "seconds": 18.8,
-      "kept": 34
+      "fetched": 278,
+      "seconds": 47.1,
+      "kept": 32
     },
     "ashby": {
       "ok": true,
-      "fetched": 135,
-      "seconds": 31.4,
-      "kept": 106
+      "fetched": 167,
+      "seconds": 43.0,
+      "kept": 134
     },
     "smartrecruiters": {
       "ok": true,
-      "fetched": 159,
-      "seconds": 76.2,
-      "kept": 85
+      "fetched": 208,
+      "seconds": 84.5,
+      "kept": 128
     },
     "workable": {
       "ok": true,
       "fetched": 0,
-      "seconds": 195.9
+      "seconds": 235.3
     },
     "recruitee": {
       "ok": true,
-      "fetched": 6,
-      "seconds": 2.7,
-      "kept": 1
+      "fetched": 8,
+      "seconds": 7.6,
+      "kept": 2
     },
     "personio": {
       "ok": true,
@@ -99,29 +99,29 @@
     },
     "workday": {
       "ok": true,
-      "fetched": 12,
-      "seconds": 108.5,
-      "kept": 6
+      "fetched": 3,
+      "seconds": 98.8,
+      "kept": 3
     },
     "breezy": {
       "ok": true,
       "fetched": 1,
-      "seconds": 3.8
+      "seconds": 3.5
     },
     "oracle": {
       "ok": true,
-      "fetched": 35,
-      "seconds": 27.4,
+      "fetched": 36,
+      "seconds": 29.6,
       "kept": 27
     },
     "web": {
-      "kept": 40
+      "kept": 33
     }
   },
   "boards": {
     "greenhouse:stripe": {
       "ok": true,
-      "hr_jobs": 23
+      "hr_jobs": 24
     },
     "greenhouse:airbnb": {
       "ok": true,
@@ -133,7 +133,7 @@
     },
     "greenhouse:cloudflare": {
       "ok": true,
-      "hr_jobs": 13
+      "hr_jobs": 15
     },
     "greenhouse:coinbase": {
       "ok": true,
@@ -161,7 +161,7 @@
     },
     "greenhouse:elastic": {
       "ok": true,
-      "hr_jobs": 0
+      "hr_jobs": 1
     },
     "greenhouse:pinterest": {
       "ok": true,
@@ -189,11 +189,11 @@
     },
     "greenhouse:asana": {
       "ok": true,
-      "hr_jobs": 7
+      "hr_jobs": 6
     },
     "greenhouse:figma": {
       "ok": true,
-      "hr_jobs": 6
+      "hr_jobs": 7
     },
     "greenhouse:remotecom": {
       "ok": true,
@@ -201,7 +201,7 @@
     },
     "greenhouse:samsara": {
       "ok": true,
-      "hr_jobs": 6
+      "hr_jobs": 7
     },
     "greenhouse:toast": {
       "ok": true,
@@ -245,7 +245,7 @@
     },
     "greenhouse:accenturefederalservices": {
       "ok": true,
-      "hr_jobs": 13
+      "hr_jobs": 12
     },
     "greenhouse:thesciongroupllc": {
       "ok": true,
@@ -269,7 +269,7 @@
     },
     "greenhouse:eikontherapeutics": {
       "ok": true,
-      "hr_jobs": 5
+      "hr_jobs": 4
     },
     "greenhouse:nationalpublicradioinc": {
       "ok": true,
@@ -285,7 +285,7 @@
     },
     "greenhouse:engine": {
       "ok": true,
-      "hr_jobs": 4
+      "hr_jobs": 3
     },
     "greenhouse:digitalassetcorp": {
       "ok": true,
@@ -297,7 +297,7 @@
     },
     "greenhouse:anthropic": {
       "ok": true,
-      "hr_jobs": 17
+      "hr_jobs": 16
     },
     "greenhouse:stratolaunch-huntsville": {
       "ok": true,
@@ -333,7 +333,7 @@
     },
     "greenhouse:braze": {
       "ok": true,
-      "hr_jobs": 10
+      "hr_jobs": 15
     },
     "greenhouse:stepstone": {
       "ok": true,
@@ -365,7 +365,7 @@
     },
     "greenhouse:taboola": {
       "ok": true,
-      "hr_jobs": 3
+      "hr_jobs": 4
     },
     "greenhouse:zscaler": {
       "ok": true,
@@ -404,6 +404,58 @@
       "hr_jobs": 3
     },
     "greenhouse:resolvetosavelives": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "greenhouse:andurilindustries": {
+      "ok": true,
+      "hr_jobs": 134
+    },
+    "greenhouse:flexport": {
+      "ok": true,
+      "hr_jobs": 8
+    },
+    "greenhouse:freeformfuturecorp": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "greenhouse:sigmacomputing": {
+      "ok": true,
+      "hr_jobs": 6
+    },
+    "greenhouse:mammothbrands": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "greenhouse:saigroup": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "greenhouse:legion": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "greenhouse:coherehealth": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "greenhouse:episodesix": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:fireblocks": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "greenhouse:public": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:prospectus": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:goodman": {
       "ok": true,
       "hr_jobs": 1
     },
@@ -457,11 +509,27 @@
     },
     "lever:jobgether": {
       "ok": true,
-      "hr_jobs": 241
+      "hr_jobs": 251
+    },
+    "lever:jobvite": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "lever:keyloop": {
+      "ok": true,
+      "hr_jobs": 3
+    },
+    "lever:trinet": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "lever:remofirst": {
+      "ok": true,
+      "hr_jobs": 0
     },
     "ashby:openai": {
       "ok": true,
-      "hr_jobs": 40
+      "hr_jobs": 37
     },
     "ashby:notion": {
       "ok": true,
@@ -573,7 +641,55 @@
     },
     "ashby:clera": {
       "ok": true,
+      "hr_jobs": 6
+    },
+    "ashby:stratos": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:Harmonic": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:gecko-robotics": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "ashby:with-fulcrum": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "ashby:claylabs": {
+      "ok": true,
+      "hr_jobs": 6
+    },
+    "ashby:lightyear-ai": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:hedra": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:mercor": {
+      "ok": true,
+      "hr_jobs": 13
+    },
+    "ashby:paraform": {
+      "ok": true,
       "hr_jobs": 5
+    },
+    "ashby:quantumdiamonds": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "ashby:networkright": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:humanarchive": {
+      "ok": true,
+      "hr_jobs": 1
     },
     "smartrecruiters:Visa": {
       "ok": true,
@@ -581,7 +697,7 @@
     },
     "smartrecruiters:BoschGroup": {
       "ok": true,
-      "hr_jobs": 30
+      "hr_jobs": 31
     },
     "smartrecruiters:ServiceNow": {
       "ok": true,
@@ -613,7 +729,7 @@
     },
     "smartrecruiters:NBCUniversal3": {
       "ok": true,
-      "hr_jobs": 15
+      "hr_jobs": 14
     },
     "smartrecruiters:InformaGroupPlc": {
       "ok": true,
@@ -621,7 +737,7 @@
     },
     "smartrecruiters:Bertelsmann-Jobs": {
       "ok": true,
-      "hr_jobs": 37
+      "hr_jobs": 36
     },
     "smartrecruiters:Eurofins": {
       "ok": true,
@@ -648,6 +764,26 @@
       "hr_jobs": 0
     },
     "smartrecruiters:cityfibre": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "smartrecruiters:VTechSolution1": {
+      "ok": true,
+      "hr_jobs": 20
+    },
+    "smartrecruiters:WesternDigital": {
+      "ok": true,
+      "hr_jobs": 28
+    },
+    "smartrecruiters:accor": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "smartrecruiters:sygnasolutions": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "smartrecruiters:procdna": {
       "ok": true,
       "hr_jobs": 0
     },
@@ -711,6 +847,18 @@
       "ok": false,
       "error": "HTTPSConnectionPool(host='apply.workable.com', port=443): Max retries exceeded with url: /api/v1/widget/accounts/artech-infosystems?details=true (Caused by Resp"
     },
+    "workable:the-greater-change-1": {
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='apply.workable.com', port=443): Max retries exceeded with url: /api/v1/widget/accounts/the-greater-change-1?details=true (Caused by Re"
+    },
+    "workable:medwing": {
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='apply.workable.com', port=443): Max retries exceeded with url: /api/v1/widget/accounts/medwing?details=true (Caused by ResponseError('"
+    },
+    "workable:markon": {
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='apply.workable.com', port=443): Max retries exceeded with url: /api/v1/widget/accounts/markon?details=true (Caused by ResponseError('t"
+    },
     "recruitee:support": {
       "ok": false,
       "error": "404 Client Error: Not Found for url: https://support.recruitee.com/api/offers/"
@@ -719,9 +867,25 @@
       "ok": true,
       "hr_jobs": 6
     },
-    "workday:https://workiva.wd503.myworkdayjobs.com/careers": {
+    "recruitee:clanx": {
       "ok": true,
-      "hr_jobs": 3
+      "hr_jobs": 1
+    },
+    "recruitee:applus": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "recruitee:allyourbi": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "recruitee:saga": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "workday:https://workiva.wd503.myworkdayjobs.com/careers": {
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='workiva.wd503.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/workiva/careers/jobs (Caused by ResponseError('t"
     },
     "workday:https://visa.wd5.myworkdayjobs.com/Visa": {
       "ok": false,
@@ -729,23 +893,27 @@
     },
     "workday:https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers": {
       "ok": true,
-      "hr_jobs": 4
+      "hr_jobs": 3
     },
     "workday:https://hntb.wd5.myworkdayjobs.com/HNTB_Careers": {
-      "ok": true,
-      "hr_jobs": 2
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='hntb.wd5.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/hntb/HNTB_Careers/jobs (Caused by ResponseError('too "
     },
     "workday:https://ag.wd3.myworkdayjobs.com/Airbus": {
       "ok": false,
       "error": "HTTPSConnectionPool(host='ag.wd3.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/ag/Airbus/jobs (Caused by ResponseError('too many 429 e"
     },
     "workday:https://pfizer.wd1.myworkdayjobs.com/PfizerCareers": {
-      "ok": true,
-      "hr_jobs": 1
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='pfizer.wd1.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/pfizer/PfizerCareers/jobs (Caused by ResponseError("
     },
     "workday:https://trendmicro.wd3.myworkdayjobs.com/External": {
-      "ok": true,
-      "hr_jobs": 2
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='trendmicro.wd3.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/trendmicro/External/jobs (Caused by ResponseErr"
+    },
+    "workday:https://embl.wd103.myworkdayjobs.com/EMBL": {
+      "ok": false,
+      "error": "HTTPSConnectionPool(host='embl.wd103.myworkdayjobs.com', port=443): Max retries exceeded with url: /wday/cxs/embl/EMBL/jobs (Caused by ResponseError('too many 4"
     },
     "breezy:help": {
       "ok": false,
@@ -765,11 +933,11 @@
     },
     "oracle:https://egug.fa.us2.oraclecloud.com/CX_1": {
       "ok": true,
-      "hr_jobs": 6
+      "hr_jobs": 5
     },
     "oracle:https://jpmc.fa.oraclecloud.com/CX_1001": {
       "ok": true,
-      "hr_jobs": 6
+      "hr_jobs": 7
     },
     "oracle:https://eeho.fa.us2.oraclecloud.com/CX_1": {
       "ok": true,
@@ -777,7 +945,11 @@
     },
     "oracle:https://ejhp.fa.us6.oraclecloud.com/CX_2": {
       "ok": true,
-      "hr_jobs": 9
+      "hr_jobs": 8
+    },
+    "oracle:https://eeho.fa.us2.oraclecloud.com/jobsearch": {
+      "ok": true,
+      "hr_jobs": 2
     }
   },
   "jooble_by_country": {
@@ -785,25 +957,25 @@
       "host": "jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 19
+      "key_used_total": 21
     },
     "in": {
       "host": "in.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 2
+      "key_used_total": 4
     },
     "ae": {
       "host": "ae.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 2
+      "key_used_total": 4
     },
     "sa": {
       "host": "sa.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 2
+      "key_used_total": 4
     },
     "qa": {
       "skipped": "add a key from https://qa.jooble.org/api/about to JOOBLE_KEYS as qa=KEY"
@@ -821,7 +993,7 @@
       "host": "sg.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 2
+      "key_used_total": 4
     },
     "my": {
       "skipped": "add a key from https://my.jooble.org/api/about to JOOBLE_KEYS as my=KEY"
@@ -851,103 +1023,79 @@
       "host": "ie.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 2
+      "key_used_total": 4
     }
   },
   "web_search": {
     "providers": {
       "tavily": {
         "queries": 15,
-        "used_this_month": 15,
+        "used_this_month": 30,
         "monthly_cap": 450
       },
       "serper": {
         "queries": 20,
-        "used_this_month": 20,
+        "used_this_month": 40,
         "monthly_cap": 600
       }
     },
     "queries": 35,
-    "results": 252,
+    "results": 317,
     "new_boards": [
-      "oracle:https://fa-esgu-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
-      "oracle:https://egug.fa.us2.oraclecloud.com/CX_1",
-      "ashby:neurophos",
-      "workable:jeffreym-consulting",
-      "greenhouse:c3iot",
-      "smartrecruiters:Eurofins",
-      "greenhouse:hereio",
-      "oracle:https://jpmc.fa.oraclecloud.com/CX_1001",
-      "breezy:help",
-      "breezy:tsunami-tsolutions",
-      "ashby:mistral.ai",
-      "ashby:Perk",
-      "ashby:workerbase",
-      "greenhouse:skyryse",
-      "ashby:jerry.ai",
-      "greenhouse:alphasense",
-      "greenhouse:waymark",
-      "ashby:EliseAI",
-      "greenhouse:shopmy",
-      "ashby:garage",
-      "oracle:https://eeho.fa.us2.oraclecloud.com/CX_1",
-      "oracle:https://ejhp.fa.us6.oraclecloud.com/CX_2",
-      "workday:https://pfizer.wd1.myworkdayjobs.com/PfizerCareers",
-      "greenhouse:pokemoncareers",
-      "greenhouse:braze",
-      "workday:https://trendmicro.wd3.myworkdayjobs.com/External"
+      "ashby:stratos",
+      "greenhouse:andurilindustries",
+      "workable:the-greater-change-1",
+      "ashby:Harmonic",
+      "smartrecruiters:VTechSolution1",
+      "recruitee:clanx",
+      "ashby:gecko-robotics",
+      "ashby:with-fulcrum",
+      "greenhouse:flexport",
+      "ashby:claylabs",
+      "greenhouse:freeformfuturecorp",
+      "ashby:lightyear-ai",
+      "greenhouse:sigmacomputing",
+      "smartrecruiters:WesternDigital",
+      "ashby:hedra",
+      "ashby:mercor",
+      "ashby:paraform",
+      "greenhouse:mammothbrands",
+      "oracle:https://eeho.fa.us2.oraclecloud.com/jobsearch",
+      "ashby:quantumdiamonds",
+      "workday:https://embl.wd103.myworkdayjobs.com/EMBL"
     ],
-    "web_jobs": 42,
+    "web_jobs": 34,
     "query_cycle_length": 746
   },
   "discovery": {
     "companies_checked": 179,
     "boards_found": [
-      "workable:9am",
-      "workable:threads",
-      "greenhouse:stepstone",
-      "breezy:google",
-      "greenhouse:clear",
-      "greenhouse:loenbro",
-      "greenhouse:metropolis",
-      "ashby:beaconai",
-      "workable:fanatics",
-      "ashby:clera",
-      "workable:target",
-      "workable:astellas-pharma",
-      "workable:marriott",
-      "workable:hyatt",
-      "workable:iqvia",
-      "workable:ihg",
-      "workable:ibm",
-      "greenhouse:edb",
-      "workable:brinks",
-      "workable:artech-infosystems",
-      "greenhouse:indigo",
-      "lever:jobgether",
-      "greenhouse:sigmoid",
-      "smartrecruiters:accuratebackground",
-      "greenhouse:taboola",
-      "smartrecruiters:agileengine",
-      "greenhouse:zscaler",
-      "greenhouse:jensenhughes",
-      "greenhouse:ensono",
-      "greenhouse:instawork",
-      "recruitee:axi",
-      "greenhouse:apex",
-      "greenhouse:genesis",
-      "smartrecruiters:shippeo",
-      "greenhouse:honeycomb",
-      "greenhouse:summer",
-      "smartrecruiters:sodexo",
-      "smartrecruiters:agriculturalrecruitmentspecialists",
-      "greenhouse:abacus",
-      "greenhouse:resolvetosavelives",
-      "smartrecruiters:cityfibre"
+      "workable:medwing",
+      "workable:markon",
+      "recruitee:applus",
+      "ashby:networkright",
+      "smartrecruiters:accor",
+      "lever:jobvite",
+      "smartrecruiters:sygnasolutions",
+      "lever:keyloop",
+      "greenhouse:saigroup",
+      "greenhouse:legion",
+      "ashby:humanarchive",
+      "lever:trinet",
+      "smartrecruiters:procdna",
+      "lever:remofirst",
+      "greenhouse:coherehealth",
+      "greenhouse:episodesix",
+      "greenhouse:fireblocks",
+      "recruitee:allyourbi",
+      "recruitee:saga",
+      "greenhouse:public",
+      "greenhouse:prospectus",
+      "greenhouse:goodman"
     ],
-    "cache_size": 179
+    "cache_size": 358
   },
-  "discovered_boards": 115,
+  "discovered_boards": 158,
   "sponsor_registers": {
     "uk": {
       "updated": "2026-12-10T07:49:31",
@@ -957,7 +1105,7 @@
     "us": {
       "ok": false,
       "error": "no DOL LCA file could be read (set repo variable US_H1B_URLS to the xlsx link, or add data/sponsors/manual/us_*.csv)",
-      "last_attempt": "2026-12-10T09:41:21"
+      "last_attempt": "2026-12-11T10:00:53"
     },
     "nl": {
       "updated": "2026-12-10T08:47:19",
@@ -965,11 +1113,11 @@
       "ok": true
     }
   },
-  "http_calls": 2388,
-  "new_today": 1151,
+  "http_calls": 2822,
+  "new_today": 487,
   "counts": {
-    "india": 94,
-    "abroad": 1050,
-    "remote_india": 7
+    "abroad": 1451,
+    "india": 131,
+    "remote_india": 11
   }
 }
