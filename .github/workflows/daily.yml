@@ -1,8 +1,13 @@
 name: Daily HR job refresh
 
 on:
+  # GitHub sometimes delays or skips scheduled runs, so we try four times each morning (IST)
+  # at off-peak minutes; the "Already refreshed today?" step makes later attempts exit quickly.
   schedule:
-    - cron: "30 0 * * *"      # 00:30 UTC = 06:00 IST (GitHub may start it a little late)
+    - cron: "37 0 * * *"      # 06:07 IST
+    - cron: "17 2 * * *"      # 07:47 IST
+    - cron: "47 4 * * *"      # 10:17 IST
+    - cron: "13 8 * * *"      # 13:43 IST
   workflow_dispatch:           # "Run workflow" button for manual runs
     inputs:
       force_sponsors:
@@ -25,18 +30,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Already refreshed today?
+        id: guard
+        run: |
+          today=$(TZ=Asia/Kolkata date +%F)
+          last=$(python3 -c "import json,datetime as d;g=json.load(open('docs/data/jobs.json')).get('generated_at') or '';print(d.datetime.fromisoformat(g).astimezone(d.timezone(d.timedelta(hours=5,minutes=30))).date() if g else '')" 2>/dev/null || true)
+          echo "today=$today last_refresh=$last event=${{ github.event_name }}"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$last" = "$today" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Already refreshed today - nothing to do."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install
+        if: steps.guard.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Tests
+        if: steps.guard.outputs.skip != 'true'
         run: python -m pytest -q tests
 
       - name: Fetch, classify and build feed
+        if: steps.guard.outputs.skip != 'true'
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
@@ -49,6 +70,7 @@ jobs:
         run: python src/main.py ${{ inputs.force_sponsors && '--force-sponsors' || '' }}
 
       - name: Commit updated data
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
