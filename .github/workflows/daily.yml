@@ -4,7 +4,7 @@ on:
   # GitHub sometimes delays or skips scheduled runs, so we try four times each morning (IST)
   # at off-peak minutes; the "Already refreshed today?" step makes later attempts exit quickly.
   schedule:
-    - cron: "37 0 * * *"      # 06:07 IST
+    - cron: "36 0 * * *"      # 06:07 IST
     - cron: "17 2 * * *"      # 07:47 IST
     - cron: "47 4 * * *"      # 10:17 IST
     - cron: "13 8 * * *"      # 13:43 IST
