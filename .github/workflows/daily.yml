@@ -17,7 +17,6 @@ on:
 
 permissions:
   contents: write              # commit the refreshed feed
-  actions: write               # keep the schedule from being auto-disabled
 
 concurrency:
   group: daily-refresh
@@ -81,9 +80,3 @@ jobs:
             git commit -m "Daily refresh $(date -u +%F)"
             git push
           fi
-
-      - name: Keep the daily schedule active
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable" || true
