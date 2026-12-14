@@ -5,7 +5,7 @@
     "found": "2026-12-10",
     "via": "\"visa sponsorship\" recruiter",
     "fails": 0,
-    "hr_jobs": 4
+    "hr_jobs": 2
   },
   "lever:ethena": {
     "kind": "lever",
@@ -37,7 +37,7 @@
     "found": "2026-12-10",
     "via": "\"visa sponsorship\" recruiter",
     "fails": 0,
-    "hr_jobs": 10
+    "hr_jobs": 11
   },
   "greenhouse:gusto": {
     "kind": "greenhouse",
@@ -85,7 +85,7 @@
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship recruiter",
     "fails": 0,
-    "hr_jobs": 12
+    "hr_jobs": 11
   },
   "smartrecruiters:NBCUniversal3": {
     "kind": "smartrecruiters",
@@ -93,7 +93,7 @@
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship recruiter",
     "fails": 0,
-    "hr_jobs": 13
+    "hr_jobs": 14
   },
   "ashby:odysseyml": {
     "kind": "ashby",
@@ -101,7 +101,7 @@
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship recruiter",
     "fails": 0,
-    "hr_jobs": 1
+    "hr_jobs": 0
   },
   "lever:cologix": {
     "kind": "lever",
@@ -125,7 +125,7 @@
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship recruiter",
     "fails": 0,
-    "hr_jobs": 3
+    "hr_jobs": 2
   },
   "ashby:evenup": {
     "kind": "ashby",
@@ -157,7 +157,7 @@
     "found": "2026-12-10",
     "via": "\"employment visa\" recruiter",
     "fails": 0,
-    "hr_jobs": 7
+    "hr_jobs": 5
   },
   "recruitee:support": {
     "kind": "recruitee",
@@ -301,7 +301,7 @@
     "found": "2026-12-10",
     "via": "\"employment visa\" talent acquisition",
     "fails": 0,
-    "hr_jobs": 12
+    "hr_jobs": 13
   },
   "lever:apolloresearch": {
     "kind": "lever",
@@ -357,7 +357,7 @@
     "found": "2026-12-10",
     "via": "\"visa sponsorship\" HR business partner",
     "fails": 0,
-    "hr_jobs": 17
+    "hr_jobs": 18
   },
   "ashby:clickup": {
     "kind": "ashby",
@@ -373,7 +373,7 @@
     "found": "2026-12-10",
     "via": "\"visa sponsorship\" HR business partner",
     "fails": 0,
-    "hr_jobs": 36
+    "hr_jobs": 35
   },
   "greenhouse:stratolaunch-huntsville": {
     "kind": "greenhouse",
@@ -397,7 +397,7 @@
     "found": "2026-12-10",
     "via": "\"visa sponsorship\" talent acquisition",
     "fails": 0,
-    "hr_jobs": 4
+    "hr_jobs": 6
   },
   "ashby:neurophos": {
     "kind": "ashby",
@@ -429,7 +429,7 @@
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship talent acquisition",
     "fails": 0,
-    "hr_jobs": 25
+    "hr_jobs": 24
   },
   "greenhouse:hereio": {
     "kind": "greenhouse",
@@ -445,7 +445,7 @@
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship talent acquisition",
     "fails": 0,
-    "hr_jobs": 6
+    "hr_jobs": 7
   },
   "breezy:help": {
     "kind": "breezy",
@@ -549,7 +549,7 @@
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship talent acquisition partner",
     "fails": 0,
-    "hr_jobs": 2
+    "hr_jobs": 3
   },
   "oracle:https://ejhp.fa.us6.oraclecloud.com/CX_2": {
     "kind": "oracle",
@@ -669,7 +669,7 @@
     "found": "2026-12-10",
     "via": "probe:Clera",
     "fails": 0,
-    "hr_jobs": 6
+    "hr_jobs": 5
   },
   "workable:target": {
     "kind": "workable",
@@ -733,7 +733,7 @@
     "found": "2026-12-10",
     "via": "probe:EDB",
     "fails": 0,
-    "hr_jobs": 9
+    "hr_jobs": 8
   },
   "workable:brinks": {
     "kind": "workable",
@@ -765,7 +765,7 @@
     "found": "2026-12-10",
     "via": "probe:Jobgether",
     "fails": 0,
-    "hr_jobs": 194
+    "hr_jobs": 124
   },
   "greenhouse:sigmoid": {
     "kind": "greenhouse",
@@ -933,7 +933,7 @@
     "found": "2026-12-11",
     "via": "\"work permit\" sponsorship technical recruiter",
     "fails": 0,
-    "hr_jobs": 136
+    "hr_jobs": 135
   },
   "workable:the-greater-change-1": {
     "kind": "workable",
@@ -989,7 +989,7 @@
     "found": "2026-12-11",
     "via": "\"employment visa\" technical recruiter",
     "fails": 0,
-    "hr_jobs": 8
+    "hr_jobs": 9
   },
   "ashby:claylabs": {
     "kind": "ashby",
@@ -1021,7 +1021,7 @@
     "found": "2026-12-11",
     "via": "\"relocation package\" technical recruiter",
     "fails": 0,
-    "hr_jobs": 6
+    "hr_jobs": 5
   },
   "smartrecruiters:WesternDigital": {
     "kind": "smartrecruiters",
@@ -1029,7 +1029,7 @@
     "found": "2026-12-11",
     "via": "\"relocation package\" technical recruiter",
     "fails": 0,
-    "hr_jobs": 27
+    "hr_jobs": 28
   },
   "ashby:hedra": {
     "kind": "ashby",
@@ -1069,7 +1069,7 @@
     "found": "2026-12-11",
     "via": "\"work permit\" sponsorship sourcer",
     "fails": 0,
-    "hr_jobs": 2
+    "hr_jobs": 3
   },
   "ashby:quantumdiamonds": {
     "kind": "ashby",
@@ -1149,7 +1149,7 @@
     "found": "2026-12-11",
     "via": "probe:Keyloop",
     "fails": 0,
-    "hr_jobs": 3
+    "hr_jobs": 1
   },
   "greenhouse:saigroup": {
     "kind": "greenhouse",
@@ -1261,7 +1261,7 @@
     "found": "2026-12-11",
     "via": "probe:Goodman Masson",
     "fails": 0,
-    "hr_jobs": 1
+    "hr_jobs": 0
   },
   "smartrecruiters:IntegriChain1": {
     "kind": "smartrecruiters",
@@ -1365,7 +1365,7 @@
     "found": "2026-12-12",
     "via": "\"relocation package\" recruitment manager",
     "fails": 0,
-    "hr_jobs": 3
+    "hr_jobs": 2
   },
   "ashby:neudata": {
     "kind": "ashby",
@@ -1453,7 +1453,7 @@
     "found": "2026-12-12",
     "via": "\"visa sponsorship\" people analytics",
     "fails": 0,
-    "hr_jobs": 2
+    "hr_jobs": 3
   },
   "workable:tum": {
     "kind": "workable",
@@ -1549,7 +1549,7 @@
     "found": "2026-12-12",
     "via": "probe:Stripe",
     "fails": 0,
-    "hr_jobs": 25
+    "hr_jobs": 26
   },
   "smartrecruiters:sksenterpprises": {
     "kind": "smartrecruiters",
@@ -1716,7 +1716,7 @@
     "slug": "drivewealth",
     "found": "2026-12-12",
     "via": "\"employment visa\" people analytics",
-    "fails": 2,
+    "fails": 3,
     "hr_jobs": 0
   },
   "ashby:aboon": {
@@ -1732,16 +1732,16 @@
     "slug": "https://tsys.wd1.myworkdayjobs.com/TSYS",
     "found": "2026-12-12",
     "via": "\"employment visa\" people analytics",
-    "fails": 0,
-    "hr_jobs": 4
+    "fails": 1,
+    "hr_jobs": 0
   },
   "workable:tiger-analytics": {
     "kind": "workable",
     "slug": "tiger-analytics",
     "found": "2026-12-12",
     "via": "\"employment visa\" people analytics",
-    "fails": 2,
-    "hr_jobs": 0
+    "fails": 0,
+    "hr_jobs": 4
   },
   "greenhouse:hasbro": {
     "kind": "greenhouse",
@@ -1773,7 +1773,7 @@
     "found": "2026-12-12",
     "via": "\"relocation package\" people analytics",
     "fails": 0,
-    "hr_jobs": 12
+    "hr_jobs": 13
   },
   "ashby:qdrant.tech": {
     "kind": "ashby",
@@ -1829,15 +1829,15 @@
     "found": "2026-12-12",
     "via": "\"work permit\" sponsorship talent analytics",
     "fails": 0,
-    "hr_jobs": 17
+    "hr_jobs": 18
   },
   "workable:innovaccer-analytics": {
     "kind": "workable",
     "slug": "innovaccer-analytics",
     "found": "2026-12-12",
     "via": "\"work permit\" sponsorship talent analytics",
-    "fails": 2,
-    "hr_jobs": 0
+    "fails": 0,
+    "hr_jobs": 4
   },
   "greenhouse:nortal": {
     "kind": "greenhouse",
@@ -1860,7 +1860,7 @@
     "slug": "https://earlywarning.wd5.myworkdayjobs.com/earlywarningcareers",
     "found": "2026-12-12",
     "via": "\"employment visa\" talent analytics",
-    "fails": 1,
+    "fails": 0,
     "hr_jobs": 0
   },
   "workday:https://tandemdiabetes.wd12.myworkdayjobs.com/tandemdiabetes": {
@@ -1876,7 +1876,7 @@
     "slug": "https://clarios.wd5.myworkdayjobs.com/clarioscareers",
     "found": "2026-12-12",
     "via": "\"relocation package\" talent analytics",
-    "fails": 1,
+    "fails": 2,
     "hr_jobs": 0
   },
   "workable:bamboohr": {
@@ -1884,7 +1884,7 @@
     "slug": "bamboohr",
     "found": "2026-12-12",
     "via": "probe:Bamboohr",
-    "fails": 2,
+    "fails": 0,
     "hr_jobs": 0
   },
   "workable:arada": {
@@ -1892,7 +1892,7 @@
     "slug": "arada",
     "found": "2026-12-12",
     "via": "probe:Arada",
-    "fails": 2,
+    "fails": 0,
     "hr_jobs": 0
   },
   "greenhouse:axon": {
@@ -1901,7 +1901,7 @@
     "found": "2026-12-12",
     "via": "probe:Axon",
     "fails": 0,
-    "hr_jobs": 17
+    "hr_jobs": 23
   },
   "ashby:atomic": {
     "kind": "ashby",
@@ -1916,7 +1916,7 @@
     "slug": "corrohealth",
     "found": "2026-12-12",
     "via": "probe:CorroHealth",
-    "fails": 2,
+    "fails": 0,
     "hr_jobs": 0
   },
   "workable:rollsroyce": {
@@ -1924,7 +1924,7 @@
     "slug": "rollsroyce",
     "found": "2026-12-12",
     "via": "probe:Rolls-Royce",
-    "fails": 2,
+    "fails": 0,
     "hr_jobs": 0
   },
   "workable:varun-beverages": {
@@ -1932,7 +1932,7 @@
     "slug": "varun-beverages",
     "found": "2026-12-12",
     "via": "probe:Varun Beverages",
-    "fails": 2,
+    "fails": 0,
     "hr_jobs": 0
   },
   "workable:pricewaterhousecoopers": {
@@ -1940,7 +1940,7 @@
     "slug": "pricewaterhousecoopers",
     "found": "2026-12-12",
     "via": "probe:PricewaterhouseCoopers",
-    "fails": 2,
+    "fails": 0,
     "hr_jobs": 0
   },
   "greenhouse:castrol": {
@@ -2005,7 +2005,7 @@
     "found": "2026-12-12",
     "via": "probe:ICG Medical",
     "fails": 0,
-    "hr_jobs": 17
+    "hr_jobs": 16
   },
   "ashby:cyberhaven": {
     "kind": "ashby",
@@ -2037,7 +2037,7 @@
     "found": "2026-12-12",
     "via": "probe:Appian",
     "fails": 0,
-    "hr_jobs": 9
+    "hr_jobs": 11
   },
   "greenhouse:mongodb": {
     "kind": "greenhouse",
@@ -2045,7 +2045,7 @@
     "found": "2026-12-12",
     "via": "probe:MongoDB",
     "fails": 0,
-    "hr_jobs": 32
+    "hr_jobs": 30
   },
   "smartrecruiters:innov8": {
     "kind": "smartrecruiters",
@@ -2117,7 +2117,7 @@
     "found": "2026-12-12",
     "via": "probe:Toast",
     "fails": 0,
-    "hr_jobs": 6
+    "hr_jobs": 5
   },
   "ashby:quilter": {
     "kind": "ashby",
@@ -2180,8 +2180,8 @@
     "slug": "umpisa-inc",
     "found": "2026-12-13",
     "via": "\"relocation package\" recruiting operations",
-    "fails": 1,
-    "hr_jobs": 0
+    "fails": 0,
+    "hr_jobs": 1
   },
   "greenhouse:boxinc": {
     "kind": "greenhouse",
@@ -2205,7 +2205,7 @@
     "found": "2026-12-13",
     "via": "\"visa sponsorship\" executive search",
     "fails": 0,
-    "hr_jobs": 0
+    "hr_jobs": 1
   },
   "ashby:exa": {
     "kind": "ashby",
@@ -2220,8 +2220,8 @@
     "slug": "keller-executive-search",
     "found": "2026-12-13",
     "via": "\"visa sponsorship\" executive search",
-    "fails": 1,
-    "hr_jobs": 0
+    "fails": 0,
+    "hr_jobs": 22
   },
   "lever:tenna": {
     "kind": "lever",
@@ -2252,7 +2252,7 @@
     "slug": "persuit-1",
     "found": "2026-12-13",
     "via": "\"visa sponsorship\" executive search",
-    "fails": 1,
+    "fails": 0,
     "hr_jobs": 0
   },
   "recruitee:kikomilano": {
@@ -2284,8 +2284,8 @@
     "slug": "mercier-consultancy-group",
     "found": "2026-12-13",
     "via": "\"relocation package\" executive search",
-    "fails": 1,
-    "hr_jobs": 0
+    "fails": 0,
+    "hr_jobs": 2
   },
   "greenhouse:pep": {
     "kind": "greenhouse",
@@ -2309,7 +2309,7 @@
     "found": "2026-12-13",
     "via": "probe:Deliveryhero",
     "fails": 0,
-    "hr_jobs": 42
+    "hr_jobs": 41
   },
   "greenhouse:alixpartners": {
     "kind": "greenhouse",
@@ -2324,7 +2324,7 @@
     "slug": "navitas",
     "found": "2026-12-13",
     "via": "probe:Navitas",
-    "fails": 1,
+    "fails": 0,
     "hr_jobs": 0
   },
   "workable:brunel": {
@@ -2332,7 +2332,7 @@
     "slug": "brunel",
     "found": "2026-12-13",
     "via": "probe:Brunel",
-    "fails": 1,
+    "fails": 0,
     "hr_jobs": 0
   },
   "greenhouse:tavily": {
@@ -2348,7 +2348,7 @@
     "slug": "mra",
     "found": "2026-12-13",
     "via": "probe:Mra",
-    "fails": 1,
+    "fails": 0,
     "hr_jobs": 0
   },
   "workable:adaptavist": {
@@ -2356,7 +2356,7 @@
     "slug": "adaptavist",
     "found": "2026-12-13",
     "via": "probe:The Adaptavist Group",
-    "fails": 1,
+    "fails": 0,
     "hr_jobs": 0
   },
   "greenhouse:apollo": {
@@ -2373,7 +2373,7 @@
     "found": "2026-12-13",
     "via": "probe:Zinnia",
     "fails": 0,
-    "hr_jobs": 2
+    "hr_jobs": 0
   },
   "recruitee:jeeves": {
     "kind": "recruitee",
@@ -2389,7 +2389,7 @@
     "found": "2026-12-13",
     "via": "probe:Spaulding Ridge",
     "fails": 0,
-    "hr_jobs": 2
+    "hr_jobs": 1
   },
   "smartrecruiters:genesis": {
     "kind": "smartrecruiters",
@@ -2485,7 +2485,7 @@
     "found": "2026-12-13",
     "via": "probe:Asana",
     "fails": 0,
-    "hr_jobs": 7
+    "hr_jobs": 5
   },
   "greenhouse:fourseasons": {
     "kind": "greenhouse",
@@ -2572,6 +2572,230 @@
     "slug": "toadhallnursery",
     "found": "2026-12-13",
     "via": "probe:Toad Hall Nursery",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "recruitee:simvia": {
+    "kind": "recruitee",
+    "slug": "simvia",
+    "found": "2026-12-14",
+    "via": "probe:Simvia, Amsterdam",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "workable:michaelpage": {
+    "kind": "workable",
+    "slug": "michaelpage",
+    "found": "2026-12-14",
+    "via": "probe:Michaelpage",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:talent": {
+    "kind": "workable",
+    "slug": "talent",
+    "found": "2026-12-14",
+    "via": "probe:Talent Bridge Dubai",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:pavago": {
+    "kind": "workable",
+    "slug": "pavago",
+    "found": "2026-12-14",
+    "via": "probe:Pavago",
+    "fails": 0,
+    "hr_jobs": 103
+  },
+  "workable:algoleap": {
+    "kind": "workable",
+    "slug": "algoleap",
+    "found": "2026-12-14",
+    "via": "probe:Algoleap",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:teamup": {
+    "kind": "workable",
+    "slug": "teamup",
+    "found": "2026-12-14",
+    "via": "probe:Team Up",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "smartrecruiters:methys": {
+    "kind": "smartrecruiters",
+    "slug": "methys",
+    "found": "2026-12-14",
+    "via": "probe:Methys",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "smartrecruiters:nielseniq": {
+    "kind": "smartrecruiters",
+    "slug": "nielseniq",
+    "found": "2026-12-14",
+    "via": "probe:NielsenIQ",
+    "fails": 0,
+    "hr_jobs": 11
+  },
+  "smartrecruiters:accorhotel": {
+    "kind": "smartrecruiters",
+    "slug": "accorhotel",
+    "found": "2026-12-14",
+    "via": "probe:AccorHotel",
+    "fails": 0,
+    "hr_jobs": 21
+  },
+  "smartrecruiters:iqeq": {
+    "kind": "smartrecruiters",
+    "slug": "iqeq",
+    "found": "2026-12-14",
+    "via": "probe:IQ-EQ",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "smartrecruiters:ixigo": {
+    "kind": "smartrecruiters",
+    "slug": "ixigo",
+    "found": "2026-12-14",
+    "via": "probe:ixigo",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "smartrecruiters:incruiter": {
+    "kind": "smartrecruiters",
+    "slug": "incruiter",
+    "found": "2026-12-14",
+    "via": "probe:InCruiter",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "smartrecruiters:assystem": {
+    "kind": "smartrecruiters",
+    "slug": "assystem",
+    "found": "2026-12-14",
+    "via": "probe:ASSYSTEM",
+    "fails": 0,
+    "hr_jobs": 5
+  },
+  "lever:freshworks": {
+    "kind": "lever",
+    "slug": "freshworks",
+    "found": "2026-12-14",
+    "via": "probe:Freshworks",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "smartrecruiters:wabtec": {
+    "kind": "smartrecruiters",
+    "slug": "wabtec",
+    "found": "2026-12-14",
+    "via": "probe:Wabtec",
+    "fails": 0,
+    "hr_jobs": 10
+  },
+  "ashby:nightfall-ai": {
+    "kind": "ashby",
+    "slug": "nightfall-ai",
+    "found": "2026-12-14",
+    "via": "probe:Nightfall AI",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "greenhouse:zenoti": {
+    "kind": "greenhouse",
+    "slug": "zenoti",
+    "found": "2026-12-14",
+    "via": "probe:Zenoti",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "greenhouse:dragos": {
+    "kind": "greenhouse",
+    "slug": "dragos",
+    "found": "2026-12-14",
+    "via": "probe:Dragos",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "lever:hevodata": {
+    "kind": "lever",
+    "slug": "hevodata",
+    "found": "2026-12-14",
+    "via": "probe:Hevo Data",
+    "fails": 0,
+    "hr_jobs": 3
+  },
+  "greenhouse:binance": {
+    "kind": "greenhouse",
+    "slug": "binance",
+    "found": "2026-12-14",
+    "via": "probe:Binance",
+    "fails": 0,
+    "hr_jobs": 11
+  },
+  "greenhouse:block": {
+    "kind": "greenhouse",
+    "slug": "block",
+    "found": "2026-12-14",
+    "via": "probe:Block",
+    "fails": 0,
+    "hr_jobs": 4
+  },
+  "greenhouse:ethos": {
+    "kind": "greenhouse",
+    "slug": "ethos",
+    "found": "2026-12-14",
+    "via": "probe:Ethos",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "smartrecruiters:segulatechnologies": {
+    "kind": "smartrecruiters",
+    "slug": "segulatechnologies",
+    "found": "2026-12-14",
+    "via": "probe:SEGULA Technologies",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "smartrecruiters:gousto": {
+    "kind": "smartrecruiters",
+    "slug": "gousto",
+    "found": "2026-12-14",
+    "via": "probe:Gousto",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "smartrecruiters:primark": {
+    "kind": "smartrecruiters",
+    "slug": "primark",
+    "found": "2026-12-14",
+    "via": "probe:Primark",
+    "fails": 0,
+    "hr_jobs": 48
+  },
+  "greenhouse:airbnb": {
+    "kind": "greenhouse",
+    "slug": "airbnb",
+    "found": "2026-12-14",
+    "via": "probe:Airbnb",
+    "fails": 0,
+    "hr_jobs": 4
+  },
+  "ashby:sanctuary": {
+    "kind": "ashby",
+    "slug": "sanctuary",
+    "found": "2026-12-14",
+    "via": "probe:Sanctuary Group",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "greenhouse:grey": {
+    "kind": "greenhouse",
+    "slug": "grey",
+    "found": "2026-12-14",
+    "via": "probe:Grey",
     "fails": 0,
     "hr_jobs": 0
   }
