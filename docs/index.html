@@ -70,7 +70,7 @@ button{cursor:pointer}
 .searchbox kbd{position:absolute;right:12px;top:11px;font:12px var(--font);border:1px solid var(--navy-3);border-radius:5px;padding:1px 7px;color:#AFBBD3}
 .searchbox input:focus ~ kbd{display:none}
 .top-actions{display:flex;gap:8px;margin-left:auto}
-.hbtn{background:transparent;border:1px solid var(--navy-3);color:#E7ECF6;border-radius:var(--r-m);height:40px;padding:0 14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.hbtn{text-decoration:none;background:transparent;border:1px solid var(--navy-3);color:#E7ECF6;border-radius:var(--r-m);height:40px;padding:0 14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .hbtn:hover{background:var(--navy-2)}
 .hbtn[aria-pressed=true]{background:var(--marigold);border-color:var(--marigold);color:var(--navy);font-weight:600}
 .hbtn .n{font-variant-numeric:tabular-nums;opacity:.85}
@@ -285,6 +285,10 @@ footer p{max-width:90ch}
     </div>
   </label>
   <div class="top-actions">
+    <a class="hbtn" href="interview.html" title="Interview prep for Google and D. E. Shaw">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+      <span class="lbl">Interview Strategy</span>
+    </a>
     <button class="hbtn" id="btnSaved" type="button" aria-pressed="false" title="Show only jobs you saved">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
       <span class="lbl">Saved</span><span class="n" id="savedN">0</span>

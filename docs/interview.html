@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Strategy · TA Job Radar</title>
+<meta name="description" content="Interview strategy for Talent Acquisition roles at Google and D. E. Shaw: roles, talent landscape, interview process, questions and worked case studies.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A4A; --navy-2:#24365C; --navy-3:#33496F; --paper:#F5F6F8; --surface:#FFFFFF; --ink:#1B2433; --muted:#5E6878;
+  --line:#E2E5EA; --line-2:#CDD3DC; --marigold:#E8A317; --marigold-soft:#FFF4DC; --chip:#EEF0F4;
+  --green:#1F7A5A; --green-bg:#E6F3EE; --violet:#5B3FA3; --violet-bg:#EFEAF8; --amber:#A86A00; --amber-bg:#FBF1DE; --blue:#2559A8; --blue-bg:#E8EFFA;
+  --r-s:6px; --r-m:10px; --r-l:14px;
+  --font:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#0F1626; --surface:#162038; --ink:#E8ECF3; --muted:#A3AEC2; --line:#26324D; --line-2:#34425F; --chip:#1F2A44;
+    --marigold-soft:#3A2F14; --green:#5CC59B; --green-bg:#173329; --violet:#B39DF0; --violet-bg:#2A2347; --amber:#E9B04A; --amber-bg:#352A12; --blue:#8DB4F2; --blue-bg:#1C2B47; }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:130px;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;font:15.5px/1.6 var(--font);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:4px}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 24px;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:19px;white-space:nowrap}
+.mainnav{display:flex;gap:4px;margin-left:12px}
+.mainnav a{color:#C9D3E6;text-decoration:none;padding:8px 12px;border-radius:var(--r-m);font-weight:600;font-size:15px}
+.mainnav a:hover{background:var(--navy-2);color:#fff}
+.mainnav a[aria-current=page]{background:var(--marigold);color:var(--navy)}
+.top .sp{flex:1}
+.hbtn{background:transparent;border:1px solid var(--navy-3);color:#E7ECF6;border-radius:var(--r-m);height:38px;padding:0 13px;cursor:pointer}
+.hbtn:hover{background:var(--navy-2)}
+.dest{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:62px;z-index:20}
+.dest-in{display:flex;gap:4px;padding:0 24px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:14px 14px 11px;font-weight:600;color:var(--muted);white-space:nowrap;cursor:pointer;display:flex;gap:7px;align-items:center}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--marigold)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:20px 24px 60px;max-width:1280px}
+.toc{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto}
+.toc p{font-weight:700;margin:0 0 8px;font-size:14px}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:14px;padding:5px 10px;border-left:2px solid var(--line);line-height:1.35}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--marigold);font-weight:600}
+main{min-width:0}
+.co-head{margin:4px 0 18px}
+.co-head h1{font-size:36px;line-height:1.1;margin:0 0 6px;letter-spacing:-.6px}
+.lede{font-size:17px;color:var(--muted);margin:0 0 16px;max-width:70ch}
+.facts-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.facts-row li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px}
+.facts-row b{display:block;font-size:22px;letter-spacing:-.3px}
+.facts-row span{color:var(--muted);font-size:13px;line-height:1.35;display:block}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:22px 24px;margin-bottom:14px}
+.block h2{font-size:21px;margin:0 0 10px;letter-spacing:-.3px}
+.block h3{font-size:16px;margin:18px 0 8px}
+.block p{max-width:78ch;margin:0 0 10px}
+.hint{color:var(--muted);font-size:14px}
+.note{background:var(--blue-bg);border-radius:var(--r-m);padding:10px 14px;font-size:14.5px}
+.takeaway{border-left:4px solid var(--marigold);background:var(--marigold-soft);padding:10px 14px;border-radius:0 var(--r-m) var(--r-m) 0}
+.table-wrap{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+tr.fit td:first-child{box-shadow:inset 4px 0 0 var(--green)}
+tr.abroad td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:8px 0}
+.mini{border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;background:var(--paper)}
+.mini h3{margin:0 0 4px;font-size:15px}
+.mini p{margin:0;font-size:14px;color:var(--ink)}
+.ticks{padding-left:20px;max-width:78ch}
+.ticks li{margin:6px 0}
+.steps{padding-left:22px;max-width:80ch}
+.steps>li{margin:8px 0}
+.qa-list details,.case,.story{border:1px solid var(--line);border-radius:var(--r-m);margin:8px 0;background:var(--surface)}
+.qa-list summary,.case summary,.story summary{cursor:pointer;padding:11px 14px 11px 32px;list-style:none;display:block;position:relative}
+.qa-list summary::-webkit-details-marker,.case summary::-webkit-details-marker,.story summary::-webkit-details-marker{display:none}
+.qa-list summary::before,.case summary::before,.story summary::before{content:"+";font-weight:700;color:var(--muted);position:absolute;left:14px;top:11px}
+details[open]>summary::before{content:"−"}
+summary em{font-style:normal;color:var(--muted);font-size:13px;margin-left:6px;white-space:nowrap}
+.ans{padding:0 16px 12px 34px}
+.ans ul{padding-left:18px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--navy);background:var(--marigold-soft);border-radius:5px;padding:1px 6px}
+@media (prefers-color-scheme: dark){ .tag{color:var(--ink)} }
+.sources ol{padding-left:20px;font-size:14px}
+.sources li{margin:4px 0}
+.lock{border:2px dashed var(--line-2);text-align:center;padding:34px 24px}
+.lock h2{margin-bottom:6px}
+.lock form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px}
+.lock input[type=password]{height:42px;border:1px solid var(--line-2);border-radius:var(--r-m);padding:0 12px;min-width:min(360px,80vw);background:var(--paper)}
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:var(--r-m);height:42px;padding:0 16px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.err{color:#B3362F;font-weight:600;min-height:1.4em}
+.big-quote{font-size:19px;line-height:1.45;font-weight:600;border-left:4px solid var(--marigold);padding:4px 0 4px 16px;max-width:70ch}
+.script{background:var(--paper);border-radius:var(--r-m);padding:14px 16px;line-height:1.7;max-width:80ch}
+.fill{background:var(--amber-bg);color:var(--amber);font-weight:600;border-radius:4px;padding:0 4px}
+.pnav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.pnav a{background:var(--chip);border-radius:20px;padding:4px 11px;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.unlocked-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.unlocked-bar .sp{flex:1}
+.linkbtn{background:none;border:0;color:var(--blue);cursor:pointer;padding:0;font-size:14px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;padding:12px 14px 40px}
+  .toc{display:none}
+  .facts-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top{padding:8px 12px;gap:6px;position:static}
+  .top .brand span{display:none}
+  .top .hbtn{display:none}
+  .mainnav{margin-left:0}
+  .mainnav a{padding:7px 10px;font-size:14px}
+  .dest{top:0}
+  html{scroll-padding-top:60px}
+  .block{padding:18px 16px}
+  .co-head h1{font-size:30px}
+  .ans{padding-left:16px}
+}
+@media print{
+  .top,.dest,.toc,.hbtn,.lock form{display:none!important}
+  .layout{display:block;padding:0}
+  .block{break-inside:avoid;border:0;padding:8px 0}
+  details>*{display:block}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" title="Back to jobs">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#E8A317" stroke-width="2"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#7F93B8" stroke-width="1.5"/><circle cx="16" cy="16" r="2.6" fill="#E8A317"/><path d="M16 16 L16 2 A14 14 0 0 1 28.1 9 Z" fill="#E8A317" opacity=".35"/><circle cx="23" cy="10.5" r="1.8" fill="#fff"/></svg>
+    <span>TA Job Radar</span>
+  </a>
+  <nav class="mainnav" aria-label="Site"><a href="./">Jobs</a><a href="interview.html" aria-current="page">Interview Strategy</a></nav>
+  <span class="sp"></span>
+  <button class="hbtn" type="button" onclick="window.print()">Print or save as PDF</button>
+</header>
+
+<nav class="dest" aria-label="Target companies"><div class="dest-in" role="tablist" id="tabs">
+  <button class="tab" role="tab" data-co="google" aria-selected="true">Google</button>
+  <button class="tab" role="tab" data-co="deshaw" aria-selected="false">D. E. Shaw</button>
+  <button class="tab" role="tab" data-co="me" aria-selected="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>My prep</button>
+</div></nav>
+
+<div class="layout">
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+  <main id="main">
+<section class="co" data-co="google" aria-labelledby="g-title">
+<header class="co-head">
+  <h1 id="g-title">Google</h1>
+  <p class="lede">Talent Acquisition at Google India: what they hire, who they compete with, how they interview recruiters, and how to win the loop.</p>
+  <ul class="facts-row">
+    <li><b>10,000+</b><span>employees in India (Feb 2025)</span></li>
+    <li><b>5</b><span>India cities: Bengaluru, Hyderabad, Gurugram, Mumbai, Pune</span></li>
+    <li><b>Up to 20,000</b><span>seats planned in a new Bengaluru lease (2026)</span></li>
+    <li><b>4</b><span>attributes every interviewer scores</span></li>
+  </ul>
+</header>
+
+<article id="g-snapshot" class="block">
+<h2>Snapshot: why Google India is hiring</h2>
+<p>Google India runs two big engineering campuses, the Hyderabad development centre and the Ananta campus in Bengaluru (1.6 million sq ft, 5,000+ seats, home to Android, Search, Pay, Cloud, Maps, Play and Google DeepMind teams), with sales, cloud and operations teams in Gurugram and Mumbai.</p>
+<p>In February 2026 Bloomberg reported that Alphabet leased a tower at Alembic City in Bengaluru with options on two more, enough for up to 20,000 people. Coverage tied the move to tighter and costlier US H-1B rules, which push more core engineering, AI research and chip design into India. Hiring called out in that coverage: machine-learning researchers and engineers, chip designers, and engineers building generative-AI tools for YouTube, many roles asking for PhDs.</p>
+<p class="takeaway"><b>What this means for a TA leader:</b> the work is shifting from volume engineering hiring to scarce, senior and research talent (AI/ML, silicon, Cloud), executive search for Cloud leadership, and campus pipelines for PhD and early-career AI roles. Expect questions on niche sourcing, closing against AI labs and quant firms, and running a high, consistent bar.</p>
+</article>
+
+<article id="g-roles" class="block">
+<h2>Talent Acquisition roles Google posts</h2>
+<p class="hint">Postings seen 2025–2026. Titles recur, so watch for these on careers.google.com (filter: "Recruiting", India).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Role</th><th>Where</th><th>Level and minimums</th><th>What it owns</th></tr></thead>
+<tbody>
+<tr class="fit"><td><b>Recruiting Manager, Google Cloud</b></td><td>Bengaluru / Hyderabad</td><td>Advanced. 10 yrs full-cycle recruiting (agency or corporate), 5 yrs people management, 3 yrs influencing multiple stakeholders. Preferred: 15 yrs people management, matrixed environments, executive advisory, multi-region TA.</td><td>Sets hiring strategy for every Cloud business unit in India; accountable for country Cloud hiring delivery; leads Recruiting Leads, people managers and IC recruiters; advises leadership on the external market; partners with People Experience.</td></tr>
+<tr><td>Technical Recruiter, Cloud Tech</td><td>Bengaluru / Hyderabad</td><td>6 yrs recruitment; 4 yrs full-cycle preferred; 5 yrs technical recruiting, project leadership.</td><td>Senior IC: full-cycle technical hiring for Cloud, hiring-manager influence, offers and negotiation.</td></tr>
+<tr><td>Technical Recruiter, Google Cloud, Technology</td><td>Bengaluru / Hyderabad</td><td>Mid. 3 yrs recruiting/HR/BD; ~4 yrs full-cycle and 3 yrs compensation negotiation preferred.</td><td>Role intake, hiring strategy advice and status updates, inclusive hiring, interview and offer process, candidate experience.</td></tr>
+<tr><td>Technical Recruiter</td><td>Hyderabad / Bengaluru</td><td>Early. 2 yrs recruiting or adjacent.</td><td>Entry IC role.</td></tr>
+<tr><td>Executive Recruiter, Cloud</td><td>Gurugram / Bengaluru / Hyderabad</td><td>Leadership research, outreach, evaluation and presentation.</td><td>Trusted advisor to Cloud leadership; runs search engagements.</td></tr>
+<tr><td>Tech Researcher, Executive Recruiting</td><td>Singapore / Hyderabad</td><td>Research-heavy.</td><td>Market intelligence for leadership hiring.</td></tr>
+<tr><td>Talent Outreach Program Manager; Senior Talent Engagement Specialist (Online Assessments)</td><td>Bengaluru</td><td>5 yrs program management; APAC recruiting; data interpretation.</td><td>APAC recruiting programs; hiring-assessment analytics and automation.</td></tr>
+<tr class="abroad"><td>Global Recruiting Manager, GCP</td><td>US</td><td>8 yrs full-cycle, 3 yrs people management, 2 yrs in an analytical (BI/data/strategy) environment; AI hiring across Cloud incl. GenAI preferred.</td><td>Global Cloud hiring leadership.</td></tr>
+<tr class="abroad"><td>Recruiting Manager, EMEA; AI Recruiter; Executive Recruiter, Cloud Tech; Recruiting Operations Program Manager, Executive Recruiting</td><td>Dublin / London</td><td>Varies. The Ops PM role asks for SQL and executive stakeholder work. AI Recruiter listed at about EUR 86–88k.</td><td>EMEA hiring leadership, AI talent, executive search operations.</td></tr>
+</tbody></table></div>
+<p class="note"><b>Visa note for roles abroad:</b> Google's Singapore TA postings say it prioritises applicants who already have the right to work there and don't need sponsorship. Dublin and London postings don't say that, but sponsorship is never guaranteed. The most reliable route abroad is joining Google India and moving internally later.</p>
+</article>
+
+<article id="g-tech" class="block">
+<h2>What Google India hires: the talent you'd be recruiting</h2>
+<div class="grid-cards">
+  <div class="mini"><h3>Google Cloud</h3><p>Compute (GCE), Vertex AI and Cloud AI, agentic-AI architectures, SRE and networking, security; customer-facing engineers (Customer Engineer, Product Solutions Engineer, Technical Account Manager); Cloud sales and go-to-market in Gurugram and Mumbai.</p></div>
+  <div class="mini"><h3>AI, ML and Google DeepMind</h3><p>Research scientists and ML engineers in Bengaluru; PhD early-career AI/ML software engineers; "AI fluency" now appears in senior engineering job descriptions.</p></div>
+  <div class="mini"><h3>Core products</h3><p>Search, Android, Maps/Geo, Google Pay, Play, YouTube (generative-AI tooling). Full-stack, backend, mobile, infrastructure, data and security engineering.</p></div>
+  <div class="mini"><h3>Silicon and hardware</h3><p>Chip design, design verification, physical design, SoC and validation (Bengaluru, Hyderabad, Pune), including university-graduate silicon roles.</p></div>
+  <div class="mini"><h3>Business and operations</h3><p>gTech, Trust &amp; Safety, program management, finance and people operations, administrative business partners.</p></div>
+  <div class="mini"><h3>Early careers</h3><p>University-graduate software engineers (Bengaluru, Hyderabad, Gurugram, Mumbai, Pune), PhD programmes, apprenticeships and internships.</p></div>
+</div>
+</article>
+
+<article id="g-landscape" class="block">
+<h2>Competitive landscape for talent</h2>
+<p>For engineering and AI talent in India, Google competes with three groups. This is analysis built from 2026 market coverage, not an official Google list.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Competitor group</th><th>Examples</th><th>How they compete</th></tr></thead>
+<tbody>
+<tr><td>AI labs and Big Tech</td><td>Microsoft, Amazon, Nvidia (10-year, 760,000 sq ft Bengaluru lease), OpenAI (Mumbai and Bengaluru), Anthropic (Bengaluru), Apple, Meta, Qualcomm (2nm chip designed across Bengaluru, Chennai and Hyderabad), AMD, Intel</td><td>Same senior AI, Cloud and silicon profiles; equity-heavy offers; "frontier work" narrative.</td></tr>
+<tr><td>Global capability centres and product companies</td><td>Walmart Global Tech, Uber, Atlassian, Salesforce, Adobe, LinkedIn, Databricks, Goldman Sachs, JPMorgan</td><td>AI and platform roles; AI/ML engineers in GCCs see 18–25% attrition and ~21% average raises, versus ~10% across all roles (Zinnov 2026).</td></tr>
+<tr><td>Quant and trading firms</td><td>Jane Street, Graviton, Quadeye, Tower Research, Da Vinci, IMC</td><td>Top IIT graduates increasingly rank quant firms above Big Tech; entry packages above ₹2 crore in December 2026, against Google and Microsoft campus offers above ₹50 lakh.</td></tr>
+</tbody></table></div>
+<h3>Where to source from, by role family</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Role family</th><th>Target companies (talent sources)</th></tr></thead>
+<tbody>
+<tr><td>Cloud infrastructure, SRE, networking</td><td>Microsoft Azure, AWS, Oracle OCI, VMware/Broadcom, Nutanix, Cisco, Juniper/HPE, Akamai, Cloudflare, Flipkart and PhonePe platform teams</td></tr>
+<tr><td>AI / ML engineering and research</td><td>Microsoft Research India, Amazon ML, Adobe Research, Samsung R&amp;D, Sarvam, Krutrim, IISc / IIT / IIIT-Hyderabad labs; authors of NeurIPS, ICML, ACL and EMNLP papers with India affiliations</td></tr>
+<tr><td>Silicon and hardware</td><td>Qualcomm, Nvidia, Intel, AMD, Texas Instruments, MediaTek, Arm, Synopsys, Cadence, Marvell, Micron</td></tr>
+<tr><td>Cloud go-to-market (Customer Engineer, sales)</td><td>AWS, Microsoft, Oracle, Salesforce, ServiceNow, SAP, Snowflake, Databricks; cloud practices at Accenture, Deloitte and TCS</td></tr>
+<tr><td>Recruiters (Google's own TA hiring)</td><td>In-house TA at Microsoft, Amazon, LinkedIn and large GCCs; executive-search firms; senior RPO delivery leaders</td></tr>
+</tbody></table></div>
+</article>
+
+<article id="g-channels" class="block">
+<h2>Where the talent is</h2>
+<ul class="ticks">
+<li><b>Code and community:</b> GitHub (India has about 27 million developers there), Hugging Face, Kaggle (Masters and Grandmasters), open-source maintainers of Kubernetes, TensorFlow, JAX and Android projects.</li>
+<li><b>Research:</b> Google Scholar, arXiv and conference proceedings (NeurIPS, ICML, ICLR, ACL, CVPR, ISSCC, DAC for silicon); IISc, IIT and IIIT-H lab pages; PhD job-market lists.</li>
+<li><b>Google's own ecosystem:</b> Google Developer Groups, Google Developer Experts, Women Techmakers, Cloud certification holders, alumni (boomerang) networks, referrals and internal mobility.</li>
+<li><b>Campus:</b> IITs, IISc, IIITs, BITS and NITs for university-graduate and PhD roles; competitive programming (ICPC, Codeforces, CodeChef) for strong problem-solvers.</li>
+<li><b>Silicon:</b> VLSI Society of India, DAC and DVCon authors, verification and physical-design communities.</li>
+<li><b>Cloud go-to-market:</b> LinkedIn Sales Navigator, partner ecosystems, certified architects.</li>
+</ul>
+</article>
+
+<article id="g-expect" class="block">
+<h2>What Google expects from a TA Manager</h2>
+<div class="grid-cards">
+<div class="mini"><h3>Strategy and ownership</h3><p>Turn business goals into a country hiring plan, own delivery, and stay accountable for the outcome.</p></div>
+<div class="mini"><h3>Data and market insight</h3><p>Decide with funnel data and external market intelligence; global roles ask for experience in an analytical environment.</p></div>
+<div class="mini"><h3>Executive client management</h3><p>Act as a trusted advisor to senior leaders: push back, shape requirements, and keep the bar.</p></div>
+<div class="mini"><h3>Leading leads</h3><p>Manage managers and senior ICs; coach on stakeholder influence, closing and structured interviewing.</p></div>
+<div class="mini"><h3>Structured hiring</h3><p>Same questions, shared rubrics (outstanding, solid, borderline, poor), trained interviewers, and complete written feedback for review.</p></div>
+<div class="mini"><h3>AI-era recruiting</h3><p>Hire AI talent across Cloud, including GenAI, and apply AI to the recruiting process responsibly.</p></div>
+</div>
+</article>
+
+<article id="g-process" class="block">
+<h2>How Google interviews recruiters</h2>
+<ol class="steps">
+<li><b>Recruiter screen.</b> Background, motivation, role match, location and compensation range.</li>
+<li><b>Screening interviews.</b> Candidates describe one or two interviews focused on sourcing and stakeholder management, sometimes with the hiring manager.</li>
+<li><b>Interview loop (about 4 × 45–60 min).</b> Each interviewer covers one attribute:
+  <ul>
+    <li><b>General Cognitive Ability (GCA):</b> open-ended hypotheticals; how you structure an unfamiliar problem, state assumptions and use data. Candidates report this as the trickiest round.</li>
+    <li><b>Role-Related Knowledge (RRK):</b> sourcing strategy, assessment, closing, hiring-manager management, metrics and operations; often a case.</li>
+    <li><b>Leadership:</b> times you stepped up, led through others or drove change, even without authority.</li>
+    <li><b>Googleyness:</b> comfort with ambiguity, bias to action, collaboration, humility, and how you handle feedback and failure.</li>
+  </ul></li>
+<li><b>Review.</b> Your written feedback packet is reviewed against the role's rubric (traditionally a hiring committee), then team match and offer.</li>
+</ol>
+<p class="note">Google says every candidate for a role is assessed with the same rubrics, using open-ended, role-related questions and no brainteasers. Its re:Work guide gives one behavioural and one hypothetical example and notes that interviewers judge the thought process more than a single right answer.</p>
+</article>
+
+<article id="g-questions" class="block">
+<h2>Question bank</h2>
+<p class="hint">"Reported" questions come from candidates' public interview reports (Glassdoor, Board Infinity). The rest are likely questions for a manager-level loop. Open each for an answer framework. Your personal model answers are in the locked section.</p>
+<div class="qa-list">
+<details><summary><span class="tag">G&amp;L</span> Tell me about a time you disagreed with a hiring manager. What did you do? <em>Reported</em></summary>
+<div class="ans"><p><b>What they score:</b> respectful candour, data over opinion, and keeping the relationship intact.</p><p><b>Shape:</b> the disagreement (requirement, bar, speed or compensation) → the data you brought (market map, funnel, compensation benchmarks) → the options you offered → the decision and outcome → what you'd repeat.</p></div></details>
+<details><summary><span class="tag">G&amp;L</span> Describe influencing stakeholders who disagreed with you. <em>Reported</em></summary>
+<div class="ans"><p>Show influence without authority: map each stakeholder's incentive, pilot small, measure, then scale.</p></div></details>
+<details><summary><span class="tag">GCA</span> How would you find a Director of Engineering in Kenya? <em>Reported</em></summary>
+<div class="ans"><p><b>Structure:</b> clarify the role (scope, team size, product, remote or relocation) → define the talent pool (local tech companies, global companies with Nairobi hubs, diaspora in the UK, US and Gulf, open-source and community leaders) → channels (LinkedIn, GitHub, Andela-type networks, alumni, referrals, local VCs) → an engagement message tailored to the motivator (impact, scale, homecoming) → assessment and calibration with the hiring manager → timeline and risks.</p></div></details>
+<details><summary><span class="tag">GCA</span> A company lays off 10% of its workforce. How do you find its top 2%? <em>Reported</em></summary>
+<div class="ans"><p>Signals of excellence (promotions, patents, papers, open-source work, awards, tenure on critical teams, alumni who vouch), speed (the first 72 hours), outreach with empathy, a fast-track process, and ethics: never pressure people or use confidential lists.</p></div></details>
+<details><summary><span class="tag">GCA</span> With 2 recruiters, how long would it take to source X candidates? <em>Reported</em></summary>
+<div class="ans"><p>Make it a capacity model: profiles reviewed per hour → outreach per day → response rate → screen pass rate → slate size. State assumptions, compute, sanity-check, then name the levers (AI-assisted search, referrals, rediscovery in the ATS).</p></div></details>
+<details><summary><span class="tag">RRK</span> A passive candidate holds offers from two big competitors. How do you close? <em>Reported</em></summary>
+<div class="ans"><p>Learn their decision criteria early, map the competing offers (total compensation, role scope, team, growth), sell the specific team and problem rather than the brand, involve the hiring manager or a future peer, handle compensation within band, and set a clear decision date.</p></div></details>
+<details><summary><span class="tag">GCA</span> How would you make sure every candidate has a great experience at Google? <em>Reported</em></summary>
+<div class="ans"><p>Define the moments that matter (first contact, preparation, interview day, feedback, rejection), set measurable standards (time to update, candidate surveys, offer-acceptance reasons), automate updates, train interviewers, and close the loop with everyone, including rejected candidates.</p></div></details>
+<details><summary><span class="tag">GCA</span> What are Google's top challenges in hiring? <em>Reported</em></summary>
+<div class="ans"><p>Scarce AI and silicon talent with labs and quant firms bidding against you; speed versus a high, consistent bar; moving work to India at scale; keeping interviewer quality as volume rises; AI changing both candidate behaviour and recruiter work.</p></div></details>
+<details><summary><span class="tag">RRK</span> How do you prioritise several high-priority roles at once? <em>Reported</em></summary>
+<div class="ans"><p>Score by business impact, time sensitivity and difficulty; agree the order with leadership; protect sourcing time; stage the work; and report trade-offs openly.</p></div></details>
+<details><summary><span class="tag">RRK</span> How would you source five software engineers? <em>Reported</em></summary>
+<div class="ans"><p>A good intake (must-haves versus trainable skills), a market map, a Boolean and AI-assisted search plan, referrals and rediscovery, outreach sequences, calibration on the first 5 profiles, and funnel targets worked backwards from 5 hires.</p></div></details>
+<details><summary><span class="tag">RRK</span> Design onboarding. How would you use AI? <em>Reported</em></summary>
+<div class="ans"><p>Cover preboarding through day 90: an AI assistant for FAQs and policies, personalised learning paths, buddy matching, and nudges to managers. Human moments stay human. Measure time-to-productivity and new-hire satisfaction.</p></div></details>
+<details><summary><span class="tag">RRK</span> Cloud India must make 120 hires in two quarters with flat recruiter headcount. Plan it. <em>Likely</em></summary>
+<div class="ans"><p>See case study G1 below for the worked numbers.</p></div></details>
+<details><summary><span class="tag">RRK</span> Offer acceptance fell from 85% to 70%. Diagnose it. <em>Likely</em></summary>
+<div class="ans"><p>Cut the data by role family, level, location, competitor and recruiter; read decline reasons; look at time from final interview to offer; check compensation positioning; then fix and track weekly.</p></div></details>
+<details><summary><span class="tag">G&amp;L</span> Tell me about a failure and what changed afterwards. <em>Likely</em></summary>
+<div class="ans"><p>Own it, keep it real and specific, show the system you changed so it can't recur, and give evidence it worked.</p></div></details>
+<details><summary><span class="tag">G&amp;L</span> How do you use AI in recruiting responsibly? <em>Likely</em></summary>
+<div class="ans"><p>Use AI for search, summarising, scheduling and drafting; never as the decision-maker. Add bias checks, transparency with candidates, data privacy, human review, and measured gains in quality and time saved.</p></div></details>
+</div>
+</article>
+
+<article id="g-cases" class="block">
+<h2>Case studies, worked</h2>
+<p class="hint">G2 is a case candidates report being given; G1 and G3 are realistic cases for a manager loop. In each, interviewers score your structure, assumptions, maths and trade-offs, not a single right answer.</p>
+
+<details class="case" open><summary><b>G1. Hiring ramp:</b> Google Cloud India needs 120 hires in 26 weeks with 8 recruiters</summary>
+<div class="ans">
+<p><b>Mix (assume):</b> 40 software engineers, 25 ML engineers, 15 SRE, 20 Customer Engineers, 20 go-to-market.</p>
+<p><b>1. Clarify:</b> levels, locations, interviewer capacity, hiring-committee turnaround, budget for agencies or referral bonuses, how many roles already have pipelines.</p>
+<p><b>2. Capacity check:</b> a senior technical recruiter at Google's bar realistically closes 1–1.5 hires a month. 8 recruiters × 6 months × 1.25 = <b>60 hires</b>: half the target, so the plan must create capacity.</p>
+<p><b>3. Funnel, worked backwards</b> (illustrative ratios): offer→accept 80% → 150 offers; final loop→offer 30% → 500 loops; phone screen→loop 35% → about 1,430 screens; outreach→screen 12% → about 12,000 outreaches. At 1 hour per loop × 4 interviewers, 500 loops need <b>2,000 interviewer hours</b>, which is usually the real bottleneck.</p>
+<p><b>4. Levers:</b> 2 dedicated sourcers and an AI-assisted search (shared talent maps, rediscovery of past silver-medallists); referral drives by role family; campus and PhD pipelines for ML; interviewer-pool expansion and training; batched hiring events for SRE and software engineering; fast-track for referred boomerangs; agency only for the 20 go-to-market roles.</p>
+<p><b>5. Sequencing:</b> weeks 1–4 intake and calibration, maps, interviewer pool; weeks 5–16 peak loops; weeks 17–26 offers and closing, with a reserve pipeline for declines.</p>
+<p><b>6. Metrics:</b> weekly hires versus plan, pass-through by stage, interviewer hours used against available, time in stage, offer acceptance, candidate satisfaction, slate diversity.</p>
+<p><b>7. Risks:</b> interviewer burnout, competitor counter-offers for ML, bar drift under pressure. Mitigate with calibrated rubrics, close plans per candidate, and a written escalation path.</p>
+</div></details>
+
+<details class="case"><summary><b>G2. Open a new sales office in Singapore</b> <em>Reported</em></summary>
+<div class="ans"><p><b>Structure:</b> business goal and headcount plan by role → market map (where enterprise sellers and customer engineers sit: AWS, Microsoft, Salesforce, Oracle, local enterprises) → employer value proposition for a new office (founding team, impact) → work-pass rules (Singapore's Employment Pass COMPASS points; Google prioritises local right-to-work) → leadership first (hire the leader, then the team) → channels (search firm for the leader, referrals, events) → 30/60/90 plan → metrics.</p></div></details>
+
+<details class="case"><summary><b>G3. Funnel diagnosis:</b> ML hiring is behind plan</summary>
+<div class="ans"><p><b>Data (illustrative):</b> 900 outreaches → 60 replies (6.7%) → 30 screens → 8 loops → 1 offer → 0 accepted.</p><p><b>Read it:</b> the reply rate is low (targeting or message), screen-to-loop is fine, loop-to-offer is very low (bar misaligned with hiring manager, or wrong profile), and 0 of 1 accepted (compensation or competing offers).</p><p><b>Fix:</b> recalibrate the profile with the hiring manager using 5 sample profiles, rewrite outreach to name the specific problem, add PhD and campus channels, pre-close compensation expectations at screen, and review the loop rubric.</p></div></details>
+</article>
+
+<article id="g-ask" class="block">
+<h2>Questions to ask your interviewers</h2>
+<ul class="ticks">
+<li>Which hiring outcomes will this team be judged on in the next 12 months, and where is it behind today?</li>
+<li>How do recruiting, sourcing and coordination split work here, and where does AI tooling already help?</li>
+<li>What separates a "solid" from an "outstanding" recruiting manager in your last calibration?</li>
+<li>Which competitor costs you the most candidates today, and why?</li>
+</ul>
+</article>
+<article class="block sources"><h2>Sources</h2><p class="hint">Researched December 2026. Interview reports are anonymous candidate accounts; job postings change often, so check the live careers sites.</p><ol><li><a href="https://app.qureos.com/jobs/recruiting-manager-google-cloud-1764845930878" rel="noopener" target="_blank">Google Careers: Recruiting Manager, Google Cloud (India), posting copy</a></li><li><a href="https://themuse.com/jobs/google/technical-recruiter-google-cloud-technology" rel="noopener" target="_blank">Google Careers: Technical Recruiter, Google Cloud, Technology (Bangalore)</a></li><li><a href="https://themuse.com/jobs/google/technical-recruiter-cloud-tech-0294aa" rel="noopener" target="_blank">Google Careers: Technical Recruiter, Cloud Tech (Bangalore)</a></li><li><a href="https://themuse.com/jobs/google/executive-recruiter" rel="noopener" target="_blank">Google Careers: Executive Recruiter, Cloud (Gurugram)</a></li><li><a href="https://www.google.com/about/careers/applications/jobs/results/107246270443070150-global-recruiting-manager/" rel="noopener" target="_blank">Google Careers: Global Recruiting Manager, Google Cloud Platform</a></li><li><a href="https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices" rel="noopener" target="_blank">Google re:Work: A guide to structured interviewing</a></li><li><a href="https://www.business-standard.com/technology/tech-news/google-opens-ananta-campus-in-bengaluru-one-of-its-largest-globally-125021900899_1.html" rel="noopener" target="_blank">Business Standard: Google opens Ananta campus in Bengaluru</a></li><li><a href="https://analyticsindiamag.com/ai-news-updates/google-expands-in-bengaluru-with-its-4th-campus-ananta" rel="noopener" target="_blank">Analytics India Magazine: teams at Google Ananta</a></li><li><a href="https://ground.news/article/alphabet-reportedly-plans-major-bangalore-expansion-bolstering-indias-ai-ambition_7cabdf" rel="noopener" target="_blank">Ground News (Bloomberg report): Alphabet Bengaluru expansion to 20,000</a></li><li><a href="https://www.kotakneo.com/news/market-news/alphabet-bengaluru-office-expansion-india/" rel="noopener" target="_blank">Kotak Neo: roles Alphabet is hiring in India</a></li><li><a href="https://www.glassdoor.co.in/Interview/Google-Recruiter-Interview-Questions-EI_IE9079.0,6_KO7,16.htm" rel="noopener" target="_blank">Glassdoor: Google Recruiter interview questions (India)</a></li><li><a href="https://discuss.boardinfinity.com/t/google-recruiter-interview-questions-experience-guide/23153?page=4" rel="noopener" target="_blank">Board Infinity: Google recruiter interview experiences</a></li><li><a href="https://igotanoffer.com/blogs/tech/google-interview-process" rel="noopener" target="_blank">IGotAnOffer: Google interview attributes (GCA, RRK, Leadership, Googleyness)</a></li><li><a href="https://jobs.anitab.org/companies/google-24698/jobs/94902827-ai-recruiter" rel="noopener" target="_blank">AnitaB.org: Google AI Recruiter, Dublin / London</a></li><li><a href="https://jobs.anitab.org/companies/google-24698/jobs/76479686-tech-researcher-executive-recruiting" rel="noopener" target="_blank">AnitaB.org: Google Tech Researcher, Executive Recruiting (Singapore / Hyderabad)</a></li><li><a href="https://analyticsindiamag.com/gcc/2026-the-year-indias-gccs-evolved-into-aiccs-and-shed-the-back-office-label-forever" rel="noopener" target="_blank">Analytics India Magazine: India GCCs in 2026 (Nvidia, OpenAI, Anthropic, Qualcomm)</a></li><li><a href="https://zinnov.com/global-talent/high-performer-attrition-gcc-india-2026-zinnov-blog/" rel="noopener" target="_blank">Zinnov: high-performer attrition in India GCCs, 2026</a></li><li><a href="https://www.latestly.com/india/news/iit-placements-2026-da-vinci-trading-offers-record-inr-2-8-crore-salary-in-1st-phase-of-final-campus-placements-7226168.html" rel="noopener" target="_blank">LatestLY: IIT placements 2026, first phase offers</a></li></ol></article></section>
+
+<section class="co" data-co="deshaw" aria-labelledby="d-title" hidden>
+<header class="co-head">
+  <h1 id="d-title">D. E. Shaw</h1>
+  <p class="lede">Talent Acquisition at D. E. Shaw India: the businesses behind the hiring, the quant talent war, how they test recruiters, and how to stand out.</p>
+  <ul class="facts-row">
+    <li><b>$90B+</b><span>investment capital (Mar 2026)</span></li>
+    <li><b>30 yrs</b><span>in Hyderabad, the main India hub</span></li>
+    <li><b>~1,500</b><span>India staff (2023), plus Bengaluru and Gurugram</span></li>
+    <li><b>₹65–75L</b><span>its IIT offers vs ₹2Cr+ from trading firms</span></li>
+  </ul>
+</header>
+
+<article id="d-snapshot" class="block">
+<h2>Snapshot: what D. E. Shaw India does</h2>
+<p>The D. E. Shaw group is a global investment and technology development firm. Its India arm (often called DESIS) opened in Hyderabad in 1996 as a technology development centre with 20 people. It added Bengaluru and Gurugram offices in 2023, each with more than 150 people at opening, while most staff stayed in Hyderabad. In October 2026 it marked 30 years in India and announced a new Hyderabad office at Grava Business Park, Neopolis.</p>
+<p>India teams build the firm's proprietary technology and provide research and operations support to colleagues worldwide. Reuters put India headcount at nearly 1,500 when the new offices opened.</p>
+<p class="takeaway"><b>What this means for a TA leader:</b> a small, very selective firm, where every hire is scrutinised. TA is split into specialist teams, the bar is "academic and professional achievement", and the firm competes for the same top engineers as trading firms that pay far more. Precision, judgment and an employer story that isn't only about money matter most.</p>
+</article>
+
+<article id="d-roles" class="block">
+<h2>Talent Acquisition roles D. E. Shaw posts</h2>
+<p class="hint">D. E. Shaw India's TA team is organised into specialist groups. Roles below were posted 2023–2026 on deshawindia.com and LinkedIn.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Team and role</th><th>Where</th><th>Level and minimums</th><th>What it owns</th></tr></thead>
+<tbody>
+<tr class="fit"><td><b>Senior Specialist / Manager – Technology Hiring</b> (India Technology Recruitment)</td><td>Hyderabad (also Bengaluru, Gurugram)</td><td>Postgraduate degree, 4–7 yrs technology recruitment, end-to-end process knowledge, multi-platform sourcing.</td><td>Recruitment strategy for Core Tech, front-office and enterprise technology groups; niche hiring; senior stakeholder partnership.</td></tr>
+<tr><td>Specialist / Senior Specialist – Technology Hiring</td><td>Hyderabad</td><td>Postgraduate degree, 1–4 yrs recruitment.</td><td>Design, run and refine recruitment strategies for Core Tech and enterprise technology.</td></tr>
+<tr class="fit"><td><b>Manager – Technology Campus Hiring</b></td><td>Bengaluru / Gurugram / Hyderabad</td><td>"Record of academic and professional achievement." High-visibility role.</td><td>Campus recruiting and engagement practice for technology roles.</td></tr>
+<tr class="fit"><td><b>Manager / Senior Manager – Global Recruitment Operations</b></td><td>Hyderabad / NCR / Bengaluru</td><td>Manager level; associates at 0–1 yr.</td><td>Operations behind global recruiting across India and New York: process, data, quality and timelines.</td></tr>
+<tr><td>Specialist / Senior Specialist – Non-Technology Hiring</td><td>Gurugram / Hyderabad</td><td>Specialist level.</td><td>Finance, operations, research and corporate roles.</td></tr>
+<tr class="abroad"><td>Recruiting Programs Specialist (Recruiting PMO)</td><td>New York</td><td>7–10 yrs in campus recruiting, recruiting operations or project management.</td><td>Improvement projects across Recruiting, especially campus, with senior Human Capital leaders.</td></tr>
+<tr class="abroad"><td>AI Specialist – Human Capital</td><td>New York (hybrid)</td><td>Up to 5 yrs in human capital, data science or technology; Python; LLMs, RAG and agentic tools. Listed at $135–175k.</td><td>Finds where AI can improve HR and recruiting work; builds Python prototypes; evaluates AI tools; writes training material. Posting removed June 2026 but shows direction.</td></tr>
+<tr class="abroad"><td>Recruiting Coordinator; People Operations Associate</td><td>New York; London</td><td>Bachelor's; comfort with generative-AI tools.</td><td>Recruiting runs "alongside generative AI technology" and external partners.</td></tr>
+</tbody></table></div>
+<p class="note"><b>Visa note for roles abroad:</b> US roles generally need an H-1B, which goes through a lottery. The realistic path to New York or London is to join D. E. Shaw India, prove yourself in Global Recruitment Operations or Technology Hiring, then transfer internally.</p>
+<p class="note"><b>Experience fit:</b> posted India manager roles ask for 4–7 years. Senior candidates should target Senior Manager or lead roles, Global Recruitment Operations leadership, or a TA analytics and AI-enablement scope, and say clearly why they want the role.</p>
+</article>
+
+<article id="d-tech" class="block">
+<h2>What D. E. Shaw India hires: the talent you'd be recruiting</h2>
+<div class="grid-cards">
+  <div class="mini"><h3>Front Office Tech</h3><p>End-to-end trading systems: market-data feed infrastructure, high-performance middleware, interactive trading systems, portfolio-management and workflow tools, quantitative analysis. Sub-groups: Strategy Tech (builds for trading teams) and R&amp;D Tech (real-time trading systems, analytical engines).</p></div>
+  <div class="mini"><h3>Platform and enterprise tech</h3><p>Trading Systems, Investment Services Tech, Python Infrastructure, data engineering, and Human Capital Development (HC Dev) engineering. Languages: C++, Java, Python, React/JavaScript.</p></div>
+  <div class="mini"><h3>Quality, test and systems</h3><p>Test automation and infrastructure; servers, networks, data centres and internal services.</p></div>
+  <div class="mini"><h3>Investment research</h3><p>Investment Management researchers and analysts (quantitative and computational methods); Financial Research (fundamental research, financial modelling, data analysis).</p></div>
+  <div class="mini"><h3>Financial operations</h3><p>Fund accounting and statements, analytics (P&amp;L, transactions, investor databases), product specialists (tax, regulation, private-equity valuation).</p></div>
+  <div class="mini"><h3>Open source</h3><p>Sponsors and maintains Python data tools (Dask, Jupyter, IPython, Pyflyby, Versioned HDF5). Contributors are a natural sourcing pool.</p></div>
+</div>
+</article>
+
+<article id="d-landscape" class="block">
+<h2>Competitive landscape for talent</h2>
+<p>In December 2026, Indian and global trading firms are bidding up top engineering graduates: QuadEye's top IIT offer reached about ₹2.4 crore across 40 hires, NK Securities about ₹2.6 crore, and Da Vinci over ₹2.8 crore, while D. E. Shaw and Squarepoint offered ₹65–75 lakh. More than a dozen electronic-trading firms, including Citadel Securities and Tower Research, operate in Gurugram alone.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Competitor group</th><th>Examples</th><th>Overlap with D. E. Shaw</th></tr></thead>
+<tbody>
+<tr><td>Indian HFT / prop trading</td><td>Graviton, Quadeye, NK Securities, AlphaGrep, Quantbox, Estee, APT Portfolio</td><td>Low-latency C++ engineers, quant developers, IIT top-ranked graduates</td></tr>
+<tr><td>Global trading firms and market makers</td><td>Tower Research, Jane Street, Optiver, IMC, Jump, Hudson River Trading, Da Vinci, Citadel Securities</td><td>Same campus pool; overseas postings; very high pay</td></tr>
+<tr><td>Quant hedge funds</td><td>Millennium, AQR, Squarepoint, WorldQuant, Trexquant, QRT</td><td>Researchers, quant developers, data engineers</td></tr>
+<tr><td>Banks, fintech and fund services</td><td>Goldman Sachs, Morgan Stanley, JPMorgan, Arcesium (Hyderabad), BlackRock, Bloomberg, State Street, LSEG</td><td>Enterprise and platform tech, fund accounting, research</td></tr>
+<tr><td>Big Tech and AI labs</td><td>Google, Microsoft, Amazon, Nvidia</td><td>Systems, Python infrastructure, ML</td></tr>
+</tbody></table></div>
+<h3>Where to source from, by role family</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Role family</th><th>Target companies (talent sources)</th></tr></thead>
+<tbody>
+<tr><td>Low-latency trading systems (C++)</td><td>Tower Research, Graviton, Quadeye, AlphaGrep, Optiver, IMC, Goldman Sachs Strats, Morgan Stanley, NSE and BSE technology, Bloomberg</td></tr>
+<tr><td>Python infrastructure and data engineering</td><td>Arcesium, Goldman Sachs, JPMorgan, Databricks, Uber, Microsoft, Atlassian; open-source contributors</td></tr>
+<tr><td>Systems and SRE</td><td>Microsoft, Google, Amazon, Goldman Sachs, Morgan Stanley infrastructure teams</td></tr>
+<tr><td>Fund accounting and financial operations</td><td>State Street, Northern Trust, BNY, Citco, SS&amp;C, Apex, Big Four audit; CA and CFA holders</td></tr>
+<tr><td>Financial research</td><td>CRISIL / S&amp;P, Moody's, Evalueserve, equity research teams; CFA candidates</td></tr>
+</tbody></table></div>
+<p class="takeaway"><b>How to win without the biggest cheque:</b> sell the problems (systems that run real money), breadth across research, technology and operations, learning culture, long careers, global mobility, and a calmer pace than many trading desks. Run a faster, more personal process than larger competitors.</p>
+</article>
+
+<article id="d-channels" class="block">
+<h2>Where the talent is</h2>
+<ul class="ticks">
+<li><b>Campus:</b> IITs, IIITs (especially IIIT-Hyderabad), BITS, NITs, IISc and top maths and statistics programmes. Internships and pre-placement offers decide the best candidates before placement week.</li>
+<li><b>Competitive programming and olympiads:</b> ICPC regionals, Codeforces and CodeChef rankings, the Indian olympiads (INOI, INMO), Kaggle.</li>
+<li><b>Open source:</b> contributors to Dask, Jupyter, NumPy, pandas and Arrow; C++ performance communities.</li>
+<li><b>Finance:</b> CFA and FRM societies, ICAI (chartered accountants), fund-administration alumni.</li>
+<li><b>Experienced tech:</b> LinkedIn Recruiter with Boolean search on trading-systems keywords (low latency, FIX, kernel bypass, lock-free), GitHub, referrals from current staff.</li>
+</ul>
+</article>
+
+<article id="d-expect" class="block">
+<h2>What D. E. Shaw expects from a TA Manager</h2>
+<div class="grid-cards">
+<div class="mini"><h3>Analytical rigour</h3><p>Candidates report aptitude tests (quantitative, logical, verbal) and estimation questions. Expect to reason with numbers live.</p></div>
+<div class="mini"><h3>Precision and judgment</h3><p>Writing samples, error-finding exercises and scenario responses test attention to detail and sound calls.</p></div>
+<div class="mini"><h3>Partnership with technologists</h3><p>Credible conversations about C++, Python and systems work with engineering leaders; calibrated, high-bar shortlists.</p></div>
+<div class="mini"><h3>Process excellence</h3><p>Global recruitment operations across India and New York: controls, checklists, data quality, timelines.</p></div>
+<div class="mini"><h3>Discretion</h3><p>Confidential searches and information handled carefully, in a firm with high ethical standards.</p></div>
+<div class="mini"><h3>Tech and AI fluency</h3><p>The firm uses generative-AI tools in recruiting and hired for AI roles inside Human Capital.</p></div>
+</div>
+</article>
+
+<article id="d-process" class="block">
+<h2>How D. E. Shaw interviews recruiters</h2>
+<ol class="steps">
+<li><b>Aptitude assessment</b> (some candidates): timed quantitative aptitude, logical reasoning and verbal ability.</li>
+<li><b>HR or telephone screen:</b> background, strengths and weaknesses, goals, motivation.</li>
+<li><b>Group activity</b> (some cohorts): collaborative problem-solving that tests communication and teamwork.</li>
+<li><b>Talent-acquisition case and CV review:</b> analyse a scenario, propose a hiring strategy with assumptions, timelines and success metrics, and present it; then a detailed walk through your resume.</li>
+<li><b>Senior interviews:</b> up to the Head of Talent Acquisition. Candidates describe the overall process as long and highly selective, sometimes running several weeks.</li>
+</ol>
+</article>
+
+<article id="d-questions" class="block">
+<h2>Question bank</h2>
+<p class="hint">"Reported" questions come from candidates' public interview reports (Glassdoor, Board Infinity). The rest are likely for a manager-level loop. Your personal model answers are in the locked section.</p>
+<div class="qa-list">
+<details><summary><span class="tag">Fit</span> Tell me about your biggest failure. <em>Reported (Hyderabad)</em></summary><div class="ans"><p>Own it, quantify the impact, show the control you added so it can't recur. This firm values precision, so a process fix lands well.</p></div></details>
+<details><summary><span class="tag">Fit</span> Why D. E. Shaw? <em>Reported</em></summary><div class="ans"><p>Be specific: the technology-first investment model, hiring for problems that touch real capital, the bar, and long-term careers. Connect it to your own analytics and technology bent.</p></div></details>
+<details><summary><span class="tag">Fit</span> Walk me through your resume. <em>Reported</em></summary><div class="ans"><p>Two minutes, as a story: each move adds a capability (scale, RPO leadership, GCC build-outs, analytics, AI). End on why this role is the next step.</p></div></details>
+<details><summary><span class="tag">Estimate</span> How many litres of diesel does Delhi use a day? <em>Reported</em></summary><div class="ans"><p>See case D3 for a worked estimate. They grade the structure and your assumptions, not the exact number.</p></div></details>
+<details><summary><span class="tag">Fit</span> Your one big achievement (your "masterpiece")? <em>Reported</em></summary><div class="ans"><p>Pick one with scale and measurable impact, where you designed something new.</p></div></details>
+<details><summary><span class="tag">Fit</span> Three strengths and three weaknesses; handling stress; resolving a conflict. <em>Reported</em></summary><div class="ans"><p>Weaknesses should be real but managed, with the system you use. Stress and conflict answers should use STAR with outcomes.</p></div></details>
+<details><summary><span class="tag">RRK</span> How do you hire at scale, and how is finance hiring different? <em>Reported</em></summary><div class="ans"><p>Scale: workforce planning, capacity models, assessment design, batching. Finance: certifications (CA, CFA), domain tests, regulatory screening, discretion.</p></div></details>
+<details><summary><span class="tag">RRK</span> A candidate has a much higher offer from a trading firm. What do you do? <em>Likely</em></summary><div class="ans"><p>Don't chase the number. Understand their real criteria, sell role scope, learning and stability, involve senior technologists, and move within band. Know when to walk away gracefully and keep the relationship.</p></div></details>
+<details><summary><span class="tag">RRK</span> How would you judge a C++ low-latency engineer's profile before the technical rounds? <em>Likely</em></summary><div class="ans"><p>Look for signals: systems-level work, latency measured in microseconds, lock-free or kernel-bypass work, market-data or FIX experience, competitive-programming record, and how they describe their trade-offs.</p></div></details>
+<details><summary><span class="tag">Ops</span> Global recruiting between New York and India keeps missing scheduling deadlines. Fix it. <em>Likely</em></summary><div class="ans"><p>See case D4.</p></div></details>
+<details><summary><span class="tag">Ops</span> Find the errors in this candidate email. <em>Reported (coordinator)</em></summary><div class="ans"><p>Check names, role title, date, time and time zone, compensation figures, links, attachments, tone and confidentiality, against the system of record. Read it twice: once for facts, once for language.</p></div></details>
+</div>
+</article>
+
+<article id="d-cases" class="block">
+<h2>Case studies, worked</h2>
+<details class="case" open><summary><b>D1. Campus:</b> win top IIT talent when trading firms offer three times the pay</summary>
+<div class="ans">
+<p><b>1. Segment:</b> the top 1% who will take the highest pay, the strong majority who weigh learning, role fit and stability, and specific niches (systems, Python infrastructure, research).</p>
+<p><b>2. Don't compete where you can't win:</b> concentrate on the second and third segments and on roles where trading-firm work is narrower.</p>
+<p><b>3. Win earlier:</b> sponsor coding contests and data hackathons, run tech talks by D. E. Shaw engineers, and convert internships into pre-placement offers before placement week.</p>
+<p><b>4. Employer story:</b> problems at real scale, breadth across research and technology, mentoring, long careers, global mobility, open-source work, sustainable pace. Use alumni stories from each campus.</p>
+<p><b>5. Process:</b> fewer, sharper rounds; same-day decisions on campus; senior engineers join the close.</p>
+<p><b>6. Metrics:</b> offers to accepts by campus, reneges, intern conversion, performance and retention at 1 and 3 years by source.</p>
+</div></details>
+
+<details class="case"><summary><b>D2. Experienced hiring:</b> 15 C++ low-latency engineers for Trading Systems in 6 months</summary>
+<div class="ans">
+<p><b>Market map:</b> about 25–30 target firms (Indian HFTs, global trading firms in Gurugram, bank strats teams, exchange technology). Map people by firm, seniority and tenure using LinkedIn, GitHub, conference talks and referrals.</p>
+<p><b>Funnel</b> (illustrative): 15 hires ÷ 70% acceptance → 22 offers; ÷ 20% from final round → 110 final rounds; ÷ 30% screen pass → about 370 screens; at a 15% reply rate → about 2,500 targeted outreaches. This is a niche market, so the reply rate decides everything: personalise messages and use referrals first.</p>
+<p><b>Assessment:</b> agree the bar with Trading Systems leads, use a work-sample style coding round, and run a calibration session after the first 10 profiles.</p>
+<p><b>Closing:</b> map competing offers; sell scope, ownership and stability; consider a relocation package between Gurugram and Hyderabad.</p>
+<p><b>Risks:</b> counter-offers and non-compete concerns. Brief on these early and keep a reserve pipeline.</p>
+</div></details>
+
+<details class="case"><summary><b>D3. Estimate:</b> diesel consumed in Delhi per day <em>Reported</em></summary>
+<div class="ans">
+<p><b>Frame:</b> who burns diesel in Delhi? Public buses, autos and taxis mostly run on CNG or electric, so diesel is mainly goods vehicles, private diesel cars, backup generators and construction equipment.</p>
+<p><b>Estimate</b> (state each assumption aloud):</p>
+<ul>
+<li>Private diesel cars: ~0.5M active × 20 km/day ÷ 15 km/L ≈ <b>0.7M L</b></li>
+<li>Light and medium goods vehicles: ~0.15M × 60 km/day ÷ 8 km/L ≈ <b>1.1M L</b></li>
+<li>Heavy trucks entering at night: ~30,000 × 50 km in the city ÷ 4 km/L ≈ <b>0.4M L</b></li>
+<li>Generators and construction: <b>~0.3M L</b></li>
+</ul>
+<p><b>Total ≈ 2.5 million litres a day</b> (a range of roughly 2–4M). Then sanity-check (per-capita use, seasonal swings) and say which assumption you'd verify first. They grade the structure, so be explicit.</p>
+</div></details>
+
+<details class="case"><summary><b>D4. Operations:</b> scheduling across New York and India is slow and error-prone</summary>
+<div class="ans"><p><b>Diagnose:</b> map the process end to end and measure time and errors per step (intake, availability, time zones, panel changes, candidate confirmations). <b>Fix:</b> standard templates and checklists, a shared availability system with time-zone automation, AI-drafted confirmations checked by a person, a 24-hour service level with escalation, and one owner per requisition. <b>Measure:</b> request-to-scheduled time, reschedule rate, error rate, candidate satisfaction. <b>Control:</b> weekly audit sample and root-cause log.</p></div></details>
+</article>
+
+<article id="d-ask" class="block">
+<h2>Questions to ask your interviewers</h2>
+<ul class="ticks">
+<li>Which technology groups are growing fastest in India, and where is hiring hardest?</li>
+<li>How do you measure quality of hire here: performance, retention or something else?</li>
+<li>How is the India TA team using generative-AI tools today, and what's next?</li>
+<li>What has made someone successful in this role in their first year?</li>
+</ul>
+</article>
+<article class="block sources"><h2>Sources</h2><p class="hint">Researched December 2026. Interview reports are anonymous candidate accounts; job postings change often, so check the live careers sites.</p><ol><li><a href="https://www.deshawindia.com/what-we-do" rel="noopener" target="_blank">D. E. Shaw India: What we do</a></li><li><a href="https://deshawindia.com/who-we-are/diversity" rel="noopener" target="_blank">D. E. Shaw India: history and leadership</a></li><li><a href="https://www.deshaw.com/assets/articles/DESIS_Press_Release_New_Office_Opening.pdf" rel="noopener" target="_blank">D. E. Shaw press release: Bengaluru and Gurugram offices (2023)</a></li><li><a href="https://sg.news.yahoo.com/d-e-shaw-expands-india-073348898.html" rel="noopener" target="_blank">Reuters via Yahoo: D. E. Shaw expands in India</a></li><li><a href="https://www.tribuneindia.com/news/business/d-e-shaw-india-celebrates-30-years-announces-new-hyderabad-office/" rel="noopener" target="_blank">Tribune India: D. E. Shaw India celebrates 30 years</a></li><li><a href="https://bebee.com/in/jobs/senior-specialist-manager-technology-hiring-talent-acquisition-human-capital-d-e-shaw-india-private---theirstack-671793373" rel="noopener" target="_blank">Senior Specialist / Manager - Technology Hiring (posting copy)</a></li><li><a href="https://www.deshawindia.com/careers/specialist-senior-specialist-technology-hiring-talent-acquisition-6143" rel="noopener" target="_blank">D. E. Shaw India: Specialist / Senior Specialist - Technology Hiring</a></li><li><a href="https://www.deshawindia.com/careers/manager-technology-campus-hiring-talent-acquisition-human-capital-6599" rel="noopener" target="_blank">D. E. Shaw India: Manager - Technology Campus Hiring</a></li><li><a href="https://in.linkedin.com/jobs/view/manager-senior-manager-global-recruitment-operations-talent-acquisition-at-d-e-shaw-india-private-limited-3304950429" rel="noopener" target="_blank">LinkedIn: Manager / Senior Manager - Global Recruitment Operations</a></li><li><a href="https://discuss.boardinfinity.com/t/d-e-shaw-india-private-limited-talent-acquisition-associate-interview-questions-experience-guide/23005" rel="noopener" target="_blank">Board Infinity: D. E. Shaw India Talent Acquisition interview guide</a></li><li><a href="https://www.glassdoor.sg/Interview/D-E-Shaw-India-Interview-E351722-RVW80807344.htm" rel="noopener" target="_blank">Glassdoor: D. E. Shaw India Talent Acquisition interview (Hyderabad)</a></li><li><a href="https://www.glassdoor.com/Interview/D-E-Shaw-and-Co-Investment-Firm-Recruitment-Coordinator-Interview-Questions-EI_IE29290.0,31_KO32,55.htm" rel="noopener" target="_blank">Glassdoor: D. E. Shaw Recruitment Coordinator interviews</a></li><li><a href="https://builtin.com/job/ai-specialist-human-capital/8799556" rel="noopener" target="_blank">Built In: D. E. Shaw AI Specialist - Human Capital</a></li><li><a href="https://www.deshaw.com/careers/recruiting-programs-specialist-5683" rel="noopener" target="_blank">D. E. Shaw: Recruiting Programs Specialist (New York)</a></li><li><a href="https://www.deshaw.com/careers/recruiting-coordinator-2-year-lta-5369" rel="noopener" target="_blank">D. E. Shaw: Recruiting Coordinator (New York)</a></li><li><a href="https://www.businesstoday.in/education/story/iit-placements-students-get-crore-plus-packages-as-nk-securities-offers-rs2-6-crore-quadeye-rs2-3-crore-570812-2026-12-02" rel="noopener" target="_blank">Business Today: IIT placements and quant offers, Dec 2026</a></li><li><a href="https://hedgeweek.com/news/indian-quant-firms-offer-graduates-200-000-plus-packages-in-trading-talent-battle" rel="noopener" target="_blank">Hedgeweek: Indian quant firms offer graduates $200,000+</a></li><li><a href="https://www.latestly.com/india/news/iit-placements-2026-da-vinci-trading-offers-record-inr-2-8-crore-salary-in-1st-phase-of-final-campus-placements-7226168.html" rel="noopener" target="_blank">LatestLY: D. E. Shaw and Squarepoint IIT offers</a></li><li><a href="https://sytalent.com/top-hft-companies-in-india/" rel="noopener" target="_blank">SY Talent: HFT and quant firms in India, 2026</a></li></ol></article></section>
+
+<section class="co" data-co="me" hidden aria-labelledby="me-title">
+  <header class="co-head"><h1 id="me-title">My prep</h1><p class="lede">Personal answers, story bank, gaps and plans, built from your resume. Locked with a passphrase so the public site never shows them.</p></header>
+  <div id="meBody">
+    <article class="block lock" id="lockBox">
+      <h2>This section is locked</h2>
+      <p class="hint">Enter the passphrase to open it. It's decrypted only in this browser; nothing is sent anywhere.</p>
+      <form id="unlockForm" autocomplete="off">
+        <label class="sr" for="pass" style="position:absolute;left:-9999px">Passphrase</label>
+        <input type="password" id="pass" placeholder="Passphrase" autocomplete="current-password" required>
+        <button class="btn primary" type="submit">Unlock</button>
+      </form>
+      <label class="hint"><input type="checkbox" id="remember"> Keep it unlocked on this device</label>
+      <p class="err" id="err" role="alert"></p>
+    </article>
+  </div>
+</section>
+  </main>
+</div>
+
+<script>
+"use strict";
+const BLOB = {"v": 1, "iter": 600000, "salt": "rE6qST4wQTiE0OZJrJa8yg==", "iv": "81i55EMGSaw/tZLZ", "ct": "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"};
+const $ = (id) => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem("hjr:" + k); } catch(e) { return null; } },
+  set(k,v){ try { localStorage.setItem("hjr:" + k, v); } catch(e) {} }, del(k){ try { localStorage.removeItem("hjr:" + k); } catch(e) {} } };
+
+function show(co, push) {
+  document.querySelectorAll(".co").forEach((s) => (s.hidden = s.dataset.co !== co));
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.co === co));
+  if (push) history.replaceState(null, "", "#" + co);
+  buildToc();
+  window.scrollTo({ top: 0 });
+}
+let spy;
+function buildToc() {
+  const sec = document.querySelector(".co:not([hidden])");
+  const arts = [...sec.querySelectorAll("article.block[id]")];
+  $("toc").innerHTML = arts.length ? `<p>On this page</p>` + arts.map((a) => `<a href="#${a.id}" data-id="${a.id}">${a.querySelector("h2").textContent}</a>`).join("") : "";
+  if (spy) spy.disconnect();
+  spy = new IntersectionObserver((ents) => {
+    ents.forEach((e) => { if (e.isIntersecting) document.querySelectorAll(".toc a").forEach((a) => a.classList.toggle("on", a.dataset.id === e.target.id)); });
+  }, { rootMargin: "-140px 0px -65% 0px" });
+  arts.forEach((a) => spy.observe(a));
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest(".tab");
+  if (t) show(t.dataset.co, true);
+});
+
+// ---- unlock (AES-256-GCM, key from PBKDF2-SHA256)
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function decrypt(pass) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(BLOB.salt), iterations: BLOB.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(BLOB.iv) }, key, b64(BLOB.ct));
+  return new TextDecoder().decode(pt);
+}
+function lockAgain() { store.del("prep"); location.reload(); }
+async function unlock(pass, quiet) {
+  try {
+    $("err").textContent = quiet ? "" : "Unlocking…";
+    const htmlText = await decrypt(pass);
+    $("meBody").innerHTML = `<div class="unlocked-bar"><span>Unlocked on this device${store.get("prep") ? " (remembered)" : ""}.</span><span class="sp"></span><button class="linkbtn" type="button" id="relock">Lock again</button></div>` + htmlText;
+    $("relock").addEventListener("click", lockAgain);
+    if (!document.querySelector('.co[data-co="me"]').hidden) buildToc();
+    return true;
+  } catch (e) {
+    if (!quiet) $("err").textContent = "That passphrase didn't work. Check the spelling, capitals and hyphens.";
+    return false;
+  }
+}
+$("unlockForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const pass = $("pass").value.trim(), keep = $("remember").checked;
+  if (keep) store.set("prep", pass);
+  if (!(await unlock(pass))) store.del("prep");
+});
+
+(async function boot() {
+  const want = (location.hash || "").replace("#", "");
+  const target = want && document.getElementById(want);
+  const co = ["google", "deshaw", "me"].includes(want) ? want : (target && target.closest(".co") ? target.closest(".co").dataset.co : "google");
+  show(co, false);
+  if (target && !["google", "deshaw", "me"].includes(want)) target.scrollIntoView();
+  const saved = store.get("prep");
+  if (saved && !(await unlock(saved, true))) store.del("prep");
+})();
+</script>
+</body>
+</html>
