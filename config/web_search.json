@@ -175,5 +175,34 @@
   "queries_per_day_by_provider": {
     "tavily": 15,
     "serper": 20
+  },
+  "india_careers": {
+    "_note": "Recruiting roles in Indian cities, searched on careers platforms (including Indian ones). Finds jobs posted only on employers' own careers sites and adds their boards for daily reading.",
+    "cities": [
+      "Hyderabad",
+      "Bengaluru",
+      "Gurugram",
+      "Mumbai",
+      "Pune",
+      "Chennai",
+      "Noida",
+      "Delhi NCR"
+    ],
+    "sites": [
+      "boards.greenhouse.io",
+      "job-boards.greenhouse.io",
+      "jobs.lever.co",
+      "jobs.ashbyhq.com",
+      "jobs.smartrecruiters.com",
+      "apply.workable.com",
+      "myworkdayjobs.com",
+      "oraclecloud.com",
+      "successfactors.com",
+      "darwinbox.in",
+      "keka.com",
+      "zohorecruit.in",
+      "freshteam.com",
+      "icims.com"
+    ]
   }
 }

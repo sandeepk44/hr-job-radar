@@ -65,6 +65,7 @@ def build_queries(wcfg):
       B open web: roles x regions with visa wording                       -> sponsor-friendly jobs
       C EMEA (non-English-speaking): roles x cities x English wording     -> English-speaking roles
       D careers platforms without APIs (SuccessFactors, iCIMS, Taleo...)  -> hidden postings
+      E India: roles x Indian cities on careers platforms                 -> careers-site-only jobs in India
     """
     roles = wcfg["roles"]
     a = [{"q": f"{p} {r}", "sites": wcfg["career_site_domains"]} for r in roles for p in wcfg["sponsorship_phrases"]]
@@ -76,7 +77,10 @@ def build_queries(wcfg):
          for ph in [em.get("phrases", ["English"])[(i + j) % max(1, len(em.get("phrases", [1])))]]]
     hid = wcfg.get("hidden_platforms", {}).get("domains", [])
     d = [{"q": f"\"{r}\"", "sites": [dom]} for dom in hid for r in roles[:6]]
-    sets = [b, a, c, d]
+    ind = wcfg.get("india_careers", {})
+    ind_sites = ind.get("sites") or wcfg["career_site_domains"]
+    e = [{"q": f"\"{r}\" {city}", "sites": ind_sites} for city in ind.get("cities", []) for r in roles]
+    sets = [b, e, a, c, d]
     out, i = [], 0
     while any(i < len(x) for x in sets):
         for x in sets:
@@ -223,9 +227,13 @@ def web_search(http, cfg, ctx):
                 snippet = r.get("snippet") or ""
                 if not plausible_job_title(title) or not ta_function(title, snippet):
                     continue  # keep every recruiting / TA result; sponsorship is judged later like any job
-                region_hint = next((reg for reg in wcfg["regions"] + wcfg.get("emea_english", {}).get("cities", [])
+                india_cities = wcfg.get("india_careers", {}).get("cities", [])
+                region_hint = next((reg for reg in wcfg["regions"] + wcfg.get("emea_english", {}).get("cities", []) + india_cities
                                     if reg.lower() in q["q"].lower()), "")
                 text_country = detect_country(title + " " + snippet)   # the result's own words win
+                if region_hint in india_cities and text_country in (None, "IN"):
+                    text_country = None
+                    region_hint = f"{region_hint}, India"
                 out.append(raw_job(
                     source="web",
                     source_id=url,

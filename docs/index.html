@@ -469,6 +469,16 @@ const CH_ORDER = ["careers", "board", "aggregator", "linkedin"];
 const CH_LABEL = { careers: "Company careers site", board: "Job board", aggregator: "Aggregator", linkedin: "LinkedIn" };
 const CH_HELP = { careers: "The employer's own site or its applicant tracking system", board: "Reed, Arbeitnow, StepStone, Himalayas and similar",
   aggregator: "Adzuna, Jooble, Google Jobs and other sites that collect postings", linkedin: "Found through web search" };
+const HOW_LABEL = { webcareers: "Web search on company careers sites", ats: "Read directly from careers sites" };
+const HOW_HELP = { webcareers: "Found by our daily web search on employers' own careers pages, often missed by job boards",
+  ats: "Pulled straight from employers' applicant tracking systems (Greenhouse, Lever, Workday and others)" };
+const ATS_SOURCES = ["greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "personio", "workday", "breezy", "oracle"];
+const howOf = (j) => {
+  const out = [];
+  if ((j.sources || []).includes("web") && chOf(j).includes("careers")) out.push("webcareers");
+  if ((j.sources || []).some((x) => ATS_SOURCES.includes(x))) out.push("ats");
+  return out;
+};
 const NCH_LABEL = { careersonly: "Only on company careers sites", board: "Not on the job boards we check", aggregator: "Not on the aggregators we check" };
 const chOf = (j) => j.channels || [];
 function nchOk(j, list) {
@@ -515,7 +525,7 @@ const SKILLS = ["talent acquisition","recruitment","recruiting","sourcing","bool
 // ---------------------------------------------------------------- state
 let DATA = [], META = {};
 const defaults = () => ({
-  tab: "all", q: "", region: [], country: [], city: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], role: [], ch: [], nch: [], emp: [], work: [], lang: [], expMin: null, expMax: null, expUnknown: true,
+  tab: "all", q: "", region: [], country: [], city: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], role: [], ch: [], nch: [], how: [], emp: [], work: [], lang: [], expMin: null, expMax: null, expUnknown: true,
   english: false, emea: false, days: 0, salary: false, salaryOk: false, noAgency: false, showHidden: false, saved: false, literal: false,
   sort: "new", limit: PAGE
 });
@@ -533,7 +543,7 @@ let toastTimer;
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1900); }
 
 // ---------------------------------------------------------------- URL hash <-> state
-const ARR_KEYS = ["region", "country", "city", "fn", "sen", "role", "ch", "nch", "emp", "work", "lang"];
+const ARR_KEYS = ["region", "country", "city", "fn", "sen", "role", "ch", "nch", "how", "emp", "work", "lang"];
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.toString()) return;
@@ -615,6 +625,7 @@ const NL_WORDS = {
 };
 // phrase rules run first, on the raw text (longest / most specific first)
 const NL_PHRASES = [
+  [/\b(web search|searched|found by search)\b[^,.]{0,20}\bcareers? (sites?|pages?)\b/i, (n) => { n.how.push("webcareers"); return HOW_LABEL.webcareers; }],
   [/\b(only on|direct(ly)? on|from) (the )?(company )?careers? (site|page)s?( only)?\b|\bcareers? (site|page)s? only\b|\bdirect (from|on) (the )?employer\b/i, (n) => { n.nch.push("careersonly"); return NCH_LABEL.careersonly; }],
   [/\bnot on (the )?job boards?\b|\bno job boards?\b/i, (n) => { n.nch.push("board"); return NCH_LABEL.board; }],
   [/\bnot on (the )?aggregators?\b/i, (n) => { n.nch.push("aggregator"); return NCH_LABEL.aggregator; }],
@@ -755,7 +766,7 @@ function positiveWords(n, neg = false, out = []) {
 
 // ---- natural language
 function parseNatural(q) {
-  const n = { loc: [], co: [], role: [], nch: [], exp: null, visa: false, reloc: false, sen: [], work: [], emp: [], fn: [], days: 0, english: false, emea: false, noLang: [],
+  const n = { loc: [], co: [], role: [], nch: [], how: [], exp: null, visa: false, reloc: false, sen: [], work: [], emp: [], fn: [], days: 0, english: false, emea: false, noLang: [],
     salary: false, salaryOk: false, noAgency: false, bucket: null, chips: [], keep: [] };
   let rest = " " + q + " ";
   // quoted phrases and -exclusions stay as literal keywords
@@ -820,6 +831,7 @@ function testNatural(n, j) {
   if (n.co.length && !n.co.some((c) => coRe(c).test(normCo(j.company)))) return false;
   if (n.role.length && !n.role.includes(roleOf(j))) return false;
   if (n.nch.length && !nchOk(j, n.nch)) return false;
+  if (n.how.length && !n.how.some((h) => howOf(j).includes(h))) return false;
   if (n.exp && !expOk(j, n.exp[0], n.exp[1], false)) return false;
   if (n.work.length && !n.work.includes(j.work_model) && !(n.work.includes("remote") && j.bucket === "remote_india")) return false;
   if (n.emp.length && !n.emp.includes(j.employment_type) && !(n.sen.includes("Intern"))) return false;
@@ -880,6 +892,7 @@ function passes(j, skip, tab) {
   if (skip !== "role" && S.role.length && !S.role.includes(roleOf(j))) return false;
   if (skip !== "ch" && S.ch.length && !S.ch.some((c) => chOf(j).includes(c))) return false;
   if (skip !== "nch" && S.nch.length && !nchOk(j, S.nch)) return false;
+  if (skip !== "how" && S.how.length && !S.how.some((h) => howOf(j).includes(h))) return false;
   if (skip !== "exp" && !expOk(j, S.expMin, S.expMax, S.expUnknown)) return false;
   if (skip !== "expUnknown" && !S.expUnknown && j.exp_min == null) return false;
   if (skip !== "emp" && S.emp.length && !S.emp.includes(j.employment_type)) return false;
@@ -936,6 +949,8 @@ const SHORTCUTS = [
     set: () => { S.sen = ["Senior", "Manager", "Director+"]; }, unset: () => { S.sen = []; } },
   { id: "direct", label: "Careers site only", on: () => sameSet(S.nch, ["careersonly"]),
     set: () => { S.nch = ["careersonly"]; }, unset: () => { S.nch = []; } },
+  { id: "webcareers", label: "Web search on careers sites", on: () => sameSet(S.how, ["webcareers"]),
+    set: () => { S.how = ["webcareers"]; }, unset: () => { S.how = []; } },
   { id: "tech", label: "Recruiting tech & analytics", on: () => sameSet(S.fn, ["Talent / People Analytics & Recruiting Tech"]),
     set: () => { S.fn = ["Talent / People Analytics & Recruiting Tech"]; }, unset: () => { S.fn = []; } }
 ];
@@ -980,7 +995,7 @@ function sectionActive(id) {
     visa: sameSet(S.level, LEVEL_DEFAULT) ? 0 : 1,
     language: S.lang.length + (S.english ? 1 : 0) + (S.emea ? 1 : 0),
     function: S.fn.length, seniority: S.sen.length + S.role.length + (S.expMin != null || S.expMax != null ? 1 : 0) + (S.expUnknown ? 0 : 1), type: S.emp.length + S.work.length,
-    found: S.ch.length + S.nch.length,
+    found: S.ch.length + S.nch.length + S.how.length,
     posted: S.days ? 1 : 0, more: (S.salary ? 1 : 0) + (S.salaryOk ? 1 : 0) + (S.noAgency ? 1 : 0) + (S.showHidden ? 1 : 0)
   }[id];
 }
@@ -1020,7 +1035,9 @@ function sectionBody(id) {
     case "found": {
       const c = {}; for (const j of DATA) if (passes(j, "ch")) for (const k of chOf(j)) c[k] = (c[k] || 0) + 1;
       const n = {}; for (const k of Object.keys(NCH_LABEL)) n[k] = DATA.filter((j) => passes(j, "nch") && nchOk(j, [k])).length;
-      return `<h4>Found on</h4>${optList("ch", c, CH_LABEL, CH_ORDER.filter((k) => c[k] || S.ch.includes(k)), CH_HELP)}` +
+      const hw = {}; for (const j of DATA) if (passes(j, "how")) for (const k of howOf(j)) hw[k] = (hw[k] || 0) + 1;
+      return `<h4>Careers sites</h4>${optList("how", hw, HOW_LABEL, Object.keys(HOW_LABEL), HOW_HELP)}` +
+        `<h4>Found on</h4>${optList("ch", c, CH_LABEL, CH_ORDER.filter((k) => c[k] || S.ch.includes(k)), CH_HELP)}` +
         `<h4>Less crowded postings</h4>${optList("nch", n, NCH_LABEL, Object.keys(NCH_LABEL))}` +
         `<p class="hint exp-hint">We can't read LinkedIn, Indeed or Naukri directly; they block automated access. "Not on job boards" means not found on the job boards this tool checks, so a posting may still be on LinkedIn. Careers-site-only postings are the best sign of a role fewer people have seen.</p>`;
     }
@@ -1077,7 +1094,7 @@ function renderPills() {
   const P = [];
   const LN = META.languages || {};
   if (S.saved) P.push(["Saved jobs only", () => { S.saved = false; }]);
-  const lab = { region: (v) => v, country: (v) => v, city: (v) => v, fn: (v) => v, sen: (v) => v, role: (v) => ROLE_LABEL[v] || v, ch: (v) => "Found on: " + (CH_LABEL[v] || v), nch: (v) => NCH_LABEL[v] || v, emp: (v) => EMP_LABEL[v] || v, work: (v) => WORK_LABEL[v] || v, lang: (v) => "In " + (LN[v] || v) };
+  const lab = { region: (v) => v, country: (v) => v, city: (v) => v, fn: (v) => v, sen: (v) => v, role: (v) => ROLE_LABEL[v] || v, ch: (v) => "Found on: " + (CH_LABEL[v] || v), nch: (v) => NCH_LABEL[v] || v, how: (v) => HOW_LABEL[v] || v, emp: (v) => EMP_LABEL[v] || v, work: (v) => WORK_LABEL[v] || v, lang: (v) => "In " + (LN[v] || v) };
   for (const k of ARR_KEYS) for (const v of S[k]) P.push([lab[k](v), () => { S[k] = S[k].filter((x) => x !== v); }]);
   if (!sameSet(S.level, LEVEL_DEFAULT)) P.push([`Visa evidence: ${S.level.length} type${S.level.length === 1 ? "" : "s"}`, () => { S.level = LEVEL_DEFAULT.slice(); }]);
   if (S.english) P.push(["English-speaking", () => { S.english = false; }]);
@@ -1227,7 +1244,8 @@ function card(j) {
   if (j.agency) facts.push('<li class="dim">Recruitment agency</li>');
   const chs = chOf(j);
   if (chs.length && chs.every((k) => k === "careers")) facts.push('<li class="ok" title="Not found on the job boards or aggregators this tool checks">Careers site only</li>');
-  if ((j.sources || []).length === 1 && j.sources[0] === "web") facts.push('<li class="dim" title="Found by web search; details come from the search snippet">From web search</li>');
+  if (howOf(j).includes("webcareers")) facts.push('<li class="dim" title="Found by our web search on the employer\'s careers site">Web search · careers site</li>');
+  else if ((j.sources || []).length === 1 && j.sources[0] === "web") facts.push('<li class="dim" title="Found by web search; details come from the search snippet">From web search</li>');
   const fl = j.bucket === "remote_india" ? "🌐 " : (flag(j.country) ? flag(j.country) + " " : "");
   const where = j.bucket === "remote_india" ? "Remote, open to India" : ([cleanCity(j), j.country_name].filter(Boolean).join(", ") || j.location || "Location not given");
   const open = openDetails.has(j.id);
