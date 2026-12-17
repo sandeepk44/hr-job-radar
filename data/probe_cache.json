@@ -7158,5 +7158,721 @@
   "level works": {
     "checked": "2026-12-17",
     "hit": "greenhouse:levelworks"
+  },
+  "sutherlandglobal": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ladders": {
+    "checked": "2026-12-17",
+    "hit": "lever:ladders"
+  },
+  "gulfcareergroup": {
+    "checked": "2026-12-17",
+    "hit": "workable:gulfcareergroup"
+  },
+  "be": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "quick offer": {
+    "checked": "2026-12-17",
+    "hit": "workable:quick"
+  },
+  "thalesgroup": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "missionpethealth": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "forvis": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "keka": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "glassdoor": {
+    "checked": "2026-12-17",
+    "hit": "greenhouse:glassdoor"
+  },
+  "visadoc": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "englishjobs": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "gcore": {
+    "checked": "2026-12-17",
+    "hit": "workable:gcore"
+  },
+  "veolia": {
+    "checked": "2026-12-17",
+    "hit": "workable:veolia"
+  },
+  "radisson hotel": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "lokal": {
+    "checked": "2026-12-17",
+    "hit": "workable:lokal"
+  },
+  "drinkprime": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "cruits consulting": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "nec software solutions": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ibis": {
+    "checked": "2026-12-17",
+    "hit": "workable:ibis"
+  },
+  "mercure": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "sutherland": {
+    "checked": "2026-12-17",
+    "hit": "workable:sutherland"
+  },
+  "sofitel": {
+    "checked": "2026-12-17",
+    "hit": "workable:sofitel"
+  },
+  "novotel": {
+    "checked": "2026-12-17",
+    "hit": "workable:novotel"
+  },
+  "indegene": {
+    "checked": "2026-12-17",
+    "hit": "workable:indegene"
+  },
+  "geeksoft consulting": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "sharp and tannan": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "arriva bus": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "leaman consulting": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "jdr recruitment": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "austen lloyd": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "sixt": {
+    "checked": "2026-12-17",
+    "hit": "smartrecruiters:sixt"
+  },
+  "home instead": {
+    "checked": "2026-12-17",
+    "hit": "greenhouse:homeinstead"
+  },
+  "xc trains": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "david lloyd clubs": {
+    "checked": "2026-12-17",
+    "hit": "greenhouse:david"
+  },
+  "norwich city college": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "polaris community": {
+    "checked": "2026-12-17",
+    "hit": "greenhouse:polaris"
+  },
+  "aspris college north wales": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "queenswood school": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "lte": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "zoetis": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "wynnstay": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "victim support": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "weston college": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "this is prime": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "term time teachers": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "team jobs": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "sr2 rec": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "square one resources": {
+    "checked": "2026-12-17",
+    "hit": "workable:square"
+  },
+  "spire healthcare": {
+    "checked": "2026-12-17",
+    "hit": "greenhouse:spire"
+  },
+  "sphere digital recruitment": {
+    "checked": "2026-12-17",
+    "hit": "workable:sphere"
+  },
+  "rullion": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "remedy recruitment": {
+    "checked": "2026-12-17",
+    "hit": "greenhouse:remedy"
+  },
+  "connect appointments": {
+    "checked": "2026-12-17",
+    "hit": "workable:connect"
+  },
+  "stafide": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "nlwerkt": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "bouwselect": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "jde peet s": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "kuros biosciences": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ebury": {
+    "checked": "2026-12-17",
+    "hit": "greenhouse:ebury"
+  },
+  "nn": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "werken bij belsimpel": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "amplifon": {
+    "checked": "2026-12-17",
+    "hit": "workable:amplifon"
+  },
+  "bluestone": {
+    "checked": "2026-12-17",
+    "hit": "greenhouse:bluestone"
+  },
+  "expertum": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "dextro energy and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "karrieregrün": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "max schlatterer and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "scania": {
+    "checked": "2026-12-17",
+    "hit": "workable:scania"
+  },
+  "compugroup medical and kgaa": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "wirtgen": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "erste hausverwaltung": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "stromnetz berlin": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "mig herford milchwirtschaftliche industrie gesellschaft herford and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "stadtwerke südholstein": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "amadeus fire": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "eos deutscher inkasso dienst": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "innolume": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "caritasverband steinfurt ev": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "studienstiftung des deutschen volkes ev": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "gfa elektromaten and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "instaffo": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "qplix": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "tkms": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "skr reisen": {
+    "checked": "2026-12-17",
+    "hit": "ashby:skr-reisen"
+  },
+  "hans segmüller polstermöbelfabrik and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "unfallkasse sachsen": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "das rübezahl romantic hideaway and boutique": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "teupe": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "wwf": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "constaff": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "schwarzwaldmilch": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "agentur lwk": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "horn and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "persorange": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "best of human": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "personalisten": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "pluto personal agentur": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "lewan associates unternehmensberatung": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "fourteenone white": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "angeheuert personalberatung": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "die matcherin marie kornhoff": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "cobisi consult die personalberatung für den mittelstand im dach raum": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "taxtalente de": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "performance recruiting": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "provinzial versicherung": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "liqui moly": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "studierendenwerk münchen oberbayern": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "winkelmann msr technology": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "birkenstock and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "rma rheinau and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ratbacher karriere bei ratbacher": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "novataste production": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "elis": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "hapeko": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "müller ax": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "propertyexpert": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "fürstlich castell sche bank credit casse": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "avat automation": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ars altmann": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "gemeinde gräfelfing": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "bischöfliches ordinariat regensburg": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "sindra übach palenberg and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "haimer": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "gräfliche kliniken moritz klinik": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "bahlsen and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "tüv rheinland": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "dis": {
+    "checked": "2026-12-17",
+    "hit": "workable:dis"
+  },
+  "v bank": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "lanfer logistik": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "job union": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "drees and sommer": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "lely center niedersachsen": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "techniker krankenkasse": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "adesso": {
+    "checked": "2026-12-17",
+    "hit": "recruitee:adesso"
+  },
+  "aeroground flughafen münchen": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ing diba": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "adac": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "behandlungszentrum kempfenhausen für multiple sklerose kranke gemeinnützige": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "evangelischer verwaltungsverband lennep leverkusen": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ihreapotheken and kgaa": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "münchener rückversicherungs gesellschaft": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "find your expert medical recruiting": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "bw bekleidungsmanagement": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "dal deutsche anlagen leasing and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "hensoldt": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "heraeus quarzglas and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "apoprojekt": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "dörken": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "vitakraft pet care and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "tece": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "sieb and meyer": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "conet": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "sonstige branchen karriere": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "münchenstift": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "konzern versicherungskammer": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "kraft von wantoch": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "zech hochbau": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "heraeus quarzglas bitterfeld and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ivoclar vivadent": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "arineo": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "rhenag rheinische energie": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "sea chefs human resources services": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "kent": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "hansa flex": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "c and m utescheny spritzgießtechnik": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "alfred talke and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "gerolsteiner brunnen and": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "berliner wasserbetriebe": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "dpd": {
+    "checked": "2026-12-17",
+    "hit": "recruitee:dpd"
+  },
+  "ingenieurbüro zammit": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "kreisverwaltung kusel": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "big jobsite": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "landesbetrieb straßenbau nordrhein westfalen": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "karlsruher institut für technologie campus nord": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "hubert schmid bauunternehmen": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "ga tec gebäude und anlagentechnik": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "berlin txl management": {
+    "checked": "2026-12-17",
+    "hit": null
+  },
+  "lidl stiftung and": {
+    "checked": "2026-12-17",
+    "hit": null
   }
 }

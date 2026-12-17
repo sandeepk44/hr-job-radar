@@ -20,8 +20,8 @@
     "slug": "https://workiva.wd503.myworkdayjobs.com/careers",
     "found": "2026-12-10",
     "via": "\"visa sponsorship\" recruiter",
-    "fails": 0,
-    "hr_jobs": 3
+    "fails": 1,
+    "hr_jobs": 0
   },
   "workday:https://visa.wd5.myworkdayjobs.com/Visa": {
     "kind": "workday",
@@ -85,7 +85,7 @@
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship recruiter",
     "fails": 0,
-    "hr_jobs": 13
+    "hr_jobs": 12
   },
   "smartrecruiters:NBCUniversal3": {
     "kind": "smartrecruiters",
@@ -444,7 +444,7 @@
     "slug": "https://jpmc.fa.oraclecloud.com/CX_1001",
     "found": "2026-12-10",
     "via": "\"work permit\" sponsorship talent acquisition",
-    "fails": 2,
+    "fails": 3,
     "hr_jobs": 0
   },
   "breezy:help": {
@@ -637,7 +637,7 @@
     "found": "2026-12-10",
     "via": "probe:Loenbro",
     "fails": 0,
-    "hr_jobs": 8
+    "hr_jobs": 9
   },
   "greenhouse:metropolis": {
     "kind": "greenhouse",
@@ -765,7 +765,7 @@
     "found": "2026-12-10",
     "via": "probe:Jobgether",
     "fails": 0,
-    "hr_jobs": 170
+    "hr_jobs": 165
   },
   "greenhouse:sigmoid": {
     "kind": "greenhouse",
@@ -805,7 +805,7 @@
     "found": "2026-12-10",
     "via": "probe:Zscaler",
     "fails": 0,
-    "hr_jobs": 2
+    "hr_jobs": 3
   },
   "greenhouse:jensenhughes": {
     "kind": "greenhouse",
@@ -1732,7 +1732,7 @@
     "slug": "https://tsys.wd1.myworkdayjobs.com/TSYS",
     "found": "2026-12-12",
     "via": "\"employment visa\" people analytics",
-    "fails": 2,
+    "fails": 3,
     "hr_jobs": 0
   },
   "workable:tiger-analytics": {
@@ -1740,8 +1740,8 @@
     "slug": "tiger-analytics",
     "found": "2026-12-12",
     "via": "\"employment visa\" people analytics",
-    "fails": 0,
-    "hr_jobs": 4
+    "fails": 1,
+    "hr_jobs": 0
   },
   "greenhouse:hasbro": {
     "kind": "greenhouse",
@@ -1749,7 +1749,7 @@
     "found": "2026-12-12",
     "via": "\"relocation package\" people analytics",
     "fails": 0,
-    "hr_jobs": 7
+    "hr_jobs": 6
   },
   "ashby:weave": {
     "kind": "ashby",
@@ -1836,8 +1836,8 @@
     "slug": "innovaccer-analytics",
     "found": "2026-12-12",
     "via": "\"work permit\" sponsorship talent analytics",
-    "fails": 0,
-    "hr_jobs": 4
+    "fails": 1,
+    "hr_jobs": 0
   },
   "greenhouse:nortal": {
     "kind": "greenhouse",
@@ -1884,7 +1884,7 @@
     "slug": "bamboohr",
     "found": "2026-12-12",
     "via": "probe:Bamboohr",
-    "fails": 0,
+    "fails": 1,
     "hr_jobs": 0
   },
   "workable:arada": {
@@ -2852,7 +2852,7 @@
     "slug": "https://jpmc.fa.oraclecloud.com/CX_1002",
     "found": "2026-12-15",
     "via": "\"recruiter\"",
-    "fails": 2,
+    "fails": 3,
     "hr_jobs": 0
   },
   "oracle:https://eipn.fa.us2.oraclecloud.com/CX_1": {
@@ -2908,7 +2908,7 @@
     "slug": "https://jpmc.fa.oraclecloud.com/cx_1001",
     "found": "2026-12-15",
     "via": "\"technical recruiter\"",
-    "fails": 2,
+    "fails": 3,
     "hr_jobs": 0
   },
   "oracle:https://edbz.fa.us2.oraclecloud.com/CX": {
@@ -3372,7 +3372,7 @@
     "slug": "https://illumina.wd1.myworkdayjobs.com/illumina-careers",
     "found": "2026-12-17",
     "via": "talent acquisition partner Singapore \"visa sponsorship\" OR \"employment visa\" OR ",
-    "fails": 2,
+    "fails": 3,
     "hr_jobs": 0
   },
   "greenhouse:koch": {
@@ -3790,5 +3790,421 @@
     "via": "probe:Level.Works",
     "fails": 0,
     "hr_jobs": 5
+  },
+  "greenhouse:arianetworksinc": {
+    "kind": "greenhouse",
+    "slug": "arianetworksinc",
+    "found": "2026-12-17",
+    "via": "\"technical recruiter\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 2
+  },
+  "ashby:assorthealth": {
+    "kind": "ashby",
+    "slug": "assorthealth",
+    "found": "2026-12-17",
+    "via": "\"technical recruiter\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 3
+  },
+  "ashby:TerraFirma-Inc": {
+    "kind": "ashby",
+    "slug": "TerraFirma-Inc",
+    "found": "2026-12-17",
+    "via": "\"technical recruiter\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 6
+  },
+  "ashby:oscilar": {
+    "kind": "ashby",
+    "slug": "oscilar",
+    "found": "2026-12-17",
+    "via": "\"technical recruiter\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 2
+  },
+  "lever:valarian": {
+    "kind": "lever",
+    "slug": "valarian",
+    "found": "2026-12-17",
+    "via": "\"technical recruiter\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "ashby:manifest-os": {
+    "kind": "ashby",
+    "slug": "manifest-os",
+    "found": "2026-12-17",
+    "via": "\"technical recruiter\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "ashby:eagle": {
+    "kind": "ashby",
+    "slug": "eagle",
+    "found": "2026-12-17",
+    "via": "\"technical recruiter\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "ashby:chainalysis-careers": {
+    "kind": "ashby",
+    "slug": "chainalysis-careers",
+    "found": "2026-12-17",
+    "via": "technical recruiter Brussels \"no German required\" OR \"no Dutch required\" OR \"no ",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "ashby:openai": {
+    "kind": "ashby",
+    "slug": "openai",
+    "found": "2026-12-17",
+    "via": "\"sourcer\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 37
+  },
+  "ashby:Distyl": {
+    "kind": "ashby",
+    "slug": "Distyl",
+    "found": "2026-12-17",
+    "via": "\"sourcer\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "greenhouse:asteralabs": {
+    "kind": "greenhouse",
+    "slug": "asteralabs",
+    "found": "2026-12-17",
+    "via": "\"sourcer\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 6
+  },
+  "ashby:listenlabs": {
+    "kind": "ashby",
+    "slug": "listenlabs",
+    "found": "2026-12-17",
+    "via": "\"sourcer\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 3
+  },
+  "ashby:Crusoe": {
+    "kind": "ashby",
+    "slug": "Crusoe",
+    "found": "2026-12-17",
+    "via": "\"sourcer\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 14
+  },
+  "ashby:swap": {
+    "kind": "ashby",
+    "slug": "swap",
+    "found": "2026-12-17",
+    "via": "\"sourcer\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 2
+  },
+  "greenhouse:wheely": {
+    "kind": "greenhouse",
+    "slug": "wheely",
+    "found": "2026-12-17",
+    "via": "\"sourcer\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "workable:pasha-financial": {
+    "kind": "workable",
+    "slug": "pasha-financial",
+    "found": "2026-12-17",
+    "via": "\"recruitment manager\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 3
+  },
+  "greenhouse:tide": {
+    "kind": "greenhouse",
+    "slug": "tide",
+    "found": "2026-12-17",
+    "via": "\"recruitment manager\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "smartrecruiters:Barriere": {
+    "kind": "smartrecruiters",
+    "slug": "Barriere",
+    "found": "2026-12-17",
+    "via": "\"recruitment manager\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 4
+  },
+  "workday:https://erm.wd3.myworkdayjobs.com/ERM_Careers": {
+    "kind": "workday",
+    "slug": "https://erm.wd3.myworkdayjobs.com/ERM_Careers",
+    "found": "2026-12-17",
+    "via": "\"head of talent acquisition\" Delhi NCR",
+    "fails": 1,
+    "hr_jobs": 0
+  },
+  "ashby:leandata": {
+    "kind": "ashby",
+    "slug": "leandata",
+    "found": "2026-12-17",
+    "via": "\"head of talent acquisition\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 3
+  },
+  "smartrecruiters:Deloitte6": {
+    "kind": "smartrecruiters",
+    "slug": "Deloitte6",
+    "found": "2026-12-17",
+    "via": "\"head of talent acquisition\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 9
+  },
+  "smartrecruiters:oneclick-ui": {
+    "kind": "smartrecruiters",
+    "slug": "oneclick-ui",
+    "found": "2026-12-17",
+    "via": "\"head of talent acquisition\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "lever:cfsenergy": {
+    "kind": "lever",
+    "slug": "cfsenergy",
+    "found": "2026-12-17",
+    "via": "\"head of talent acquisition\" Delhi NCR",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "lever:ladders": {
+    "kind": "lever",
+    "slug": "ladders",
+    "found": "2026-12-17",
+    "via": "probe:ladders",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:gulfcareergroup": {
+    "kind": "workable",
+    "slug": "gulfcareergroup",
+    "found": "2026-12-17",
+    "via": "probe:Gulfcareergroup",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:quick": {
+    "kind": "workable",
+    "slug": "quick",
+    "found": "2026-12-17",
+    "via": "probe:Quick Offer",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "greenhouse:glassdoor": {
+    "kind": "greenhouse",
+    "slug": "glassdoor",
+    "found": "2026-12-17",
+    "via": "probe:Glassdoor",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:gcore": {
+    "kind": "workable",
+    "slug": "gcore",
+    "found": "2026-12-17",
+    "via": "probe:Gcore (Remote, Luxembourg)",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:veolia": {
+    "kind": "workable",
+    "slug": "veolia",
+    "found": "2026-12-17",
+    "via": "probe:Veolia",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:lokal": {
+    "kind": "workable",
+    "slug": "lokal",
+    "found": "2026-12-17",
+    "via": "probe:Lokal",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:ibis": {
+    "kind": "workable",
+    "slug": "ibis",
+    "found": "2026-12-17",
+    "via": "probe:IBIS",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:sutherland": {
+    "kind": "workable",
+    "slug": "sutherland",
+    "found": "2026-12-17",
+    "via": "probe:Sutherland",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:sofitel": {
+    "kind": "workable",
+    "slug": "sofitel",
+    "found": "2026-12-17",
+    "via": "probe:SOFITEL",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:novotel": {
+    "kind": "workable",
+    "slug": "novotel",
+    "found": "2026-12-17",
+    "via": "probe:NOVOTEL",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:indegene": {
+    "kind": "workable",
+    "slug": "indegene",
+    "found": "2026-12-17",
+    "via": "probe:INDEGENE LIMITED",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "smartrecruiters:sixt": {
+    "kind": "smartrecruiters",
+    "slug": "sixt",
+    "found": "2026-12-17",
+    "via": "probe:SIXT UK",
+    "fails": 0,
+    "hr_jobs": 16
+  },
+  "greenhouse:homeinstead": {
+    "kind": "greenhouse",
+    "slug": "homeinstead",
+    "found": "2026-12-17",
+    "via": "probe:Home Instead",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "greenhouse:david": {
+    "kind": "greenhouse",
+    "slug": "david",
+    "found": "2026-12-17",
+    "via": "probe:David Lloyd Clubs",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "greenhouse:polaris": {
+    "kind": "greenhouse",
+    "slug": "polaris",
+    "found": "2026-12-17",
+    "via": "probe:Polaris Community",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:square": {
+    "kind": "workable",
+    "slug": "square",
+    "found": "2026-12-17",
+    "via": "probe:Square One Resources",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "greenhouse:spire": {
+    "kind": "greenhouse",
+    "slug": "spire",
+    "found": "2026-12-17",
+    "via": "probe:Spire Healthcare Ltd",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "workable:sphere": {
+    "kind": "workable",
+    "slug": "sphere",
+    "found": "2026-12-17",
+    "via": "probe:Sphere Digital Recruitment",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "greenhouse:remedy": {
+    "kind": "greenhouse",
+    "slug": "remedy",
+    "found": "2026-12-17",
+    "via": "probe:Remedy Recruitment",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:connect": {
+    "kind": "workable",
+    "slug": "connect",
+    "found": "2026-12-17",
+    "via": "probe:Connect Appointments",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "greenhouse:ebury": {
+    "kind": "greenhouse",
+    "slug": "ebury",
+    "found": "2026-12-17",
+    "via": "probe:Ebury",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "workable:amplifon": {
+    "kind": "workable",
+    "slug": "amplifon",
+    "found": "2026-12-17",
+    "via": "probe:Amplifon",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "greenhouse:bluestone": {
+    "kind": "greenhouse",
+    "slug": "bluestone",
+    "found": "2026-12-17",
+    "via": "probe:Bluestone",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "workable:scania": {
+    "kind": "workable",
+    "slug": "scania",
+    "found": "2026-12-17",
+    "via": "probe:Scania Deutschland GmbH",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "ashby:skr-reisen": {
+    "kind": "ashby",
+    "slug": "skr-reisen",
+    "found": "2026-12-17",
+    "via": "probe:SKR Reisen GmbH",
+    "fails": 0,
+    "hr_jobs": 1
+  },
+  "workable:dis": {
+    "kind": "workable",
+    "slug": "dis",
+    "found": "2026-12-17",
+    "via": "probe:DIS AG",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "recruitee:adesso": {
+    "kind": "recruitee",
+    "slug": "adesso",
+    "found": "2026-12-17",
+    "via": "probe:adesso SE",
+    "fails": 0,
+    "hr_jobs": 0
+  },
+  "recruitee:dpd": {
+    "kind": "recruitee",
+    "slug": "dpd",
+    "found": "2026-12-17",
+    "via": "probe:DPD Deutschland GmbH",
+    "fails": 0,
+    "hr_jobs": 0
   }
 }
