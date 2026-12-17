@@ -100,10 +100,18 @@ _NOT_TA = re.compile(r"talent (management|development|review|programs?)\b(?!.*(a
 _TA_DUTIES = re.compile(r"\brecruit\w*|talent acquisition|\bsourcing\b|\bhiring\b|\binterview(s|ing)?\b|headhunt|\bselection process|job (postings?|adverts?)|\bcandidates?\b", re.I)
 
 
+# Titles kept out of the feed by request: US IT staffing / recruitment desks, HR business partners,
+# payroll and compensation roles (even when they also mention recruiting).
+_USER_EXCLUDE = re.compile(
+    r"\bus\s*it\b.*\b(staffing|recruit\w*)|\b(staffing|recruit\w*)\b.*\bus\s*it\b|\bus\s+staffing\b|"
+    r"\bhrbp\b|\b(hr|human\s+resources?|people)\s+business\s+partners?\b|"
+    r"(?<!party )\bpayroll\b|\bcompensation\b|\bcomp\s*(&|and)\s*ben\w*|\bc\s*&\s*b\b", re.I)
+
+
 def ta_function(title: str, description: str = "") -> str | None:
     """Return the TA sub-function, or None if the job is out of scope."""
     t = _NOISE_PREFIX.sub("", _HR_NOISE.sub(" ", title or "")).strip()
-    if not t or _HR_EXCLUDE.search(t):
+    if not t or _HR_EXCLUDE.search(t) or _USER_EXCLUDE.search(title or ""):
         return None
     if _PRODUCT_ENG.search(t) and not re.search(r"\b(talent|recruiting|recruitment|sourcing) engineer", t, re.I):
         return None  # e.g. "Software Engineer, Recruiting Platform" builds software; not a recruiting role

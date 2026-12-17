@@ -36,7 +36,7 @@ def test_function_and_seniority():
     assert C.ta_function("Recruitment Consultant") == "Agency / RPO Recruitment"
     assert C.ta_function("Employer Branding Manager") == "Employer Brand & Talent Attraction"
     assert C.ta_function("HR Business Partner") is None
-    assert C.ta_function("HR Business Partner", "Own recruitment, sourcing and interviews for all hiring") == "HR with Recruitment Scope"
+    assert C.ta_function("HR Generalist", "Own recruitment, sourcing and interviews for all hiring") == "HR with Recruitment Scope"
     assert C.ta_function("Compensation Analyst") is None
     assert C.ta_function("Talent Management Partner") is None
     assert C.ta_function("Recruiting now: Care Assistant") is None
@@ -175,3 +175,13 @@ def test_remote_scope_from_description():
     assert r("UK", "Remote - globally distributed workforce. Looking for a Head of People based in the United Kingdom.") == "restricted"
     assert r("Worldwide (remote)", "Work from anywhere.") == "india_ok"
     assert r("Remote", "Join us! Remote within India.") == "india_ok"
+
+
+def test_user_excluded_titles():
+    from classify import ta_function as f
+    for t in ["US IT Recruiter", "Sr. US IT Recruiter", "Bench Sales Recruiter - US Staffing", "Manager, HRBP",
+              "HR Business Partner - Talent Acquisition", "Human Resource Business Partner", "People Business Partner",
+              "Payroll Specialist", "HR & Payroll Analyst", "Compensation Analyst", "26-5029: Talent Acquisition Specialist / US IT Recruiter"]:
+        assert f(t, "") is None, t
+    assert f("Contract Employee - Recruitment Sourcing - contract (Third Party payroll)", "") is not None
+    assert f("Talent Acquisition Partner", "") is not None
