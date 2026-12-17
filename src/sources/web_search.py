@@ -149,7 +149,8 @@ def plausible_job_title(t: str) -> bool:
     if len(words) > 14:
         return False
     return not re.search(r"\b(i|my|we're hiring\?|how to|why|tips|guide|scam|red flags|salary in|salaries|interview questions|"
-                         r"reddit|thread|news|blog)\b", t, re.I)
+                         r"reddit|thread|news|blog|best|top \d+|software for|templates?|examples?|checklist|vs|ways|webinar|"
+                         r"report|ebook|whitepaper|course|certification program)\b|^\d+\s", t, re.I)
 
 
 def _domain_company(url):
