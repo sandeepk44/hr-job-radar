@@ -300,6 +300,10 @@ footer p{max-width:90ch}
     </div>
   </label>
   <div class="top-actions">
+    <a class="hbtn" href="insights.html" title="What recruiting job postings ask for">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span class="lbl">Insights</span>
+    </a>
     
     <button class="hbtn" id="btnSaved" type="button" aria-pressed="false" title="Show only jobs you saved">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
@@ -461,6 +465,20 @@ const ROLE_ORDER = ["ic", "lead", "manager", "leader"];
 const ROLE_LABEL = { ic: "Individual contributor", lead: "Lead or supervisor", manager: "People manager", leader: "Leader (heads a function)" };
 const ROLE_HELP = { ic: "No team to manage. Includes manager titles whose posting mentions no team", lead: "Guides or mentors others without formal reports", manager: "Has direct reports", leader: "Head of, director or VP; often leads managers" };
 const roleOf = (j) => j.role_type || "ic";
+const CH_ORDER = ["careers", "board", "aggregator", "linkedin"];
+const CH_LABEL = { careers: "Company careers site", board: "Job board", aggregator: "Aggregator", linkedin: "LinkedIn" };
+const CH_HELP = { careers: "The employer's own site or its applicant tracking system", board: "Reed, Arbeitnow, StepStone, Himalayas and similar",
+  aggregator: "Adzuna, Jooble, Google Jobs and other sites that collect postings", linkedin: "Found through web search" };
+const NCH_LABEL = { careersonly: "Only on company careers sites", board: "Not on the job boards we check", aggregator: "Not on the aggregators we check" };
+const chOf = (j) => j.channels || [];
+function nchOk(j, list) {
+  const c = chOf(j);
+  for (const x of list) {
+    if (x === "careersonly" && !(c.length && c.every((k) => k === "careers"))) return false;
+    if (x !== "careersonly" && c.includes(x)) return false;
+  }
+  return true;
+}
 function expText(j) {
   if (j.exp_min == null) return "";
   return j.exp_max != null ? `${j.exp_min}–${j.exp_max} yrs exp` : `${j.exp_min}+ yrs exp`;
@@ -497,7 +515,7 @@ const SKILLS = ["talent acquisition","recruitment","recruiting","sourcing","bool
 // ---------------------------------------------------------------- state
 let DATA = [], META = {};
 const defaults = () => ({
-  tab: "all", q: "", region: [], country: [], city: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], role: [], emp: [], work: [], lang: [], expMin: null, expMax: null, expUnknown: true,
+  tab: "all", q: "", region: [], country: [], city: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], role: [], ch: [], nch: [], emp: [], work: [], lang: [], expMin: null, expMax: null, expUnknown: true,
   english: false, emea: false, days: 0, salary: false, salaryOk: false, noAgency: false, showHidden: false, saved: false, literal: false,
   sort: "new", limit: PAGE
 });
@@ -515,7 +533,7 @@ let toastTimer;
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1900); }
 
 // ---------------------------------------------------------------- URL hash <-> state
-const ARR_KEYS = ["region", "country", "city", "fn", "sen", "role", "emp", "work", "lang"];
+const ARR_KEYS = ["region", "country", "city", "fn", "sen", "role", "ch", "nch", "emp", "work", "lang"];
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.toString()) return;
@@ -564,7 +582,7 @@ const NL_STOP = new Set(("jobs job roles role positions position openings openin
   "looking want any all near based who that which offer offers offering provide provides providing of to on please i am is are available " +
   "around within inside where new latest opportunities opportunity work working hiring").split(" "));
 const FIELD_ALIASES = { title: "title", company: "company", employer: "company", city: "where", location: "where", loc: "where", country: "where",
-  region: "where", function: "function", fn: "function", lang: "lang", language: "lang", source: "source", level: "seniority", seniority: "seniority", role: "role", type: "role" };
+  region: "where", function: "function", fn: "function", lang: "lang", language: "lang", source: "source", level: "seniority", seniority: "seniority", role: "role", type: "role", tag: "tag", asks: "tag", found: "found", channel: "found" };
 const LANG_WORDS = { english: "en", german: "de", dutch: "nl", french: "fr", spanish: "es", italian: "it", portuguese: "pt", polish: "pl",
   swedish: "sv", danish: "da", norwegian: "no", finnish: "fi", arabic: "ar", turkish: "tr", japanese: "ja", chinese: "zh", mandarin: "zh" };
 const PLACE_ALIASES = {
@@ -597,6 +615,9 @@ const NL_WORDS = {
 };
 // phrase rules run first, on the raw text (longest / most specific first)
 const NL_PHRASES = [
+  [/\b(only on|direct(ly)? on|from) (the )?(company )?careers? (site|page)s?( only)?\b|\bcareers? (site|page)s? only\b|\bdirect (from|on) (the )?employer\b/i, (n) => { n.nch.push("careersonly"); return NCH_LABEL.careersonly; }],
+  [/\bnot on (the )?job boards?\b|\bno job boards?\b/i, (n) => { n.nch.push("board"); return NCH_LABEL.board; }],
+  [/\bnot on (the )?aggregators?\b/i, (n) => { n.nch.push("aggregator"); return NCH_LABEL.aggregator; }],
   [/\b(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*(?:years?|yrs?)(?:\s+of)?(?:\s+(?:experience|exp))?\b/i, (n, m) => { n.exp = [+m[1], +m[2]]; return expLabel(+m[1], +m[2]); }],
   [/\b(\d{1,2})\s*\+\s*(?:years?|yrs?)(?:\s+of)?(?:\s+(?:experience|exp))?\b/i, (n, m) => { n.exp = [+m[1], null]; return expLabel(+m[1], null); }],
   [/\b(\d{1,2})\s*(?:years?|yrs?)(?:\s+of)?(?:\s+(?:experience|exp))?\b/i, (n, m) => { n.exp = [+m[1], +m[1]]; return expLabel(+m[1], +m[1]); }],
@@ -659,6 +680,8 @@ function fieldText(j, f) {
     case "function": return j.function || "";
     case "seniority": return j.seniority || "";
     case "role": return ROLE_LABEL[roleOf(j)] + " " + roleOf(j);
+    case "tag": return j._tagText || (j._tagText = Object.values(j.tags || {}).flat().join(" | ") + " | " + (j.local_language_required || []).map((l) => ((META.languages || {})[l] || l) + " required").join(" | "));
+    case "found": return chOf(j).map((k) => k + " " + CH_LABEL[k]).join(" ");
     case "lang": return ((META.languages || {})[j.lang] || j.lang || "");
     case "source": return (j.sources || []).join(" ");
   }
@@ -732,7 +755,7 @@ function positiveWords(n, neg = false, out = []) {
 
 // ---- natural language
 function parseNatural(q) {
-  const n = { loc: [], co: [], role: [], exp: null, visa: false, reloc: false, sen: [], work: [], emp: [], fn: [], days: 0, english: false, emea: false, noLang: [],
+  const n = { loc: [], co: [], role: [], nch: [], exp: null, visa: false, reloc: false, sen: [], work: [], emp: [], fn: [], days: 0, english: false, emea: false, noLang: [],
     salary: false, salaryOk: false, noAgency: false, bucket: null, chips: [], keep: [] };
   let rest = " " + q + " ";
   // quoted phrases and -exclusions stay as literal keywords
@@ -796,6 +819,7 @@ function testNatural(n, j) {
   if (n.sen.length && !n.sen.includes(j.seniority)) return false;
   if (n.co.length && !n.co.some((c) => coRe(c).test(normCo(j.company)))) return false;
   if (n.role.length && !n.role.includes(roleOf(j))) return false;
+  if (n.nch.length && !nchOk(j, n.nch)) return false;
   if (n.exp && !expOk(j, n.exp[0], n.exp[1], false)) return false;
   if (n.work.length && !n.work.includes(j.work_model) && !(n.work.includes("remote") && j.bucket === "remote_india")) return false;
   if (n.emp.length && !n.emp.includes(j.employment_type) && !(n.sen.includes("Intern"))) return false;
@@ -854,6 +878,8 @@ function passes(j, skip, tab) {
   if (skip !== "fn" && S.fn.length && !S.fn.includes(j.function)) return false;
   if (skip !== "sen" && S.sen.length && !S.sen.includes(j.seniority)) return false;
   if (skip !== "role" && S.role.length && !S.role.includes(roleOf(j))) return false;
+  if (skip !== "ch" && S.ch.length && !S.ch.some((c) => chOf(j).includes(c))) return false;
+  if (skip !== "nch" && S.nch.length && !nchOk(j, S.nch)) return false;
   if (skip !== "exp" && !expOk(j, S.expMin, S.expMax, S.expUnknown)) return false;
   if (skip !== "expUnknown" && !S.expUnknown && j.exp_min == null) return false;
   if (skip !== "emp" && S.emp.length && !S.emp.includes(j.employment_type)) return false;
@@ -908,6 +934,8 @@ const SHORTCUTS = [
   { id: "week", label: "Posted this week", on: () => S.days === 7, set: () => { S.days = 7; }, unset: () => { S.days = 0; } },
   { id: "senior", label: "Senior & leadership", on: () => sameSet(S.sen, ["Senior", "Manager", "Director+"]),
     set: () => { S.sen = ["Senior", "Manager", "Director+"]; }, unset: () => { S.sen = []; } },
+  { id: "direct", label: "Careers site only", on: () => sameSet(S.nch, ["careersonly"]),
+    set: () => { S.nch = ["careersonly"]; }, unset: () => { S.nch = []; } },
   { id: "tech", label: "Recruiting tech & analytics", on: () => sameSet(S.fn, ["Talent / People Analytics & Recruiting Tech"]),
     set: () => { S.fn = ["Talent / People Analytics & Recruiting Tech"]; }, unset: () => { S.fn = []; } }
 ];
@@ -923,6 +951,7 @@ const SECTIONS = [
   { id: "function", title: "Recruiting function" },
   { id: "seniority", title: "Seniority, role & experience" },
   { id: "type", title: "Job type & work model" },
+  { id: "found", title: "Where we found it" },
   { id: "posted", title: "Date posted" },
   { id: "more", title: "Salary & more" }
 ];
@@ -951,6 +980,7 @@ function sectionActive(id) {
     visa: sameSet(S.level, LEVEL_DEFAULT) ? 0 : 1,
     language: S.lang.length + (S.english ? 1 : 0) + (S.emea ? 1 : 0),
     function: S.fn.length, seniority: S.sen.length + S.role.length + (S.expMin != null || S.expMax != null ? 1 : 0) + (S.expUnknown ? 0 : 1), type: S.emp.length + S.work.length,
+    found: S.ch.length + S.nch.length,
     posted: S.days ? 1 : 0, more: (S.salary ? 1 : 0) + (S.salaryOk ? 1 : 0) + (S.noAgency ? 1 : 0) + (S.showHidden ? 1 : 0)
   }[id];
 }
@@ -987,6 +1017,13 @@ function sectionBody(id) {
     case "type":
       return `<h4>Employment type</h4>${chipList("emp", facet("emp", (j) => j.employment_type), EMP_LABEL, Object.keys(EMP_LABEL))}` +
         `<h4>Work model</h4>${chipList("work", facet("work", (j) => j.work_model), WORK_LABEL, Object.keys(WORK_LABEL))}`;
+    case "found": {
+      const c = {}; for (const j of DATA) if (passes(j, "ch")) for (const k of chOf(j)) c[k] = (c[k] || 0) + 1;
+      const n = {}; for (const k of Object.keys(NCH_LABEL)) n[k] = DATA.filter((j) => passes(j, "nch") && nchOk(j, [k])).length;
+      return `<h4>Found on</h4>${optList("ch", c, CH_LABEL, CH_ORDER.filter((k) => c[k] || S.ch.includes(k)), CH_HELP)}` +
+        `<h4>Less crowded postings</h4>${optList("nch", n, NCH_LABEL, Object.keys(NCH_LABEL))}` +
+        `<p class="hint exp-hint">We can't read LinkedIn, Indeed or Naukri directly; they block automated access. "Not on job boards" means not found on the job boards this tool checks, so a posting may still be on LinkedIn. Careers-site-only postings are the best sign of a role fewer people have seen.</p>`;
+    }
     case "posted":
       return `<div class="chips">${DAYS.map(([d, l]) => `<button type="button" class="chip" data-days="${d}" aria-pressed="${S.days === d}">${l}</button>`).join("")}</div>`;
     case "more":
@@ -1040,7 +1077,7 @@ function renderPills() {
   const P = [];
   const LN = META.languages || {};
   if (S.saved) P.push(["Saved jobs only", () => { S.saved = false; }]);
-  const lab = { region: (v) => v, country: (v) => v, city: (v) => v, fn: (v) => v, sen: (v) => v, role: (v) => ROLE_LABEL[v] || v, emp: (v) => EMP_LABEL[v] || v, work: (v) => WORK_LABEL[v] || v, lang: (v) => "In " + (LN[v] || v) };
+  const lab = { region: (v) => v, country: (v) => v, city: (v) => v, fn: (v) => v, sen: (v) => v, role: (v) => ROLE_LABEL[v] || v, ch: (v) => "Found on: " + (CH_LABEL[v] || v), nch: (v) => NCH_LABEL[v] || v, emp: (v) => EMP_LABEL[v] || v, work: (v) => WORK_LABEL[v] || v, lang: (v) => "In " + (LN[v] || v) };
   for (const k of ARR_KEYS) for (const v of S[k]) P.push([lab[k](v), () => { S[k] = S[k].filter((x) => x !== v); }]);
   if (!sameSet(S.level, LEVEL_DEFAULT)) P.push([`Visa evidence: ${S.level.length} type${S.level.length === 1 ? "" : "s"}`, () => { S.level = LEVEL_DEFAULT.slice(); }]);
   if (S.english) P.push(["English-speaking", () => { S.english = false; }]);
@@ -1188,6 +1225,8 @@ function card(j) {
   else if (j.emea_non_english && j.english_role) facts.push('<li class="ok">English-speaking role</li>');
   if (j.lang && j.lang !== "en" && j.lang !== "unknown") facts.push(`<li class="dim">Posting in ${esc(LN[j.lang] || j.lang)}</li>`);
   if (j.agency) facts.push('<li class="dim">Recruitment agency</li>');
+  const chs = chOf(j);
+  if (chs.length && chs.every((k) => k === "careers")) facts.push('<li class="ok" title="Not found on the job boards or aggregators this tool checks">Careers site only</li>');
   if ((j.sources || []).length === 1 && j.sources[0] === "web") facts.push('<li class="dim" title="Found by web search; details come from the search snippet">From web search</li>');
   const fl = j.bucket === "remote_india" ? "🌐 " : (flag(j.country) ? flag(j.country) + " " : "");
   const where = j.bucket === "remote_india" ? "Remote, open to India" : ([cleanCity(j), j.country_name].filter(Boolean).join(", ") || j.location || "Location not given");
@@ -1223,7 +1262,7 @@ function details(j) {
     j.sponsor_evidence ? ["Posting says", "“" + j.sponsor_evidence + "”"] : null,
     j.sponsor_match ? ["Register match", `${j.sponsor_match.register.toUpperCase()} register lists “${j.sponsor_match.name}”`] : null,
     j.salary_check ? ["Salary check", j.salary_check.detail] : null,
-    ["Found via", (j.sources || []).join(", ")],
+    ["Found on", chOf(j).map((k) => CH_LABEL[k]).join(", ") + " (" + (j.sources || []).join(", ") + ")"],
     ["First seen", j.first_seen]
   ].filter((r) => r && r[1]);
   return `<div class="details"><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>

@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "sources"))
 
 import classify as C  # noqa: E402
+import insights as INS  # noqa: E402
 import language as LANG  # noqa: E402
 import sponsors  # noqa: E402
 import visa  # noqa: E402
@@ -151,11 +152,34 @@ def build_job(raw: dict, cfg: dict, rules: dict, registry, today: str) -> dict |
     if ev.get("bucket") == "hidden":
         return None
     job.update(ev)
+    job["urls"] = [raw["url"]]
+    job["tags"] = INS.tag_posting(title, full_desc, raw["company"] or "")
+    job["full_text"] = len(full_desc) >= 900
     # flatten clause for the client
     job["sponsor_evidence"] = clause.get("evidence")
     job["clause"] = clause["clause"]
     job["relocation"] = clause["relocation"]
     return job
+
+
+def finalize_insights(jobs: list) -> None:
+    """Tags for older entries, and where each posting was found. The same job often appears on a
+    careers site and on an aggregator under a slightly different company name, so channels are
+    shared across a looser match (title + first word of company + country) as well."""
+    groups = {}
+    for j in jobs:
+        if "tags" not in j:
+            j["tags"] = INS.tag_posting(j.get("title", ""), j.get("description") or "", j.get("company") or "")
+            j["full_text"] = len(j.get("description") or "") >= 900
+        if not j.get("urls"):
+            j["urls"] = [j["url"]] if j.get("url") else []
+        j["channels"] = INS.channels(j.get("sources"), j.get("url"), j.get("urls"))
+        groups.setdefault(INS.loose_key(j), []).append(j)
+    for g in groups.values():
+        if len(g) > 1:
+            union = sorted({c for j in g for c in j["channels"]})
+            for j in g:
+                j["channels"] = union
 
 
 def merge(existing: dict, new_jobs: list, boards_ok: set, max_age: int, today: str) -> dict:
@@ -167,8 +191,11 @@ def merge(existing: dict, new_jobs: list, boards_ok: set, max_age: int, today: s
         if old:
             j["first_seen"] = old.get("first_seen", today)
             j["sources"] = sorted(set(old.get("sources", [])) | set(j["sources"]))
+            j["urls"] = sorted(set(old.get("urls") or [old.get("url")]) | set(j.get("urls") or [j["url"]]) - {None})
             if len(old.get("description") or "") > len(j.get("description") or ""):
                 j["description"] = old["description"]
+            if old.get("full_text") and not j.get("full_text"):
+                j["tags"], j["full_text"] = old.get("tags", j.get("tags")), True
             j["posted"] = min(filter(None, [old.get("posted"), j.get("posted")]))
         else:
             j["first_seen"] = today
@@ -262,6 +289,7 @@ def run(args) -> int:
         richer = j if len(j.get("description") or "") > len(o.get("description") or "") else o
         other = o if richer is j else j
         richer["sources"] = sorted(set(richer["sources"]) | set(other["sources"]))
+        richer["urls"] = sorted(set(richer.get("urls") or []) | set(other.get("urls") or []))
         rank = visa.LEVELS
         if other.get("sponsor_level") and (not richer.get("sponsor_level") or
                                             rank[other["sponsor_level"]][0] > rank[richer["sponsor_level"]][0]):
@@ -271,6 +299,7 @@ def run(args) -> int:
     boards_ok = {k for k, v in ctx["boards"].items() if v.get("ok")}
     merged = merge(existing, list(by_id.values()), boards_ok, cfg["max_age_days"], today)
     final = sorted(merged.values(), key=lambda j: (j.get("posted") or "", j.get("first_seen") or ""), reverse=True)
+    finalize_insights(final)
 
     counts = {}
     for j in final:

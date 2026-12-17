@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights · TA Job Radar</title>
+<meta name="description" content="What Talent Acquisition and recruiting job postings ask for: skills, tools, AI, experience, qualifications and requirements, by country and region. Updated every morning.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1B2A4A">
+<meta property="og:title" content="TA Job Radar · Insights">
+<meta property="og:description" content="What recruiting job postings ask for, by country and region. Updated every morning.">
+<meta property="og:image" content="https://sandeepk44.github.io/ta-job-radar/icon-512.png">
+<meta property="og:url" content="https://sandeepk44.github.io/ta-job-radar/insights.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A4A; --navy-2:#24365C; --navy-3:#33496F; --paper:#F5F6F8; --surface:#FFFFFF; --ink:#1B2433; --muted:#5E6878;
+  --line:#E2E5EA; --line-2:#CDD3DC; --marigold:#E8A317; --marigold-soft:#FFF4DC; --chip:#EEF0F4;
+  --blue:#2559A8; --blue-bg:#E8EFFA; --bar:#2559A8; --track:#EEF0F4; --tick:#1B2433;
+  --r-s:6px; --r-m:10px; --r-l:14px;
+  --font:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#0F1626; --surface:#162038; --ink:#E8ECF3; --muted:#A3AEC2; --line:#26324D; --line-2:#34425F; --chip:#1F2A44;
+    --marigold-soft:#3A2F14; --blue:#8DB4F2; --blue-bg:#1C2B47; --bar:#8DB4F2; --track:#22304D; --tick:#E8ECF3; }
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 var(--font);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:4px}
+
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 24px;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:19px;white-space:nowrap}
+.nav{display:flex;gap:4px;margin-left:10px}
+.nav a{color:#C9D3E6;text-decoration:none;padding:8px 12px;border-radius:var(--r-m);font-weight:600}
+.nav a:hover{background:var(--navy-2);color:#fff}
+.nav a[aria-current=page]{background:var(--marigold);color:var(--navy)}
+
+.filters{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:20}
+.filters-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.seg{display:inline-flex;background:var(--chip);border-radius:var(--r-m);padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font-weight:600;color:var(--muted);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.filters select{height:36px;border:1px solid var(--line-2);border-radius:var(--r-s);background:var(--surface);padding:0 8px;font-size:14px;max-width:210px}
+.filters label.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.filters .reset{border:0;background:none;color:var(--blue);font-size:14px;padding:4px}
+
+main{max-width:1240px;margin:0 auto;padding:22px 24px 60px}
+.intro h1{font-size:30px;margin:0 0 4px;letter-spacing:-.4px}
+.intro p{margin:0;color:var(--muted);max-width:80ch}
+.basis{margin:10px 0 18px;font-size:14px;color:var(--muted)}
+.basis b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px}
+.tile b{display:block;font-size:26px;letter-spacing:-.5px;line-height:1.15}
+.tile span{font-size:13px;color:var(--muted);line-height:1.3;display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:18px 20px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:18px;margin:0 0 2px;letter-spacing:-.2px}
+.card .sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.card .empty{color:var(--muted);font-size:14px;margin:8px 0}
+.legend{display:flex;gap:14px;align-items:center;font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:5px}
+.legend .lf{width:14px;height:8px;border-radius:2px;background:var(--bar)}
+.legend .lt{width:2px;height:12px;background:var(--tick)}
+
+.rows{display:flex;flex-direction:column;gap:2px}
+.row{display:grid;grid-template-columns:minmax(120px,40%) 1fr 74px;align-items:center;gap:10px;padding:5px 6px;border-radius:var(--r-s);text-decoration:none;color:var(--ink);font-size:14px}
+.row:hover{background:var(--chip)}
+.row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:10px;background:var(--track);border-radius:4px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.tickm{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tick);border-radius:1px}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.val small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.1}
+.more{border:0;background:none;color:var(--blue);font-size:14px;padding:6px 6px 0}
+
+.cols{display:flex;align-items:flex-end;gap:6px;height:170px;padding:0 2px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;text-decoration:none;color:var(--ink);min-width:0}
+.col .cbar{width:100%;max-width:56px;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
+.col:hover .cbar{opacity:.8}
+.col .cval{font-size:12.5px;font-weight:600;margin-bottom:4px;font-variant-numeric:tabular-nums;min-height:1em}
+.xlab{display:flex;gap:6px;padding:6px 2px 0}
+.xlab span{flex:1;text-align:center;font-size:12px;color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px;font-size:13px}
+table.t td{border-bottom:1px solid var(--line);padding:7px 8px;font-variant-numeric:tabular-nums}
+table.t td.n{text-align:right}
+.toggle{border:0;background:none;color:var(--blue);font-size:13px;padding:0;float:right;margin-top:2px}
+.stand{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.stand a{display:block;border:1px solid var(--line);border-radius:var(--r-m);padding:10px 12px;text-decoration:none;color:var(--ink)}
+.stand a:hover{border-color:var(--blue)}
+.stand b{display:block;font-size:14.5px}
+.stand span{font-size:13px;color:var(--muted)}
+.stand .x{font-size:20px;font-weight:700;color:var(--blue);float:right;margin-left:8px}
+.method{margin-top:26px;font-size:14px;color:var(--muted);max-width:90ch}
+.method h2{font-size:16px;color:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.35;padding:7px 9px;border-radius:6px;max-width:280px;z-index:50;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+
+@media (max-width:980px){
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .top{padding:10px 14px;gap:8px}
+  .brand span{display:none}
+  .nav{margin-left:0}
+  .filters{position:static}
+  .filters-in{padding:10px 14px}
+  .filters select{max-width:none;width:calc(50% - 7px)}
+  main{padding:16px 14px 40px}
+  .intro h1{font-size:25px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:minmax(0,46%) 1fr 58px;font-size:13.5px}
+  .card{padding:16px 14px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" title="Back to jobs">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#E8A317" stroke-width="2"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#7F93B8" stroke-width="1.5"/><circle cx="16" cy="16" r="2.6" fill="#E8A317"/><path d="M16 16 L16 2 A14 14 0 0 1 28.1 9 Z" fill="#E8A317" opacity=".35"/><circle cx="23" cy="10.5" r="1.8" fill="#fff"/></svg>
+    <span>TA Job Radar</span>
+  </a>
+  <nav class="nav" aria-label="Site"><a href="./">Jobs</a><a href="insights.html" aria-current="page">Insights</a></nav>
+</header>
+
+<div class="filters" role="region" aria-label="Filter the insights">
+  <div class="filters-in">
+    <div class="seg" id="where" role="group" aria-label="Where">
+      <button type="button" data-v="all">All</button><button type="button" data-v="india">India</button><button type="button" data-v="abroad">Abroad</button><button type="button" data-v="remote_india">Remote from India</button>
+    </div>
+    <select id="fRegion" aria-label="Region"></select>
+    <select id="fCountry" aria-label="Country"></select>
+    <select id="fFn" aria-label="Recruiting function"></select>
+    <select id="fRole" aria-label="Role type"></select>
+    <select id="fDays" aria-label="Posted">
+      <option value="0">Any date</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option>
+    </select>
+    <label class="ck"><input type="checkbox" id="fFull"> Full job descriptions only</label>
+    <label class="ck"><input type="checkbox" id="fNoAg"> Hide agencies</label>
+    <button type="button" class="reset" id="reset">Reset</button>
+  </div>
+</div>
+
+<main>
+  <div class="intro">
+    <h1>What recruiting jobs ask for</h1>
+    <p>Patterns across the Talent Acquisition, recruiting and recruiting-tech postings on TA Job Radar. Pick a country, region, function or role type to compare it with everything else. Click any bar to see those postings.</p>
+  </div>
+  <p class="basis" id="basis"></p>
+  <div id="out"><div class="loading">Loading postings…</div></div>
+  <section class="method">
+    <h2>How these numbers are made</h2>
+    <p>Each posting is read for the skills, tools and requirements it mentions, by matching phrases in its title and description. Many job boards and aggregators only share a short snippet, so skills and requirements are under-counted for those postings. Tick <b>Full job descriptions only</b> for the most reliable percentages on skills, tools, qualifications and requirements. Experience comes from the years a posting states. Role type comes from whether the posting mentions managing a team. "Careers site only" means we didn't find the posting on the job boards or aggregators this tool reads; we can't check LinkedIn, Indeed or Naukri directly.</p>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (n, d) => (d ? (100 * n) / d : 0);
+const fmtPct = (p) => (p >= 10 || p === 0 ? Math.round(p) : p.toFixed(1)) + "%";
+const nf = (n) => n.toLocaleString();
+const REMOTE_REGION = "Remote (from India)";
+const LEVEL_ALL = "stated~employer_standard~licensed~salary_eligible~h1b_history~relocation~unverified~excluded";
+const ROLE_LABEL = { ic: "Individual contributor", lead: "Lead or supervisor", manager: "People manager", leader: "Leader (heads a function)" };
+const CH_LABEL = { careers: "Company careers site", board: "Job board", aggregator: "Aggregator", linkedin: "LinkedIn" };
+const WORK_LABEL = { onsite: "On-site", hybrid: "Hybrid", remote: "Remote" };
+const EMP_LABEL = { full_time: "Full-time", part_time: "Part-time", contract: "Contract", freelance: "Freelance", internship: "Internship" };
+const LEVEL_LABEL = { stated: "Sponsorship stated in the posting", employer_standard: "Employer visa is standard (Gulf)", licensed: "Licensed visa sponsor",
+  salary_eligible: "Salary meets EU Blue Card", h1b_history: "Has filed US H-1B before", relocation: "Relocation mentioned, no visa info",
+  unverified: "No visa evidence", excluded: "Says it won't sponsor" };
+const SEN_ORDER = ["Intern", "Entry", "Mid", "Senior", "Manager", "Director+"];
+const EXP_BINS = [[0, 1, "0–1"], [2, 3, "2–3"], [4, 5, "4–5"], [6, 8, "6–8"], [9, 12, "9–12"], [13, 40, "13+"]];
+const JUNK_CO = new Set(["unknown", "careers page", "confidential", "company", "reed", "google", "academics", "placements24", "jobgether"]);
+const TEXT_CARDS = new Set(["sk", "tl", "ai", "ql", "ct", "rq", "in", "exp"]);
+
+let JOBS = [], META = {};
+const F = { where: "all", region: "", country: "", fn: "", role: "", days: 0, full: false, noAg: false };
+const open = new Set();
+
+const regionOf = (j) => (j.bucket === "remote_india" ? REMOTE_REGION : j.region || "Other");
+const countryOf = (j) => (j.bucket === "remote_india" ? "Remote" : j.country_name || "Unknown");
+const roleOf = (j) => j.role_type || "ic";
+
+// ---------------------------------------------------------------- state <-> URL
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  F.where = ["all", "india", "abroad", "remote_india"].includes(h.get("where")) ? h.get("where") : "all";
+  F.region = h.get("region") || ""; F.country = h.get("country") || ""; F.fn = h.get("fn") || ""; F.role = h.get("role") || "";
+  F.days = +(h.get("days") || 0); F.full = h.get("full") === "1"; F.noAg = h.get("noag") === "1";
+}
+function writeHash() {
+  const h = new URLSearchParams();
+  if (F.where !== "all") h.set("where", F.where);
+  for (const k of ["region", "country", "fn", "role"]) if (F[k]) h.set(k, F[k]);
+  if (F.days) h.set("days", F.days);
+  if (F.full) h.set("full", "1");
+  if (F.noAg) h.set("noag", "1");
+  const s = h.toString();
+  history.replaceState(null, "", s ? "#" + s : location.pathname);
+}
+const filtered = () => !!(F.where !== "all" || F.region || F.country || F.fn || F.role || F.days || F.noAg);
+
+// ---------------------------------------------------------------- selection
+let CUT = "";
+function passes(j, skip) {
+  if (skip !== "where" && F.where !== "all" && j.bucket !== F.where) return false;
+  if (skip !== "region" && F.region && regionOf(j) !== F.region) return false;
+  if (skip !== "country" && F.country && countryOf(j) !== F.country) return false;
+  if (skip !== "fn" && F.fn && j.function !== F.fn) return false;
+  if (skip !== "role" && F.role && roleOf(j) !== F.role) return false;
+  if (F.days && (j.posted || j.first_seen || "") < CUT) return false;
+  if (F.noAg && j.agency) return false;
+  return true;
+}
+// link to the jobs page showing the same postings (plus an extra condition)
+function jobsLink(extra = {}) {
+  const h = new URLSearchParams();
+  if (F.where !== "all") h.set("tab", F.where);
+  if (F.region) h.set("region", F.region);
+  if (F.country) h.set("country", F.country);
+  if (F.fn) h.set("fn", F.fn);
+  if (F.role) h.set("role", F.role);
+  if (F.days) h.set("days", F.days);
+  if (F.noAg) h.set("noag", "1");
+  h.set("level", LEVEL_ALL);
+  for (const [k, v] of Object.entries(extra)) if (v !== undefined && v !== null && v !== "") h.set(k, v);
+  return "./#" + h.toString();
+}
+const tagQ = (label) => `tag:"${label}"`;
+
+// ---------------------------------------------------------------- building blocks
+function count(list, keyFn) {
+  const c = new Map();
+  for (const j of list) {
+    let k = keyFn(j);
+    if (k == null || k === "") continue;
+    for (const x of Array.isArray(k) ? k : [k]) c.set(x, (c.get(x) || 0) + 1);
+  }
+  return c;
+}
+// ranked bars; base = comparison share across all postings (tick mark)
+function bars(id, items, total, opts = {}) {
+  const limit = opts.limit || 10;
+  if (!items.length) return `<p class="empty">${opts.emptyText || "Nothing to show for this selection."}</p>`;
+  const showAll = open.has(id);
+  const rows = showAll ? items : items.slice(0, limit);
+  const max = Math.max(...items.map((r) => Math.max(r.p, r.b || 0)), 1);
+  const html = rows.map((r) => {
+    const tip = `${esc(r.label)}: ${nf(r.n)} of ${nf(total)} postings (${fmtPct(r.p)})` + (r.b != null ? `<br>All postings: ${fmtPct(r.b)}` : "") + (r.href ? "<br>Click to open the matching jobs" : "");
+    const tag = r.href ? "a" : "div";
+    return `<${tag} class="row" ${r.href ? `href="${esc(r.href)}"` : ""} data-tip="${esc(tip)}">
+      <span class="lab">${esc(r.label)}</span>
+      <span class="track"><span class="fill" style="width:${(100 * r.p) / max}%"></span>${r.b != null ? `<span class="tickm" style="left:calc(${(100 * r.b) / max}% - 1px)"></span>` : ""}</span>
+      <span class="val">${fmtPct(r.p)}<small>${nf(r.n)}</small></span></${tag}>`;
+  }).join("");
+  const more = items.length > limit ? `<button type="button" class="more" data-more="${id}">${showAll ? "Show fewer" : `Show all ${items.length}`}</button>` : "";
+  return `<div class="rows">${html}</div>${more}`;
+}
+function legend(show) {
+  return show ? `<div class="legend"><span><i class="lf"></i>This selection</span><span><i class="lt"></i>All postings</span></div>` : "";
+}
+function card(id, title, sub, body, wide) {
+  return `<section class="card${wide ? " wide" : ""}" id="c-${id}"><h2>${esc(title)}</h2><p class="sub">${sub}</p>${body}</section>`;
+}
+function tagItems(cat, sel, all, opts = {}) {
+  const c = count(sel, (j) => (j.tags || {})[cat]);
+  const cb = filtered() ? count(all, (j) => (j.tags || {})[cat]) : null;
+  return [...c.entries()].filter(([k]) => !opts.skip || !opts.skip.includes(k)).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({
+    label: k, n, p: pct(n, sel.length), b: cb ? pct(cb.get(k) || 0, all.length) : null, href: jobsLink({ q: tagQ(k) })
+  }));
+}
+function median(a) { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function quant(a, q) { const s = [...a].sort((x, y) => x - y); const i = (s.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); }
+function money(v, cur) {
+  if (cur === "INR") return v >= 1e7 ? (v / 1e7).toFixed(1) + " Cr" : (v / 1e5).toFixed(v >= 1e6 ? 0 : 1) + " L";
+  return (v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : Math.round(v / 1000) + "k");
+}
+function columns(id, items, total, opts = {}) {
+  const max = Math.max(...items.map((r) => r.n), 1);
+  const peak = items.reduce((a, r) => (r.n > a.n ? r : a), items[0] || { n: 0 });
+  const cols = items.map((r) => `<a class="col" ${r.href ? `href="${esc(r.href)}"` : ""} data-tip="${esc(`${r.label}${opts.unit || ""}: ${nf(r.n)} postings (${fmtPct(pct(r.n, total))})`)}">
+      <span class="cval">${r === peak || r.label === opts.always ? nf(r.n) : ""}</span><span class="cbar" style="height:${(100 * r.n) / max}%"></span></a>`).join("");
+  const labs = items.map((r) => `<span>${esc(r.short || r.label)}</span>`).join("");
+  const table = `<table class="t"><thead><tr><th>${esc(opts.head || "")}</th><th class="n">Postings</th><th class="n">Share</th></tr></thead><tbody>${items.map((r) => `<tr><td>${esc(r.label)}</td><td class="n">${nf(r.n)}</td><td class="n">${fmtPct(pct(r.n, total))}</td></tr>`).join("")}</tbody></table>`;
+  const asTable = open.has(id + ":table");
+  return `<button type="button" class="toggle" data-more="${id}:table">${asTable ? "Show chart" : "Show table"}</button>` +
+    (asTable ? table : `<div class="cols">${cols}</div><div class="xlab">${labs}</div>`);
+}
+
+// ---------------------------------------------------------------- render
+function render() {
+  CUT = F.days ? new Date(Date.now() - F.days * 864e5).toISOString().slice(0, 10) : "";
+  writeHash();
+  renderControls();
+  const sel = JOBS.filter((j) => passes(j));
+  const textSel = F.full ? sel.filter((j) => j.full_text) : sel;
+  const all = F.full ? JOBS.filter((j) => j.full_text) : JOBS;
+  const comps = new Set(sel.map((j) => j.company)).size;
+  const countries = new Set(sel.filter((j) => j.bucket !== "remote_india").map((j) => j.country_name)).size;
+  const fullN = sel.filter((j) => j.full_text).length;
+  $("basis").innerHTML = `Based on <b>${nf(sel.length)}</b> postings from <b>${nf(comps)}</b> employers` +
+    (countries ? ` in <b>${countries}</b> ${countries === 1 ? "country" : "countries"}` : "") +
+    `. <b>${nf(fullN)}</b> have a full job description; the rest are short snippets. Updated ${esc(updated())}.`;
+  if (!sel.length) { $("out").innerHTML = `<p class="empty">No postings match. <a href="#" id="reset2">Reset the filters</a>.</p>`; return; }
+
+  // tiles
+  const withExp = sel.filter((j) => j.exp_min != null);
+  const medExp = median(withExp.map((j) => j.exp_min));
+  const ai = textSel.filter((j) => ((j.tags || {}).ai || []).includes("Mentions AI at all")).length;
+  const flex = sel.filter((j) => j.work_model === "remote" || j.work_model === "hybrid" || j.bucket === "remote_india").length;
+  const direct = sel.filter((j) => (j.channels || []).length && j.channels.every((c) => c === "careers")).length;
+  const latest = JOBS.reduce((m, j) => ((j.first_seen || "") > m ? j.first_seen : m), "");
+  const weekAgo = latest ? new Date(new Date(latest + "T12:00:00Z").getTime() - 6 * 864e5).toISOString().slice(0, 10) : "";
+  const newWeek = sel.filter((j) => (j.first_seen || "") >= weekAgo).length;
+  const tiles = [
+    [nf(sel.length), "postings"],
+    [nf(newWeek), "new in the last 7 days"],
+    [medExp != null ? `${medExp % 1 ? medExp.toFixed(1) : medExp} yrs` : "–", `median experience asked (${nf(withExp.length)} state it)`],
+    [fmtPct(pct(ai, textSel.length)), `mention AI${F.full ? "" : " (all text)"}`],
+    [fmtPct(pct(flex, sel.length)), "remote or hybrid"],
+    [fmtPct(pct(direct, sel.length)), "found only on careers sites"]
+  ];
+  let h = `<div class="tiles">${tiles.map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("")}</div><div class="grid">`;
+
+  // what stands out (only with a filter)
+  if (filtered()) {
+    const out = [];
+    for (const cat of ["sk", "tl", "ai", "ql", "ct", "rq", "in"]) {
+      const c = count(textSel, (j) => (j.tags || {})[cat]), cb = count(all, (j) => (j.tags || {})[cat]);
+      for (const [k, n] of c) {
+        const p = pct(n, textSel.length), b = pct(cb.get(k) || 0, all.length);
+        if (n >= 5 && p >= 4 && b > 0 && p / b >= 1.4 && k !== "Mentions AI at all") out.push({ k, n, p, b, x: p / b });
+      }
+    }
+    out.sort((a, b) => b.x - a.x);
+    h += card("stand", "What stands out in this selection", "Asked for noticeably more often here than across all postings (at least 5 postings).",
+      out.length ? `<div class="stand">${out.slice(0, 9).map((o) => `<a href="${esc(jobsLink({ q: tagQ(o.k) }))}" data-tip="${esc(`${o.k}: ${fmtPct(o.p)} here vs ${fmtPct(o.b)} across all postings`)}"><span class="x">${o.x.toFixed(1)}×</span><b>${esc(o.k)}</b><span>${fmtPct(o.p)} here · ${fmtPct(o.b)} overall</span></a>`).join("")}</div>`
+        : `<p class="empty">Nothing in this selection differs much from all postings.</p>`, true);
+  }
+  const tsub = (extra) => `Share of ${nf(textSel.length)} postings${F.full ? " with full descriptions" : ""}${extra ? ". " + extra : "."}`;
+  const L = legend(filtered());
+  h += card("sk", "Most-asked recruiting skills", tsub(), L + bars("sk", tagItems("sk", textSel, all), textSel.length, { limit: 12 }));
+  h += card("tl", "Tools and tech in postings", tsub("ATS, sourcing, assessment and data tools"), L + bars("tl", tagItems("tl", textSel, all), textSel.length, { limit: 12 }));
+  h += card("ai", "AI and data in TA", tsub("How postings talk about AI, automation and analytics"), L + bars("ai", tagItems("ai", textSel, all), textSel.length));
+
+  // experience
+  const expSel = (F.full ? textSel : sel).filter((j) => j.exp_min != null);
+  const expItems = EXP_BINS.map(([lo, hi, lab]) => ({ label: lab + " yrs", short: lab, n: expSel.filter((j) => j.exp_min >= lo && j.exp_min <= hi).length, href: jobsLink({ exp: `${lo}-${hi === 40 ? "" : hi}`, expu: "0" }) }));
+  h += card("exp", "Minimum experience asked", `${nf(expSel.length)} postings state a number of years; this is the minimum they ask for.`,
+    expSel.length ? columns("exp", expItems, expSel.length, { head: "Years asked (minimum)", unit: "" }) : `<p class="empty">No postings in this selection state years of experience.</p>`);
+
+  // role type & seniority
+  const rc = count(sel, roleOf), sc = count(sel, (j) => j.seniority);
+  const rb = filtered() ? count(JOBS, roleOf) : null, sb = filtered() ? count(JOBS, (j) => j.seniority) : null;
+  h += card("role", "Role type", `Does the role manage people? Read from each of ${nf(sel.length)} postings.`, L + bars("role",
+    ["ic", "lead", "manager", "leader"].filter((k) => rc.get(k)).map((k) => ({ label: ROLE_LABEL[k], n: rc.get(k), p: pct(rc.get(k), sel.length), b: rb ? pct(rb.get(k) || 0, JOBS.length) : null, href: jobsLink({ role: k }) })), sel.length));
+  h += card("sen", "Seniority", "Level from the job title, or from the years asked when the title doesn't say.", L + bars("sen",
+    SEN_ORDER.filter((k) => sc.get(k)).map((k) => ({ label: k, n: sc.get(k), p: pct(sc.get(k), sel.length), b: sb ? pct(sb.get(k) || 0, JOBS.length) : null, href: jobsLink({ sen: k }) })), sel.length));
+
+  h += card("ql", "Qualifications", tsub("Degrees named in postings"), L + bars("ql", tagItems("ql", textSel, all), textSel.length, { emptyText: "No qualifications mentioned in this selection." }));
+  h += card("ct", "Certifications", tsub("Rarely required in recruiting roles"), L + bars("ct", tagItems("ct", textSel, all), textSel.length, { emptyText: "No certifications mentioned in this selection." }));
+  h += card("rq", "Notable requirements", tsub("Conditions that narrow who can apply, and what postings disclose"), L + bars("rq", tagItems("rq", textSel, all), textSel.length, { limit: 12 }));
+  h += card("in", "Industries hiring recruiters", tsub("From how the employer describes itself"), L + bars("in", tagItems("in", textSel, all), textSel.length));
+
+  // function
+  const fc = count(sel, (j) => j.function), fb = filtered() ? count(JOBS, (j) => j.function) : null;
+  h += card("fn", "Recruiting function", `What the ${nf(sel.length)} roles focus on.`, L + bars("fn",
+    [...fc.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ label: k, n, p: pct(n, sel.length), b: fb ? pct(fb.get(k) || 0, JOBS.length) : null, href: jobsLink({ fn: k }) })), sel.length));
+
+  // companies
+  const cc = count(sel.filter((j) => !JUNK_CO.has((j.company || "").toLowerCase())), (j) => j.company);
+  const agN = sel.filter((j) => j.agency).length;
+  h += card("co", "Who's hiring most", `Employers with the most postings. ${fmtPct(pct(agN, sel.length))} of postings are from recruitment agencies${F.noAg ? " (hidden now)" : ""}.`, bars("co",
+    [...cc.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ label: k, n, p: pct(n, sel.length), href: jobsLink({ q: `company:"${k}"` }) })), sel.length, { limit: 12 }));
+
+  // locations
+  const byCity = F.country || F.where === "india";
+  const lc = byCity ? count(sel, (j) => (j.city && j.city !== j.country_name ? j.city : null)) : count(sel, countryOf);
+  h += card("loc", byCity ? "Top cities" : "Top countries", byCity ? "Where the postings in this selection are based." : "Where the postings are based. Pick a country for its cities.", bars("loc",
+    [...lc.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ label: k, n, p: pct(n, sel.length), href: jobsLink(byCity ? { city: k } : { country: k }) })), sel.length, { limit: 12 }));
+
+  // work model & job type
+  const wc = count(sel, (j) => j.work_model), ec = count(sel, (j) => j.employment_type);
+  h += card("work", "Work model and job type", "Work model as stated or inferred from the posting.",
+    bars("work", ["onsite", "hybrid", "remote"].filter((k) => wc.get(k)).map((k) => ({ label: WORK_LABEL[k], n: wc.get(k), p: pct(wc.get(k), sel.length), href: jobsLink({ work: k }) })), sel.length) +
+    `<div style="height:10px"></div>` +
+    bars("emp", Object.keys(EMP_LABEL).filter((k) => ec.get(k)).map((k) => ({ label: EMP_LABEL[k], n: ec.get(k), p: pct(ec.get(k), sel.length), href: jobsLink({ emp: k }) })), sel.length));
+
+  // languages
+  const LN = META.languages || {};
+  const langReq = count(sel, (j) => (j.local_language_required || []).filter((l) => l !== "en"));
+  const postLang = count(sel, (j) => (j.lang && j.lang !== "unknown" ? j.lang : null));
+  h += card("lang", "Languages", "Languages required beyond English, and the language postings are written in.",
+    (langReq.size ? bars("lreq", [...langReq.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ label: (LN[k] || k) + " required", n, p: pct(n, sel.length), href: jobsLink({ q: tagQ((LN[k] || k) + " required") }) })), sel.length, { limit: 6 }) : `<p class="empty">No postings here require a language other than English.</p>`) +
+    `<div style="height:10px"></div>` +
+    bars("lpost", [...postLang.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ label: "Written in " + (LN[k] || k), n, p: pct(n, sel.length), href: jobsLink({ lang: k }) })), sel.length, { limit: 5 }));
+
+  // channels
+  const chc = count(sel, (j) => j.channels || []);
+  h += card("ch", "Where postings are found", "A posting can be on more than one. We can't read LinkedIn, Indeed or Naukri directly.",
+    bars("ch", [...Object.keys(CH_LABEL).filter((k) => chc.get(k)).map((k) => ({ label: CH_LABEL[k], n: chc.get(k), p: pct(chc.get(k), sel.length), href: jobsLink({ ch: k }) })),
+      { label: "Only on a careers site", n: direct, p: pct(direct, sel.length), href: jobsLink({ nch: "careersonly" }) }], sel.length));
+
+  // salary
+  const sal = sel.filter((j) => j.currency && (j.salary_min_annual || j.salary_max_annual));
+  const byCur = {};
+  for (const j of sal) { const mid = j.salary_min_annual && j.salary_max_annual ? (j.salary_min_annual + j.salary_max_annual) / 2 : j.salary_min_annual || j.salary_max_annual; if (mid > 0) (byCur[j.currency] = byCur[j.currency] || []).push(mid); }
+  const curRows = Object.entries(byCur).filter(([, a]) => a.length >= 5).sort((a, b) => b[1].length - a[1].length).slice(0, 8);
+  h += card("sal", "Pay where postings show it", `${fmtPct(pct(sal.length, sel.length))} of postings show a salary. Annual pay, midpoint of the range, by currency (at least 5 postings).`,
+    curRows.length ? `<table class="t"><thead><tr><th>Currency</th><th class="n">Postings</th><th class="n">Median</th><th class="n">Middle half</th></tr></thead><tbody>${curRows.map(([c, a]) =>
+      `<tr><td>${esc(c)}</td><td class="n">${nf(a.length)}</td><td class="n">${money(median(a), c)}</td><td class="n">${money(quant(a, 0.25), c)} – ${money(quant(a, 0.75), c)}</td></tr>`).join("")}</tbody></table><p class="note">Mixes all levels and roles in the selection, so use it as a rough guide. Pick a country and role type for a fairer comparison.</p>`
+      : `<p class="empty">Too few postings with a salary in this selection.</p>`);
+
+  // visa
+  if (F.where === "all" || F.where === "abroad") {
+    const ab = sel.filter((j) => j.bucket === "abroad");
+    const vc = count(ab, (j) => j.sponsor_level);
+    h += card("visa", "Visa evidence for jobs abroad", `${nf(ab.length)} postings outside India. The strongest evidence found for each.`, ab.length ? bars("visa",
+      Object.keys(LEVEL_LABEL).filter((k) => vc.get(k)).map((k) => ({ label: LEVEL_LABEL[k], n: vc.get(k), p: pct(vc.get(k), ab.length), href: jobsLink({ tab: "abroad", level: k }) })), ab.length, { limit: 8 }) : `<p class="empty">No jobs abroad in this selection.</p>`);
+  }
+
+  // new postings over time
+  const days = [];
+  const lastDay = JOBS.reduce((m, j) => ((j.first_seen || "") > m ? j.first_seen : m), "");   // anchor on the latest refresh, not this browser's clock
+  const end = lastDay ? new Date(lastDay + "T12:00:00Z") : new Date();
+  for (let i = 20; i >= 0; i--) days.push(new Date(end.getTime() - i * 864e5).toISOString().slice(0, 10));
+  const nd = count(sel, (j) => j.first_seen);
+  const dayItems = days.map((d) => ({ label: new Date(d + "T00:00:00").toLocaleDateString([], { day: "numeric", month: "short" }), short: d.slice(8), n: nd.get(d) || 0 }));
+  h += card("new", "New postings found per day", "Postings first seen each day over the last three weeks. The first days include everything found when the tool started.",
+    columns("new", dayItems, sel.length, { head: "Day", always: dayItems[dayItems.length - 1].label }), true);
+
+  h += `</div>`;
+  $("out").innerHTML = h;
+}
+function updated() {
+  if (!META.generated_at) return "";
+  return new Date(META.generated_at).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+}
+function opt(v, label, n, cur) { return `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(label)}${n != null ? ` (${nf(n)})` : ""}</option>`; }
+function renderControls() {
+  document.querySelectorAll("#where button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === F.where));
+  const mk = (id, key, keyFn, label, labels, order) => {
+    const c = count(JOBS.filter((j) => passes(j, key)), keyFn);
+    let keys = order ? order.filter((k) => c.get(k)) : [...c.keys()].sort((a, b) => c.get(b) - c.get(a));
+    if (F[key] && !keys.includes(F[key])) keys.unshift(F[key]);
+    $(id).innerHTML = opt("", label, null, F[key]) + keys.map((k) => opt(k, (labels && labels[k]) || k, c.get(k) || 0, F[key])).join("");
+  };
+  mk("fRegion", "region", regionOf, "All regions");
+  mk("fCountry", "country", countryOf, "All countries");
+  mk("fFn", "fn", (j) => j.function, "All functions");
+  mk("fRole", "role", roleOf, "All role types", ROLE_LABEL, ["ic", "lead", "manager", "leader"]);
+  $("fDays").value = String(F.days); $("fFull").checked = F.full; $("fNoAg").checked = F.noAg;
+}
+
+// ---------------------------------------------------------------- events
+document.addEventListener("click", (e) => {
+  const w = e.target.closest("#where button");
+  if (w) { F.where = w.dataset.v; if (F.where === "india" || F.where === "remote_india") { F.region = ""; F.country = ""; } render(); return; }
+  const m = e.target.closest("[data-more]");
+  if (m) { const k = m.dataset.more; open.has(k) ? open.delete(k) : open.add(k); render(); return; }
+  if (e.target.id === "reset" || e.target.id === "reset2") { e.preventDefault(); Object.assign(F, { where: "all", region: "", country: "", fn: "", role: "", days: 0, full: false, noAg: false }); render(); }
+});
+for (const [id, key] of [["fRegion", "region"], ["fCountry", "country"], ["fFn", "fn"], ["fRole", "role"]]) $(id).addEventListener("change", (e) => { F[key] = e.target.value; render(); });
+$("fDays").addEventListener("change", (e) => { F.days = +e.target.value; render(); });
+$("fFull").addEventListener("change", (e) => { F.full = e.target.checked; render(); });
+$("fNoAg").addEventListener("change", (e) => { F.noAg = e.target.checked; render(); });
+window.addEventListener("hashchange", () => { readHash(); render(); });
+// tooltip
+const tip = $("tip");
+document.addEventListener("mouseover", (e) => { const t = e.target.closest("[data-tip]"); if (!t) { tip.style.display = "none"; return; } tip.innerHTML = t.dataset.tip; tip.style.display = "block"; });
+document.addEventListener("mousemove", (e) => {
+  if (tip.style.display !== "block") return;
+  const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8), y = e.clientY + 16 + tip.offsetHeight > window.innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+});
+document.addEventListener("scroll", () => (tip.style.display = "none"), { passive: true });
+
+(async function boot() {
+  readHash();
+  try {
+    const r = await fetch("data/jobs.json", { cache: "no-cache" });
+    const d = await r.json();
+    JOBS = d.jobs || []; META = d;
+  } catch (e) { $("out").innerHTML = `<p class="empty">Couldn't load the postings. Refresh the page to try again.</p>`; return; }
+  render();
+})();
+</script>
+</body>
+</html>
