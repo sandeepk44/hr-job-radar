@@ -164,7 +164,7 @@ def test_role_type():
     assert rt("Talent Partner", "Build and lead a team of 4 sourcers.") == ("manager", "description", 4)
 
 
-def test_remote_scope():
+def test_remote_scope_from_description():
     from classify import remote_scope as rs
     r = lambda loc, d, t="Recruiter": rs({"location": loc, "title": t, "description": d})
     assert r("Remote", "Remote (US) or hybrid in Mountain View") == "restricted"
