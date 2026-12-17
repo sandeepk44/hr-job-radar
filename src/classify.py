@@ -407,7 +407,10 @@ _OTHER_PLACES = re.compile(r"""\b(
   czechia|czech\ republic|hungary|croatia|serbia|ukraine|estonia|latvia|lithuania|turkey|t[uü]rkiye|israel|
   south\ africa|nigeria|kenya|egypt|morocco|ghana|africa|middle\ east|mena|gcc|uae|dubai|saudi\ arabia|qatar|
   pakistan|bangladesh|sri\ lanka|nepal|philippines|vietnam|indonesia|malaysia|thailand|singapore|japan|korea|china|taiwan|hong\ kong|
-  australia|new\ zealand|anz|azerbaijan|georgia|armenia|kazakhstan|
+  australia|new\ zealand|anz|azerbaijan|georgia|armenia|kazakhstan|uzbekistan|kyrgyzstan|mongolia|cambodia|myanmar|
+  uruguay|paraguay|bolivia|ecuador|venezuela|guatemala|panama|honduras|el\ salvador|nicaragua|dominican\ republic|jamaica|puerto\ rico|cuba|
+  ethiopia|tanzania|uganda|rwanda|tunisia|algeria|jordan|lebanon|kuwait|bahrain|oman|iceland|luxembourg|malta|cyprus|slovakia|slovenia|
+  bosnia|albania|north\ macedonia|moldova|belarus|russia|
   new\ york|san\ francisco|bay\ area|los\ angeles|seattle|austin|houston|dallas|chicago|boston|denver|atlanta|miami|toronto|vancouver|london
 )\b""", re.I | re.X)
 
@@ -427,11 +430,13 @@ _RESTRICT_PHRASES = [
     re.compile(r"\b(open|available)\s+(only\s+)?to\s+(candidates|applicants|people|those)\s+(who\s+are\s+)?(based|located|resid\w*|living)\s+in\s+(?P<place>[^.;\n]{2,80})", re.I),
     re.compile(r"\b(this|the)\s+(position|role|job)\s+(will\s+be|is)\s+(fully\s+|100%\s+)?remote\s+(in|within|from)\s+(?P<place>[^.;\n]{2,60})", re.I),
     re.compile(r"\bremote\s+(within|across|in)\s+(the\s+)?(?P<place>[A-Za-z .]{2,40})", re.I),
+    re.compile(r"\b(looking\s+for|seeking|hiring)\s+(a|an)\s+[^.;\n]{2,60}?\s+based\s+in\s+(the\s+)?(?P<place>[^.;\n]{2,40})", re.I),
     re.compile(r"\b(legally\s+)?(authori[sz]ed|eligible)\s+to\s+work\s+in\s+(?P<place>[^.;\n]{2,50})", re.I),
     re.compile(r"\btime\s?zones?\s+(within|between|of)\s+(?P<place>[^.;\n]{2,40})", re.I),
 ]
 # Signs of a US payroll job (not possible from India).
 _US_PAYROLL = re.compile(r"\bw-?2\b|\b401\s?\(?k\)?|\bmedical,\s*dental(,| and)\s*vision\b", re.I)
+_INDIA_SPECIFIC = re.compile(r"\b(india|indian|apac|apj|asia|asia[- ]pacific|south asia|\bIST\b|utc\s*\+\s*5)", re.I)
 _INDIA_NAMED = re.compile(r"\b(india|indian|apac|apj|asia|asia[- ]pacific|south asia|anywhere|worldwide|any country|globally|\bIST\b|utc\s*\+\s*5)", re.I)
 
 
@@ -470,18 +475,19 @@ def remote_scope(raw: dict) -> str:
 
     # 1. Phrases that tie the role to a place ("Remote (US)", "must be based in Europe").
     text = f"{title}\n{loc}\n{desc}"
-    india_in_desc = False
+    india_named = generic_ok = False
     for rx in _RESTRICT_PHRASES:
         for m in rx.finditer(text):
             place = m.group("place")
+            if _INDIA_SPECIFIC.search(place):
+                india_named = True
+                continue
             if _INDIA_NAMED.search(place):
-                india_in_desc = True
+                generic_ok = True
                 continue
             if _other_place(place):
                 return "restricted"
-    if india_in_desc:
-        return "india_ok"
-    if re.search(r"\b(open\s+to|for|hiring)\s+(candidates|applicants|talent)\s+(based\s+|located\s+)?(in|from)\s+india\b", desc, re.I):
+    if india_named or re.search(r"\b(open\s+to|for|hiring)\s+(candidates|applicants|talent)\s+(based\s+|located\s+)?(in|from)\s+india\b", desc, re.I):
         return "india_ok"
     # 2. US payroll terms (W-2, 401(k)) mean US employment.
     if _US_PAYROLL.search(text) and not re.search(r"\bindia\b", text, re.I):
@@ -490,13 +496,13 @@ def remote_scope(raw: dict) -> str:
     tparts = re.split(r"\s[-–—|]\s|\(|\)", title)[1:]
     if any(_other_place(p) and not _INDIA_NAMED.search(p) for p in tparts):
         return "restricted"
-    # 4. Location field.
+    # 4. Location field. A named country outranks generic "worldwide" wording in the text.
     if structured_ok or _INDIA_REMOTE_OK.search(loc) or india_city(loc):
         return "india_ok"
     if detect_country(loc) or _other_place(loc):
         return "restricted"
-    # 5. Description says worldwide.
-    if re.search(r"work from anywhere|from anywhere in the world|\bworldwide\b|any country|fully distributed|globally distributed|remote[- ]first,? (global|worldwide)", desc, re.I):
+    # 5. The text says worldwide / anywhere.
+    if generic_ok or re.search(r"work from anywhere|from anywhere in the world|\bworldwide\b|any country|fully distributed|globally distributed|remote[- ]first,? (global|worldwide)", desc, re.I):
         return "india_ok"
     return "unknown"
 

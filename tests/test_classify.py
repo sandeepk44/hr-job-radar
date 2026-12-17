@@ -162,3 +162,16 @@ def test_role_type():
     assert rt("Lead Recruiter", "Full-cycle recruiting.")[0] == "lead"
     assert rt("Recruiter", "Join a team of 20 people. Pipeline Management: track candidates.")[0] == "ic"
     assert rt("Talent Partner", "Build and lead a team of 4 sourcers.") == ("manager", "description", 4)
+
+
+def test_remote_scope():
+    from classify import remote_scope as rs
+    r = lambda loc, d, t="Recruiter": rs({"location": loc, "title": t, "description": d})
+    assert r("Remote", "Remote (US) or hybrid in Mountain View") == "restricted"
+    assert r("Remote", "You must be based in Europe, or in a timezone within CET+3.") == "restricted"
+    assert r("Remote", "This position is 100% remote and open to candidates based in India.") == "india_ok"
+    assert r("Remote", "Great team, ping us.") == "unknown"
+    assert r("Uruguay", "Hiring top remote talent worldwide.") == "restricted"
+    assert r("UK", "Remote - globally distributed workforce. Looking for a Head of People based in the United Kingdom.") == "restricted"
+    assert r("Worldwide (remote)", "Work from anywhere.") == "india_ok"
+    assert r("Remote", "Join us! Remote within India.") == "india_ok"
