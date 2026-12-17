@@ -208,6 +208,7 @@ def merge(existing: dict, new_jobs: list, boards_ok: set, max_age: int, today: s
             if not f:
                 continue
             if j.get("sources") == ["web"] and (not web_search.plausible_job_title(j.get("title", ""))
+                                                 or not web_search.looks_like_job(j.get("url", ""), j.get("title", ""), j.get("description") or "")
                                                  or web_search._skip(j.get("url", ""), WEB_SKIP)):
                 continue
             j["city"] = C.city_from_location(j.get("location", ""), j.get("country")) if j.get("country") != "IN" else j.get("city")

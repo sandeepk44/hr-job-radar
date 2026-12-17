@@ -133,3 +133,22 @@ def test_web_search_end_to_end(tmp_path, monkeypatch):
     assert wd["country"] == "AE" and wd["sponsor_level"] == "stated"
     health = json.loads((tmp_path / "health.json").read_text())
     assert health["web_search"]["providers"]["tavily"]["queries"] == 15
+
+
+def test_looks_like_job():
+    from sources.web_search import looks_like_job as L
+    # not jobs
+    assert not L("https://blog.tascoutsourcing.com/insights/uae-golden-visa-talent-acquisition-strategies",
+                 "How UAE Golden Visa Programs Are Changing Talent Acquisition Strategies")
+    assert not L("https://www.dover.com/blog/sourcer-vs-recruiter", "Sourcer vs Recruiter: Key Differences (2026)")
+    assert not L("https://revenuebase.ai/companies/it-recruiting-firms/netherlands/eindhoven", "Top 9 IT recruiting firms based in Eindhoven")
+    assert not L("https://migratemate.co/visa-sponsorship-jobs/recruiting-manager", "Recruiting Manager Jobs in USA with Visa Sponsorship")
+    assert not L("https://www.deeprec.ai", "Deep Tech Recruitment | AI and ML Recruitment Agency")
+    assert not L("https://footasylum.teamtailor.com/people/4495151-zoe-vose", "Zoe Vose - Talent Acquisition Specialist")
+    assert not L("https://events.sijthoffmedia.nl/peopleanalytics2026", "People Analytics 2026")
+    # jobs
+    assert L("https://bloomberg.avature.net/careers/JobDetail/Senior-Recruiter-Engineering-Pune/46516", "Senior Recruiter, Engineering - Pune")
+    assert L("https://www.arbeitnow.com/jobs/companies/robco/senior-talent-acquisition-partner-munich-287852", "Senior Talent Acquisition Partner – RobCo")
+    assert L("https://wipo.taleo.net/careersection/wp_2/jobdetail.ftl?job=26340-FT_LT", "Job Description - Talent Acquisition Manager")
+    assert L("https://www.google.com/goto?url=abc", "Senior Technical Recruiter")
+    assert L("https://algoleap.zohorecruit.com/jobs/Careers/660523000160230768/US-Recruiter", "US Recruiter in Hyderabad")

@@ -153,6 +153,54 @@ def plausible_job_title(t: str) -> bool:
                          r"report|ebook|whitepaper|course|certification program)\b|^\d+\s", t, re.I)
 
 
+# --------------------------------------------------------------------------- is it a job posting?
+# Web search returns blogs, guides, vendor pages, agency homepages, "Top 10" lists and job-search
+# result pages alongside real postings. A web result is kept only when it looks like ONE job.
+_NONJOB_HOST = re.compile(r"^(blog|blogs|docs|help|support|events?|news|learn|academy|community|press|resources|insights)\.", re.I)
+_NONJOB_PATH = re.compile(
+    r"/(blog|blogs|insights?|news|press|press-releases|articles?|guides?|resources|learn|knowledge|docs|documentation|compare|"
+    r"product-updates|products?|solutions|services|who-we-serve|dossier|list|company-profiles?|category|categories|tag|tags|"
+    r"events?|webinars?|podcasts?|career-advice|advice|immigration-resources|business-activities|recruiters|integrations|app-platform|"
+    r"pricing|about|about-us|contact|privacy|pages|people|profiles?|profil|our-team|team-members?|candidates?|cv|resumes?|legal|terms|theme|files|downloads?|case-stud(y|ies)|whitepapers?|ebooks?|glossary|"
+    r"wiki|faq|h1b1-singapore-jobs|visa-sponsorship-jobs|visa-sponsorship-jobs-in|relocation|locations|jobs/role|jobs/locations)(/|$)|\.pdf$", re.I)
+_JOB_PATH = re.compile(
+    r"/(jobs?|job-details?|jobdetail|jobdetails|job-description|careers?/job|offer|offers|postings?|positions?|openings?|vacanc(y|ies)|"
+    r"apply|stellenangebote?|emploi|opportunity|requisition|req)(/|-|$)|jobdetail\.ftl|applyforjob|careersection|/j/[A-Z0-9]|"
+    r"[?&](job|jobid|gh_jid|id|req)=|/jid-|/\d{4,}(-|/|$)|-\d{5,}(/|$)", re.I)
+_NONJOB_TITLE = re.compile(
+    r"^(\d+\s|top\s|best\s|how\s|what\s|why\s|when\s|where\s|who\s|which\s|is\s|are\s|can\s|should\s|do\s|does\s|guide|getting started|"
+    r"found\s\d+)|\bjobs\b|\b(vs\.?|versus|alternatives?|template|pricing|privacy notice|headquarters|integrations?|dashboards?|"
+    r"best practices|key differences|product updates|funnel|webinar|conference|summit|takes on|appointed|expands|announces|"
+    r"recruitment agenc(y|ies)|staffing agenc(y|ies)|agency (for|in)|recruitment specialists|recruitment and visa|visa services|"
+    r"executive search (in|for)|headhunters? \w+,|consultants based|companies based|firms based|software (for|in|budget)|explained|everything you|"
+    r"strategies|trends|insights|report|statistics|salary guide|how long)\b|\(20\d\d\)|\s[-–]\s\d{1,2}\s\w{3}\s20\d\d", re.I)
+_JOB_TEXT = re.compile(
+    r"apply (now|today|for this)|job description|responsibilit|requirements|qualifications|full[- ]time|part[- ]time|permanent|"
+    r"fixed[- ]term|contract (role|position)|salary|years of experience|about the role|the role|what you('|’)ll do|you will|"
+    r"we are (looking|seeking)|we're (looking|seeking)|ideal candidate|job type|employment type|reporting to|location:|"
+    r"hybrid|on-?site|join our|posted \d|closing date|deadline", re.I)
+
+
+def looks_like_job(url: str, title: str, snippet: str = "") -> bool:
+    """True when a web result looks like a single job posting rather than an article, list or homepage."""
+    try:
+        u = urlparse(url or "")
+    except ValueError:
+        return False
+    host, path = u.netloc.lower().removeprefix("www."), u.path or "/"
+    if _NONJOB_HOST.search(host) or _NONJOB_PATH.search(path) or _NONJOB_TITLE.search(title or ""):
+        return False
+    if "google.com" in host and "goto" in path:      # Google Jobs listing: the job title already passed the checks above
+        return not re.search(r"^[A-Z][a-z]+ [A-Z][a-z]+ [-–] ", title or "")   # "Jane Doe - Recruiter" is a profile, not a job
+    if "/companies/" in path and not re.search(r"/jobs?/", path):
+        return False                                    # a company profile on a job site, not a posting
+    if path.strip("/") == "":
+        return False                                    # a site's home page is never one job
+    if _JOB_PATH.search(path + ("?" + u.query if u.query else "")) or board_from_url(url):
+        return True
+    return len(_JOB_TEXT.findall(snippet or "")) >= 2
+
+
 def _domain_company(url):
     host = urlparse(url).netloc.lower().removeprefix("www.")
     parts = [p for p in host.split(".") if p not in ("careers", "jobs", "career", "apply", "work", "join")]
@@ -226,7 +274,8 @@ def web_search(http, cfg, ctx):
                     continue
                 title, company = clean_title(r.get("title"))
                 snippet = r.get("snippet") or ""
-                if not plausible_job_title(title) or not ta_function(title, snippet):
+                if not plausible_job_title(title) or not looks_like_job(url, r.get("title") or title, snippet) \
+                        or not ta_function(title, snippet):
                     continue  # keep every recruiting / TA result; sponsorship is judged later like any job
                 india_cities = wcfg.get("india_careers", {}).get("cities", [])
                 region_hint = next((reg for reg in wcfg["regions"] + wcfg.get("emea_english", {}).get("cities", []) + india_cities
