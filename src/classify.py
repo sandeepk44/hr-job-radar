@@ -132,11 +132,123 @@ _SEN = [
 _SEN = [(n, re.compile(rx, re.I)) for n, rx in _SEN]
 
 
-def seniority(title: str) -> str:
+def seniority(title: str, years_min: int | None = None) -> str:
+    """Level from the title; when the title says nothing, use the experience the posting asks for."""
     for name, rx in _SEN:
         if rx.search(title):
             return name
+    if years_min is not None:
+        if years_min <= 1:
+            return "Entry"
+        if years_min >= 6:
+            return "Senior"
     return "Mid"
+
+
+# --------------------------------------------------------------------------
+# Experience asked for, and whether the role manages people
+# --------------------------------------------------------------------------
+
+_NUMWORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split())}
+_NUM = r"(\d{1,2}(?:\.\d)?|" + "|".join(_NUMWORDS) + r")"
+_YRS = r"\s*(?:\+|plus)?\s*(?:\(\s*\d+\s*\)\s*)?(?:years?|yrs?)\b"
+_EXP_RANGE = re.compile(_NUM + r"\s*(?:\+\s*)?(?:-|–|—|to)\s*" + _NUM + _YRS, re.I)
+_EXP_SINGLE = re.compile(r"(?:(minimum|min\.?|at\s+least|over|more\s+than|upwards\s+of)\s+(?:of\s+)?)?" + _NUM + r"(\s*\+|\s*plus)?" + _YRS, re.I)
+_EXP_CONTEXT = re.compile(r"experience|exp\b|expérience|erfahrung|ervaring|experiencia|esperienza|background|track record|in (a |an )?(recruit|talent|hr|similar|related)|of (recruit|talent|sourcing|full[- ]cycle|hr|progressive|relevant|professional|people)", re.I)
+_EXP_NOISE = re.compile(r"years? (old|of age|ago|in business)|founded|established|since|over the (past|last|next)|anniversary|warranty|history|we have been|serving|in operation", re.I)
+
+
+def _sentence(text: str, a: int, b: int) -> str:
+    st = max(text.rfind(". ", 0, a), text.rfind("\n", 0, a)) + 1
+    en_candidates = [i for i in (text.find(". ", b), text.find("\n", b)) if i != -1]
+    return text[st: min(en_candidates) if en_candidates else len(text)]
+
+
+def _num(x: str) -> float:
+    x = x.lower()
+    return float(_NUMWORDS[x]) if x in _NUMWORDS else float(x)
+
+
+def experience_range(text: str) -> tuple[int | None, int | None]:
+    """Years of experience the posting asks for, as (min, max). max is None for 'X+ years'."""
+    if not text:
+        return None, None
+    found = []
+    for m in _EXP_RANGE.finditer(text):
+        a, b = _num(m.group(1)), _num(m.group(2))
+        sent = _sentence(text, m.start(), m.end())
+        if _EXP_NOISE.search(sent) or not _EXP_CONTEXT.search(sent + text[m.end(): m.end() + 60]) or not (0 <= a < b <= 30):
+            continue
+        found.append((m.start(), int(a), int(round(b))))
+    for m in _EXP_SINGLE.finditer(text):
+        if any(st <= m.start() <= st + 25 for st, _, _ in found):
+            continue
+        a = _num(m.group(2))
+        sent = _sentence(text, m.start(), m.end())
+        if _EXP_NOISE.search(sent) or not _EXP_CONTEXT.search(sent + text[m.end(): m.end() + 60]) or not (0 <= a <= 25):
+            continue
+        found.append((m.start(), int(a), None))
+    if not found:
+        return None, None
+    # The main requirement is normally the first one stated; later ones are usually
+    # narrower asides ("2+ years managing a team").
+    found.sort()
+    return found[0][1], found[0][2]
+
+
+_LEADER_TITLE = re.compile(r"\b(head\s+of|director|vice\s+president|\bvp\b|\bsvp\b|\bevp\b|chief|\bchro\b|\bcpo\b|global\s+lead(er)?\b|leiter|directeur|directora?)\b", re.I)
+_LEAD_TITLE = re.compile(r"\b(team\s*lead(er)?|lead\b|supervisor|coordinator\s+lead|squad\s+lead|teamleiter)", re.I)
+_MGR_TITLE = re.compile(r"\b(manager|mgr|management)\b", re.I)
+_TEAM_SIZE = re.compile(r"\b(?:manag|lead|leading|supervis|build|grow|scal|coach|develop|oversee|overseeing|run|running)\w*\s+(?:and\s+\w+\s+)?(?:a|the|our|your)?\s*(?:\w+\s+){0,2}team\s+of\s+(?:\d+\s*(?:-|to)\s*)?(\d{1,3})\b|\b(\d{1,3})\s*(?:\+\s*)?direct\s+reports", re.I)
+_PEOPLE_MGMT = re.compile(r"""(
+   \b(\d+|with|have|has|manage|managing|lead|leading|oversee|overseeing|supervise|supervising)\s+(\w+\s+){0,2}direct\s+reports? |
+   \bpeople\s+manag\w*\s+(experience|responsibilit\w*|skills|role|duties|of\b) | \b(experience\s+in|responsible\s+for|including)\s+people\s+manag |
+   \bline[- ]manag(e|es|ing)\s+(a|the|\d) | \bline\s+management\s+(of|responsibilit\w*|experience) | \bteam\s+management\s+(experience|responsibilit\w*|of) |
+   \b(manag|lead|supervis|coach)\w*\s+(and\s+\w+\s+)?(a|the|our|your|an?\s+\w+)?\s*(high[- ]performing\s+|small\s+|global\s+|regional\s+)?(team|group)\s+of\b |
+   \bbuild\w*\s+(and\s+(lead|manag)\w*\s+)?(a|the|your|our)\s+(\w+\s+){0,2}team\s+(from\s+scratch|of\b) |
+   (manag|lead|supervis)\w*\s+(a|the|our)\s+(\w+\s+){0,3}(recruit\w*|talent\s+acquisition|ta|sourcing|recruitment|hr|people)\s+team |
+   (hire|hiring)\s*,?\s*(train|develop|coach)\w*\s*(,|and)\s*(retain|manag|lead|develop|coach)\w* |
+   performance\s+(reviews|management)\s+(of|for)\s+(the\s+|your\s+)?team | managing\s+recruiters | manage\s+recruiters | lead\s+recruiters |
+   \b(lead|leads|leading|manag(e|es|ing)|run|runs|running|coach\w*)\s+(the|a|your|our|my)\s+
+      (?!hiring\b|interview\w*|business|leadership|client|engineering|product|sales|project|executive|senior|wider|broader|extended|global\s+hiring)(\w+\s+){0,2}team\b(?!\s+(on|with|through|in\s+(hiring|recruit)))
+)""", re.I | re.X)
+_LEADS_LEADERS = re.compile(r"(manag|lead)\w*\s+(a\s+team\s+of\s+)?(managers|leaders|team\s+leads)|leadership\s+team|head\s+of\s+the\s+function|function\s+head|own\w*\s+the\s+(global|regional|india|apac|emea)?\s*(talent|recruiting|ta|people)\s+(strategy|function)", re.I)
+_LEAD_DUTIES = re.compile(r"mentor\w*\s+(junior|other|new|a\s+(small\s+)?team)|guide\s+(a\s+)?(small\s+)?team|supervis\w+|team\s+lead|lead\s+a\s+small\s+team|act\s+as\s+(a\s+)?(team\s+)?lead|day[- ]to[- ]day\s+(guidance|leadership)|oversee\s+(the\s+)?(work|delivery)\s+of", re.I)
+_IC_STATED = re.compile(r"individual\s+contributor|\bIC\s+role|no\s+direct\s+reports|without\s+direct\s+reports|hands[- ]on\s+(recruit|individual)", re.I)
+
+ROLE_TYPES = ("ic", "lead", "manager", "leader")
+
+
+def role_type(title: str, description: str) -> tuple[str, str, int | None]:
+    """(type, basis, team_size). type: ic | lead | manager | leader.
+    basis says what it rests on: 'title', 'description' or 'title+description'."""
+    t, d = title or "", description or ""
+    m = _TEAM_SIZE.search(d)
+    size = int(next(g for g in m.groups() if g)) if m else None
+    if size is not None and not (1 < size <= 500):
+        size = None
+    people = bool(_PEOPLE_MGMT.search(d)) or size is not None
+    stated_ic = bool(_IC_STATED.search(d))
+    if _LEADER_TITLE.search(t):
+        return "leader", "title", size
+    if _LEADS_LEADERS.search(d) and (people or _MGR_TITLE.search(t)):
+        return "leader", "description", size
+    if stated_ic:
+        return "ic", "description", None
+    if _MGR_TITLE.search(t):
+        if people:
+            return "manager", "title+description", size
+        # A "Talent Acquisition Manager" with no team in the posting is usually a senior recruiter.
+        if len(d) >= 500:
+            return "ic", "description", None
+        return "manager", "title", size
+    if _LEAD_TITLE.search(t):
+        return "lead", "title", size
+    if people:
+        return "manager", "description", size
+    if _LEAD_DUTIES.search(d):
+        return "lead", "description", size
+    return "ic", "title", None
 
 
 # --------------------------------------------------------------------------

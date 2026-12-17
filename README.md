@@ -59,7 +59,7 @@ No LLM is used, so there are no AI quotas to run out and results are repeatable.
 
 ### 1. Create the repository
 1. Sign in at github.com (create a free account if needed).
-2. Click **+ → New repository**. Name it `hr-job-radar` and choose **Public** (needed for free GitHub Pages; the repo holds only job data, no personal info).
+2. Click **+ → New repository**. Name it `ta-job-radar` and choose **Public** (needed for free GitHub Pages; the repo holds only job data, no personal info).
 3. Click **uploading an existing file**, drag in **everything inside this folder** (including the hidden `.github` folder), and commit.
    *Tip: if your file browser hides `.github`, use GitHub Desktop or `git push` instead.*
 
@@ -93,7 +93,7 @@ If both are set, Tavily is used. Queries, roles, regions and the monthly cap are
 
 ### 3. Turn on the web page
 **Settings → Pages → Build and deployment**: Source **Deploy from a branch**, Branch **main**, folder **/docs** → Save.
-Your page will be at `https://<your-username>.github.io/hr-job-radar/`.
+Your page will be at `https://<your-username>.github.io/ta-job-radar/`.
 
 ### 4. Allow the daily job to save data
 **Settings → Actions → General → Workflow permissions** → choose **Read and write permissions** → Save.
@@ -139,7 +139,7 @@ Filters: *Language*, *English-speaking roles only*, *In EMEA countries where Eng
 - US sponsor data comes from the Department of Labor's quarterly LCA (H-1B) disclosure files, downloaded monthly. If that stops working, set a repository **variable** `US_H1B_URLS` to the current `LCA_Disclosure_Data_FY....xlsx` link from dol.gov/agencies/eta/foreign-labor/performance, or put a CSV (employer name in column 1) in `data/sponsors/manual/us_h1b.csv`. The same works for `uk_*.csv` / `nl_*.csv`.
 
 ## Checking health
-`https://<you>.github.io/hr-job-radar/data/health.json` shows, per run: each source (fetched / kept / error), each company board, sponsor register status and job counts.
+`https://<you>.github.io/ta-job-radar/data/health.json` shows, per run: each source (fetched / kept / error), each company board, sponsor register status and job counts.
 
 ## Limits (by design)
 - No LinkedIn, Naukri, Indeed or Glassdoor scraping (their terms forbid it). Job volume depends on the free APIs above.

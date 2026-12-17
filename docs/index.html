@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#1B2A4A">
 <meta property="og:title" content="TA Job Radar">
 <meta property="og:description" content="Talent Acquisition and recruiting jobs in India, remote, and visa-sponsored roles abroad. Updated every morning.">
-<meta property="og:image" content="https://sandeepk44.github.io/hr-job-radar/icon-512.png">
-<meta property="og:url" content="https://sandeepk44.github.io/hr-job-radar/">
+<meta property="og:image" content="https://sandeepk44.github.io/ta-job-radar/icon-512.png">
+<meta property="og:url" content="https://sandeepk44.github.io/ta-job-radar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -200,6 +200,13 @@ mark{background:#FFE7A3;color:#1B2433;border-radius:2px;padding:0 1px}
 .skel{height:132px;border-radius:var(--r-l);margin-bottom:10px;background:linear-gradient(90deg,var(--surface) 0%,var(--chip) 50%,var(--surface) 100%);background-size:200% 100%;animation:sk 1.4s infinite}
 @keyframes sk{to{background-position:-200% 0}}
 #btnMore{display:flex;margin:16px auto}
+#btnMore[hidden]{display:none}
+.list-end{text-align:center;color:var(--muted);font-size:14px;margin:18px 0 8px}
+.list-end[hidden]{display:none}
+.h4-note{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
+.exp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.exp-row input{width:70px;height:36px;border:1px solid var(--line-2);border-radius:var(--r-s);padding:0 8px;background:var(--surface);color:var(--ink)}
+.exp-hint{font-size:12.5px;margin:6px 0 4px}
 footer{color:var(--muted);font-size:13px;padding:0 24px 32px;max-width:1440px}
 footer p{max-width:90ch}
 
@@ -282,10 +289,14 @@ footer p{max-width:90ch}
       <button type="button" class="ex" data-ex="english-speaking talent acquisition jobs in Berlin or Amsterdam">english-speaking talent acquisition jobs in Berlin or Amsterdam</button>
       <p class="tips-h">Remote from India</p>
       <button type="button" class="ex" data-ex="remote from india recruiter">remote from india recruiter</button>
+      <p class="tips-h">Company, role type and experience</p>
+      <button type="button" class="ex" data-ex="Amazon">Amazon</button>
+      <button type="button" class="ex" data-ex="people manager in India">people manager in India</button>
+      <button type="button" class="ex" data-ex="3-5 years recruiter">3-5 years recruiter</button>
       <p class="tips-h">Boolean search</p>
       <button type="button" class="ex mono-ex" data-ex='"talent acquisition" AND (Hyderabad OR Bengaluru) NOT agency'>"talent acquisition" AND (Hyderabad OR Bengaluru) NOT agency</button>
       <button type="button" class="ex mono-ex" data-ex="title:sourcer OR title:researcher -intern">title:sourcer OR title:researcher -intern</button>
-      <p class="tips-foot">AND, OR, NOT and brackets combine words. "Quotes" keep a phrase together, -word excludes it. Fields: title: company: city: country: function: lang:</p>
+      <p class="tips-foot">AND, OR, NOT and brackets combine words. "Quotes" keep a phrase together, -word excludes it. Fields: title: company: city: country: function: role: lang:</p>
     </div>
   </label>
   <div class="top-actions">
@@ -356,6 +367,7 @@ footer p{max-width:90ch}
     <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <div id="sentinel" aria-hidden="true"></div>
     <button class="btn" id="btnMore" type="button" hidden>Show more</button>
+    <p class="list-end" id="listEnd" hidden></p>
   </main>
 </div>
 
@@ -445,6 +457,21 @@ const STAMP = {
 const EMP_LABEL = { full_time: "Full-time", part_time: "Part-time", contract: "Contract", freelance: "Freelance", internship: "Internship" };
 const WORK_LABEL = { onsite: "On-site", hybrid: "Hybrid", remote: "Remote" };
 const SEN_ORDER = ["Intern", "Entry", "Mid", "Senior", "Manager", "Director+"];
+const ROLE_ORDER = ["ic", "lead", "manager", "leader"];
+const ROLE_LABEL = { ic: "Individual contributor", lead: "Lead or supervisor", manager: "People manager", leader: "Leader (heads a function)" };
+const ROLE_HELP = { ic: "No team to manage. Includes manager titles whose posting mentions no team", lead: "Guides or mentors others without formal reports", manager: "Has direct reports", leader: "Head of, director or VP; often leads managers" };
+const roleOf = (j) => j.role_type || "ic";
+function expText(j) {
+  if (j.exp_min == null) return "";
+  return j.exp_max != null ? `${j.exp_min}–${j.exp_max} yrs exp` : `${j.exp_min}+ yrs exp`;
+}
+function expOk(j, lo, hi, unknownOk) {
+  if (lo == null && hi == null) return true;
+  if (j.exp_min == null) return unknownOk;
+  const jMax = j.exp_max != null ? j.exp_max : j.exp_min === 0 ? 2 : j.exp_min + 5;   // "3+ years" usually means about 3 to 8; "0+" means freshers
+  return j.exp_min <= (hi != null ? hi : 99) && jMax >= (lo != null ? lo : 0);
+}
+const expLabel = (lo, hi) => lo != null && hi != null ? (lo === hi ? `${lo} yrs experience` : `${lo}–${hi} yrs experience`) : lo != null ? `${lo}+ yrs experience` : `Up to ${hi} yrs experience`;
 const DAYS = [[0, "Any time"], [1, "Last 24 hours"], [3, "Last 3 days"], [7, "Last 7 days"], [14, "Last 14 days"]];
 const CUR_SYM = { INR: "₹", GBP: "£", EUR: "€", USD: "$", AED: "AED ", SAR: "SAR ", QAR: "QAR ", SGD: "S$", CAD: "C$", AUD: "A$" };
 const MONO = ["#1B2A4A", "#2F5D8C", "#1F7A5A", "#5B3FA3", "#8A4B16", "#3D6B73", "#7A3E5C", "#4A5A2A"];
@@ -470,7 +497,7 @@ const SKILLS = ["talent acquisition","recruitment","recruiting","sourcing","bool
 // ---------------------------------------------------------------- state
 let DATA = [], META = {};
 const defaults = () => ({
-  tab: "all", q: "", region: [], country: [], city: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], emp: [], work: [], lang: [],
+  tab: "all", q: "", region: [], country: [], city: [], level: LEVEL_DEFAULT.slice(), fn: [], sen: [], role: [], emp: [], work: [], lang: [], expMin: null, expMax: null, expUnknown: true,
   english: false, emea: false, days: 0, salary: false, salaryOk: false, noAgency: false, showHidden: false, saved: false, literal: false,
   sort: "new", limit: PAGE
 });
@@ -488,7 +515,7 @@ let toastTimer;
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1900); }
 
 // ---------------------------------------------------------------- URL hash <-> state
-const ARR_KEYS = ["region", "country", "city", "fn", "sen", "emp", "work", "lang"];
+const ARR_KEYS = ["region", "country", "city", "fn", "sen", "role", "emp", "work", "lang"];
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.toString()) return;
@@ -497,6 +524,8 @@ function readHash() {
   for (const k of ARR_KEYS) S[k] = h.get(k) ? h.get(k).split("~").filter(Boolean) : [];
   if (h.get("level")) S.level = h.get("level").split("~").filter((x) => LEVEL_ORDER.includes(x));
   S.days = +(h.get("days") || 0);
+  if (h.get("exp")) { const [a, b] = h.get("exp").split("-"); S.expMin = a === "" ? null : +a; S.expMax = b === "" || b === undefined ? null : +b; }
+  S.expUnknown = h.get("expu") !== "0";
   for (const [k, p] of [["english", "en"], ["emea", "emea"], ["salary", "sal"], ["salaryOk", "salok"], ["noAgency", "noag"], ["saved", "saved"], ["literal", "exact"]]) S[k] = h.get(p) === "1";
   if (h.get("sort")) S.sort = h.get("sort");
 }
@@ -507,6 +536,8 @@ function writeHash() {
   for (const k of ARR_KEYS) if (S[k].length) h.set(k, S[k].join("~"));
   if (!sameSet(S.level, LEVEL_DEFAULT)) h.set("level", S.level.join("~"));
   if (S.days) h.set("days", S.days);
+  if (S.expMin != null || S.expMax != null) h.set("exp", `${S.expMin ?? ""}-${S.expMax ?? ""}`);
+  if (!S.expUnknown) h.set("expu", "0");
   for (const [k, p] of [["english", "en"], ["emea", "emea"], ["salary", "sal"], ["salaryOk", "salok"], ["noAgency", "noag"], ["saved", "saved"], ["literal", "exact"]]) if (S[k]) h.set(p, "1");
   if (S.sort !== "new") h.set("sort", S.sort);
   const str = h.toString();
@@ -533,7 +564,7 @@ const NL_STOP = new Set(("jobs job roles role positions position openings openin
   "looking want any all near based who that which offer offers offering provide provides providing of to on please i am is are available " +
   "around within inside where new latest opportunities opportunity work working hiring").split(" "));
 const FIELD_ALIASES = { title: "title", company: "company", employer: "company", city: "where", location: "where", loc: "where", country: "where",
-  region: "where", function: "function", fn: "function", lang: "lang", language: "lang", source: "source", level: "seniority", seniority: "seniority" };
+  region: "where", function: "function", fn: "function", lang: "lang", language: "lang", source: "source", level: "seniority", seniority: "seniority", role: "role", type: "role" };
 const LANG_WORDS = { english: "en", german: "de", dutch: "nl", french: "fr", spanish: "es", italian: "it", portuguese: "pt", polish: "pl",
   swedish: "sv", danish: "da", norwegian: "no", finnish: "fi", arabic: "ar", turkish: "tr", japanese: "ja", chinese: "zh", mandarin: "zh" };
 const PLACE_ALIASES = {
@@ -566,6 +597,13 @@ const NL_WORDS = {
 };
 // phrase rules run first, on the raw text (longest / most specific first)
 const NL_PHRASES = [
+  [/\b(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*(?:years?|yrs?)(?:\s+of)?(?:\s+(?:experience|exp))?\b/i, (n, m) => { n.exp = [+m[1], +m[2]]; return expLabel(+m[1], +m[2]); }],
+  [/\b(\d{1,2})\s*\+\s*(?:years?|yrs?)(?:\s+of)?(?:\s+(?:experience|exp))?\b/i, (n, m) => { n.exp = [+m[1], null]; return expLabel(+m[1], null); }],
+  [/\b(\d{1,2})\s*(?:years?|yrs?)(?:\s+of)?(?:\s+(?:experience|exp))?\b/i, (n, m) => { n.exp = [+m[1], +m[1]]; return expLabel(+m[1], +m[1]); }],
+  [/\bindividual[- ]contributors?\b|\bic roles?\b|\bno direct reports\b/i, (n) => { n.role.push("ic"); return ROLE_LABEL.ic; }],
+  [/\bpeople[- ]managers?\b|\bmanag(e|ing) (a )?team\b|\bwith (a )?team\b|\bdirect reports\b|\bteam managers?\b/i, (n) => { n.role.push("manager"); return ROLE_LABEL.manager; }],
+  [/\bteam[- ]?lead(er)?s?\b|\bsupervisors?\b/i, (n) => { n.role.push("lead"); return ROLE_LABEL.lead; }],
+  [/\b(function(al)? heads?|head of (talent|recruit\w*|ta|people)|ta leaders?|recruiting leaders?)\b/i, (n) => { n.role.push("leader"); return ROLE_LABEL.leader; }],
   [/\b(remote|wfh|work from home)\s+(from|in)\s+india\b|\bwork from india\b/i, (n) => { n.bucket = "remote_india"; return "Remote from India"; }],
   [/\b(abroad|overseas|international(ly)?|outside india|relocat(e|ion) abroad)\b/i, (n) => { n.bucket = "abroad"; return "Abroad"; }],
   [/\b(visa|work permit)\s+(sponsorship|sponsored|support|provided)|\b(sponsorship|sponsor(ed|s)?)\b|\bvisa\b|\bwork permit\b/i, (n) => { n.visa = true; return "Visa evidence"; }],
@@ -585,8 +623,19 @@ const NL_PHRASES = [
 ];
 
 let PLACES = null;   // lower-case name -> [type, value], built from the data once
+let COMPANIES = {};  // normalised company name -> display name
+const normCo = (s) => (s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+const _coRe = {}; const coRe = (c) => (_coRe[c] = _coRe[c] || new RegExp("(^| )" + reEsc(c) + "( |$)"));
+const _cityRe = {}; const cityRe = (c) => (_cityRe[c] = _cityRe[c] || new RegExp("(^|[^a-z])" + reEsc(c.toLowerCase()) + "([^a-z]|$)", "i"));
+const CO_JUNK = new Set(["unknown", "careers page", "confidential", "company", "reed", "jobs", "careers", "remote", "talent", "recruitment", "recruiter", "hr", "people", "staffing", "global", "consulting", "group", "solutions"]);
+const isNlWord = (w) => Object.values(NL_WORDS).some((d) => d[w]) || LANG_WORDS[w];
 function buildPlaces() {
   PLACES = {};
+  COMPANIES = {};
+  for (const j of DATA) {
+    const k = normCo(j.company);
+    if (k.length >= 2 && !CO_JUNK.has(k) && (!COMPANIES[k] || j.company.length < COMPANIES[k].length)) COMPANIES[k] = j.company;
+  }
   for (const j of DATA) {
     const c = cleanCity(j); if (c) PLACES[c.toLowerCase()] = ["city", c];
   }
@@ -599,7 +648,7 @@ const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wordRe = (w) => new RegExp("(^|[^a-z0-9])" + reEsc(w.toLowerCase()), "i");   // word-start match: "recruit" finds "recruiter"
 
 function hayOf(j) {
-  if (!j._hay) j._hay = [j.title, j.company, j.location, j.city, j.country_name, j.region, j.function, j.seniority, j.description].join(" \n ").toLowerCase();
+  if (!j._hay) j._hay = [j.title, j.company, j.location, j.city, j.country_name, j.region, j.function, j.seniority, ROLE_LABEL[roleOf(j)], j.description].join(" \n ").toLowerCase();
   return j._hay;
 }
 function fieldText(j, f) {
@@ -609,6 +658,7 @@ function fieldText(j, f) {
     case "where": return [j.location, j.city, j.country_name, j.region].join(" ");
     case "function": return j.function || "";
     case "seniority": return j.seniority || "";
+    case "role": return ROLE_LABEL[roleOf(j)] + " " + roleOf(j);
     case "lang": return ((META.languages || {})[j.lang] || j.lang || "");
     case "source": return (j.sources || []).join(" ");
   }
@@ -682,7 +732,7 @@ function positiveWords(n, neg = false, out = []) {
 
 // ---- natural language
 function parseNatural(q) {
-  const n = { loc: [], visa: false, reloc: false, sen: [], work: [], emp: [], fn: [], days: 0, english: false, emea: false, noLang: [],
+  const n = { loc: [], co: [], role: [], exp: null, visa: false, reloc: false, sen: [], work: [], emp: [], fn: [], days: 0, english: false, emea: false, noLang: [],
     salary: false, salaryOk: false, noAgency: false, bucket: null, chips: [], keep: [] };
   let rest = " " + q + " ";
   // quoted phrases and -exclusions stay as literal keywords
@@ -693,6 +743,21 @@ function parseNatural(q) {
   }
   let words = rest.toLowerCase().replace(/[,;]/g, " ").split(/\s+/).filter(Boolean);
   const used = new Array(words.length).fill(false);
+  // company names: multi-word first (so "State Street" isn't read as two keywords), single words after places
+  const tryCompanies = (sizes) => {
+    for (const size of sizes) {
+      for (let i = 0; i + size <= words.length; i++) {
+        if (used.slice(i, i + size).some(Boolean)) continue;
+        const key = normCo(words.slice(i, i + size).join(" "));
+        const hit = COMPANIES[key];
+        if (hit && !(size === 1 && (NL_STOP.has(key) || PLACES[key] || isNlWord(key)))) {
+          n.co.push(key); n.chips.push({ label: "Company: " + hit, span: words.slice(i, i + size).join(" ") });
+          for (let k = i; k < i + size; k++) used[k] = true;
+        }
+      }
+    }
+  };
+  tryCompanies([4, 3, 2]);
   // places: try 3-, 2-, then 1-word windows
   for (const size of [3, 2, 1]) {
     for (let i = 0; i + size <= words.length; i++) {
@@ -705,6 +770,7 @@ function parseNatural(q) {
       }
     }
   }
+  tryCompanies([1]);
   // two-word dictionary entries (function), then single words
   for (let i = 0; i + 1 < words.length; i++) {
     if (used[i] || used[i + 1]) continue;
@@ -724,10 +790,13 @@ function parseNatural(q) {
 }
 function testNatural(n, j) {
   if (n.bucket && j.bucket !== n.bucket) return false;
-  if (n.loc.length && !n.loc.some(([t, v]) => (t === "city" ? cleanCity(j) === v : t === "country" ? countryOf(j) === v : regionOf(j) === v))) return false;
+  if (n.loc.length && !n.loc.some(([t, v]) => (t === "city" ? cleanCity(j) === v || cityRe(v).test(j.location || "") : t === "country" ? countryOf(j) === v : regionOf(j) === v))) return false;
   if (n.visa && !(j.bucket === "abroad" && LEVEL_DEFAULT.includes(j.sponsor_level)) && !(n.reloc && j.relocation)) return false;
   if (n.reloc && !n.visa && !(j.relocation || j.sponsor_level === "relocation")) return false;
   if (n.sen.length && !n.sen.includes(j.seniority)) return false;
+  if (n.co.length && !n.co.some((c) => coRe(c).test(normCo(j.company)))) return false;
+  if (n.role.length && !n.role.includes(roleOf(j))) return false;
+  if (n.exp && !expOk(j, n.exp[0], n.exp[1], false)) return false;
   if (n.work.length && !n.work.includes(j.work_model) && !(n.work.includes("remote") && j.bucket === "remote_india")) return false;
   if (n.emp.length && !n.emp.includes(j.employment_type) && !(n.sen.includes("Intern"))) return false;
   if (n.fn.length && !n.fn.includes(j.function)) return false;
@@ -784,6 +853,9 @@ function passes(j, skip, tab) {
   if (skip !== "level" && j.bucket === "abroad" && !S.saved && !S.level.includes(j.sponsor_level)) return false;
   if (skip !== "fn" && S.fn.length && !S.fn.includes(j.function)) return false;
   if (skip !== "sen" && S.sen.length && !S.sen.includes(j.seniority)) return false;
+  if (skip !== "role" && S.role.length && !S.role.includes(roleOf(j))) return false;
+  if (skip !== "exp" && !expOk(j, S.expMin, S.expMax, S.expUnknown)) return false;
+  if (skip !== "expUnknown" && !S.expUnknown && j.exp_min == null) return false;
   if (skip !== "emp" && S.emp.length && !S.emp.includes(j.employment_type)) return false;
   if (skip !== "work" && S.work.length && !S.work.includes(j.work_model)) return false;
   if (skip !== "lang" && S.lang.length && !S.lang.includes(j.lang || "unknown")) return false;
@@ -820,6 +892,8 @@ function activeCount() {
   if (!sameSet(S.level, LEVEL_DEFAULT)) n += 1;
   for (const k of ["english", "emea", "salary", "salaryOk", "noAgency", "saved"]) if (S[k]) n += 1;
   if (S.days) n += 1;
+  if (S.expMin != null || S.expMax != null) n += 1;
+  if (!S.expUnknown) n += 1;
   return n;
 }
 
@@ -847,7 +921,7 @@ const SECTIONS = [
   { id: "visa", title: "Visa sponsorship", tabs: ["all", "abroad"] },
   { id: "language", title: "Language" },
   { id: "function", title: "Recruiting function" },
-  { id: "seniority", title: "Seniority" },
+  { id: "seniority", title: "Seniority, role & experience" },
   { id: "type", title: "Job type & work model" },
   { id: "posted", title: "Date posted" },
   { id: "more", title: "Salary & more" }
@@ -876,7 +950,7 @@ function sectionActive(id) {
     location: S.region.length + S.country.length + S.city.length,
     visa: sameSet(S.level, LEVEL_DEFAULT) ? 0 : 1,
     language: S.lang.length + (S.english ? 1 : 0) + (S.emea ? 1 : 0),
-    function: S.fn.length, seniority: S.sen.length, type: S.emp.length + S.work.length,
+    function: S.fn.length, seniority: S.sen.length + S.role.length + (S.expMin != null || S.expMax != null ? 1 : 0) + (S.expUnknown ? 0 : 1), type: S.emp.length + S.work.length,
     posted: S.days ? 1 : 0, more: (S.salary ? 1 : 0) + (S.salaryOk ? 1 : 0) + (S.noAgency ? 1 : 0) + (S.showHidden ? 1 : 0)
   }[id];
 }
@@ -900,7 +974,16 @@ function sectionBody(id) {
         toggleOpt("emea", S.emea, "EMEA countries where English isn't the first language", count("emea")) +
         `<h4>Posting language</h4>${chipList("lang", facet("lang", (j) => j.lang || "unknown"), LN)}`;
     case "function": return optList("fn", facet("fn", (j) => j.function));
-    case "seniority": return chipList("sen", facet("sen", (j) => j.seniority), null, SEN_ORDER);
+    case "seniority": {
+      const noExp = DATA.filter((j) => passes(j, "expUnknown") && j.exp_min == null).length;
+      return `<h4>Seniority <span class="h4-note">from the job title</span></h4>${chipList("sen", facet("sen", (j) => j.seniority), null, SEN_ORDER)}` +
+        `<h4>Role type <span class="h4-note">from the posting: does it manage people?</span></h4>${optList("role", facet("role", roleOf), ROLE_LABEL, ROLE_ORDER, ROLE_HELP)}` +
+        `<h4>Experience asked for <span class="h4-note">years, from the posting</span></h4>
+         <div class="exp-row"><label>From <input type="number" inputmode="numeric" id="expMin" min="0" max="30" placeholder="0" value="${S.expMin ?? ""}"></label>
+         <label>to <input type="number" inputmode="numeric" id="expMax" min="0" max="30" placeholder="any" value="${S.expMax ?? ""}"></label><span>years</span></div>
+         <p class="hint exp-hint">Shows jobs whose stated range overlaps yours. Enter your own years in both boxes to see jobs that fit you.</p>` +
+        toggleOpt("expUnknown", S.expUnknown, "Include jobs that don't state experience", noExp, "Many postings don't give a number");
+    }
     case "type":
       return `<h4>Employment type</h4>${chipList("emp", facet("emp", (j) => j.employment_type), EMP_LABEL, Object.keys(EMP_LABEL))}` +
         `<h4>Work model</h4>${chipList("work", facet("work", (j) => j.work_model), WORK_LABEL, Object.keys(WORK_LABEL))}`;
@@ -957,12 +1040,14 @@ function renderPills() {
   const P = [];
   const LN = META.languages || {};
   if (S.saved) P.push(["Saved jobs only", () => { S.saved = false; }]);
-  const lab = { region: (v) => v, country: (v) => v, city: (v) => v, fn: (v) => v, sen: (v) => v, emp: (v) => EMP_LABEL[v] || v, work: (v) => WORK_LABEL[v] || v, lang: (v) => "In " + (LN[v] || v) };
+  const lab = { region: (v) => v, country: (v) => v, city: (v) => v, fn: (v) => v, sen: (v) => v, role: (v) => ROLE_LABEL[v] || v, emp: (v) => EMP_LABEL[v] || v, work: (v) => WORK_LABEL[v] || v, lang: (v) => "In " + (LN[v] || v) };
   for (const k of ARR_KEYS) for (const v of S[k]) P.push([lab[k](v), () => { S[k] = S[k].filter((x) => x !== v); }]);
   if (!sameSet(S.level, LEVEL_DEFAULT)) P.push([`Visa evidence: ${S.level.length} type${S.level.length === 1 ? "" : "s"}`, () => { S.level = LEVEL_DEFAULT.slice(); }]);
   if (S.english) P.push(["English-speaking", () => { S.english = false; }]);
   if (S.emea) P.push(["Non-English EMEA", () => { S.emea = false; }]);
   if (S.days) P.push([DAYS.find((d) => d[0] === S.days)[1], () => { S.days = 0; }]);
+  if (S.expMin != null || S.expMax != null) P.push([expLabel(S.expMin, S.expMax), () => { S.expMin = null; S.expMax = null; }]);
+  if (!S.expUnknown) P.push(["Experience stated", () => { S.expUnknown = true; }]);
   if (S.salary) P.push(["Salary shown", () => { S.salary = false; }]);
   if (S.salaryOk) P.push(["Meets visa salary", () => { S.salaryOk = false; }]);
   if (S.noAgency) P.push(["No agencies", () => { S.noAgency = false; }]);
@@ -1089,7 +1174,13 @@ function card(j) {
   if (j.first_seen === today) facts.push('<li class="new">New today</li>');
   facts.push(`<li ${j.work_model_inferred ? 'title="Not stated in the posting"' : ""}>${j.work_model_inferred ? "Likely " + esc((WORK_LABEL[j.work_model] || j.work_model).toLowerCase()) : esc(WORK_LABEL[j.work_model] || j.work_model)}</li>`);
   facts.push(`<li>${esc(EMP_LABEL[j.employment_type] || j.employment_type)}</li>`);
-  facts.push(`<li>${esc(j.seniority)}</li>`);
+  facts.push(`<li title="Seniority, from the job title">${esc(j.seniority)}</li>`);
+  const et = expText(j); if (et) facts.push(`<li>${esc(et)}</li>`);
+  const rt = roleOf(j);
+  if (rt !== "ic" || j.role_basis === "description") {
+    const mgrTitleIc = rt === "ic" && /\b(manager|mgr)\b/i.test(j.title);
+    facts.push(`<li class="${mgrTitleIc ? "warn" : ""}" title="${mgrTitleIc ? "Manager in the title, but the posting mentions no team to manage" : esc(ROLE_HELP[rt])}">${mgrTitleIc ? "Manager title, no team mentioned" : esc(ROLE_LABEL[rt])}${j.team_size ? ` · team of ${j.team_size}` : ""}</li>`);
+  }
   const sal = salaryText(j); if (sal) facts.push(`<li>${esc(sal)}</li>`);
   if (j.salary_check) facts.push(`<li class="${j.salary_check.status === "meets" ? "ok" : "warn"}" title="${esc(j.salary_check.detail)}">${j.salary_check.status === "meets" ? "Meets visa salary" : "Below visa salary"}</li>`);
   const req = (j.local_language_required || []).filter((l) => l !== "en");
@@ -1124,6 +1215,9 @@ function card(j) {
 function details(j) {
   const rows = [
     ["Function", j.function],
+    ["Seniority", j.seniority + " (from the title)"],
+    ["Role type", ROLE_LABEL[roleOf(j)] + (j.team_size ? `, team of ${j.team_size}` : "") + (j.role_basis === "title" ? " (from the title)" : " (from the posting)")],
+    ["Experience asked", expText(j) ? expText(j).replace(" exp", "") : "Not stated"],
     ["Location", j.location],
     ["Visa / work permit", j.visa_note],
     j.sponsor_evidence ? ["Posting says", "“" + j.sponsor_evidence + "”"] : null,
@@ -1142,6 +1236,13 @@ function renderList() {
   const shown = current.slice(0, S.limit);
   if (!shown.length) {
     const n = activeCount();
+    const weakN = S.tab === "india" || S.tab === "remote_india" || S.saved ? 0
+      : DATA.filter((j) => j.bucket === "abroad" && ["relocation", "unverified"].includes(j.sponsor_level) && !S.level.includes(j.sponsor_level) && passes(j, "level")).length;
+    if (weakN && DATA.length) {
+      $("list").innerHTML = `<div class="empty"><h3>No jobs with visa evidence match this</h3><p class="hint">${weakN.toLocaleString()} ${weakN === 1 ? "job abroad matches" : "jobs abroad match"}, but the posting and the employer show no sign of visa sponsorship, so ${weakN === 1 ? "it's" : "they're"} hidden by default.</p>
+        <div class="actions"><button class="btn primary" type="button" id="showWeak">Show ${weakN === 1 ? "it" : "them"} anyway</button></div></div>`;
+      const total = 0; $("btnMore").hidden = true; $("listEnd").hidden = true; return;
+    }
     let relax = "";
     if (SEARCH.mode === "natural" && DATA.length) {   // suggest which part of the search to drop
       const parts = SEARCH.chips.map((c) => ({ label: c.label, span: c.span })).concat(SEARCH.nl.keep.filter((k) => !k.neg).map((k) => ({ label: `“${k.text}”`, span: k.text })));
@@ -1164,9 +1265,11 @@ function renderList() {
   } else {
     $("list").innerHTML = shown.map(card).join("");
   }
-  const left = current.length - S.limit;
+  const total = current.length, nShown = Math.min(S.limit, total), left = total - nShown;
   $("btnMore").hidden = left <= 0;
-  $("btnMore").textContent = `Show ${Math.min(PAGE, left)} more of ${left.toLocaleString()}`;
+  $("btnMore").textContent = `Show ${Math.min(PAGE, left)} more  ·  ${nShown.toLocaleString()} of ${total.toLocaleString()} shown`;
+  $("listEnd").hidden = !(total > 0 && left <= 0);
+  $("listEnd").textContent = total === 1 ? "That's the only matching job." : `End of results · all ${total.toLocaleString()} jobs shown`;
 }
 function renderNotice() {
   let note = "";
@@ -1337,6 +1440,18 @@ $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") { $("tips").h
 document.addEventListener("mousedown", (e) => { if (!e.target.closest(".searchbox")) $("tips").hidden = true; });
 $("sort").addEventListener("change", (e) => { S.sort = e.target.value; render(); });
 $("btnMore").addEventListener("click", () => { S.limit += PAGE; renderList(); });
+document.addEventListener("change", (e) => {
+  if (e.target.id !== "expMin" && e.target.id !== "expMax") return;
+  const v = e.target.value.trim(), num = v === "" ? null : Math.max(0, Math.min(40, Math.round(+v)));
+  if (e.target.id === "expMin") S.expMin = num; else S.expMax = num;
+  if (S.expMin != null && S.expMax != null && S.expMin > S.expMax) [S.expMin, S.expMax] = [S.expMax, S.expMin];
+  S.limit = PAGE;
+  setTimeout(() => {   // let focus move first, then redraw and put the cursor back where the person is typing
+    const a = document.activeElement, id = a && a.id, val = a && a.value;
+    render();
+    if (id && $(id)) { const el = $(id); el.focus(); if (el.value === "" && val) el.value = val; }
+  }, 0);
+});
 $("btnSaved").addEventListener("click", () => { S.saved = !S.saved; if (S.saved) S.tab = "all"; S.limit = PAGE; render({ top: true }); });
 $("btnFilters").addEventListener("click", openDrawer);
 $("closeFilters").addEventListener("click", closeDrawer);

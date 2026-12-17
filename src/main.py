@@ -111,6 +111,8 @@ def build_job(raw: dict, cfg: dict, rules: dict, registry, today: str) -> dict |
     if raw.get("source") == "jooble" and country == "IN" and cur is None and smin:
         cur = "INR"
 
+    ymin, ymax = C.experience_range(full_desc)
+    rtype, rbasis, tsize = C.role_type(title, full_desc)
     job = {
         "id": _key(title, raw["company"], city or raw["location"]),
         "title": title,
@@ -124,7 +126,9 @@ def build_job(raw: dict, cfg: dict, rules: dict, registry, today: str) -> dict |
         "board": raw.get("board"),
         "posted": raw.get("posted") or today,
         "function": func,
-        "seniority": C.seniority(title),
+        "seniority": C.seniority(title, ymin),
+        "exp_min": ymin, "exp_max": ymax,
+        "role_type": rtype, "role_basis": rbasis, "team_size": tsize,
         "employment_type": C.employment_type(raw),
         "work_model": wm,
         "work_model_inferred": wm_inferred,

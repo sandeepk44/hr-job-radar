@@ -141,3 +141,24 @@ def test_city_cleanup_and_web_titles():
     assert ok("Talent Acquisition Partner") and ok("Senior Recruiter (m/w/d)")
     assert not ok("that's got all the classic red flags. Genuine Dubai employers recruit ...")
     assert not ok("How to become a recruiter in Dubai")
+
+
+def test_experience_range():
+    from classify import experience_range as er
+    assert er("Requires 3-5 years of experience in full-cycle recruiting.") == (3, 5)
+    assert er("Minimum of 8 years' experience in talent acquisition") == (8, None)
+    assert er("5+ years of recruiting experience; 2+ years managing a team") == (5, None)
+    assert er("We have been in business for over 50 years. You bring 4 years of experience in recruiting.") == (4, None)
+    assert er("at least three years of experience in HR") == (3, None)
+    assert er("Founded 20 years ago, we hire globally.") == (None, None)
+
+
+def test_role_type():
+    from classify import role_type as rt
+    long_ic = "Partner with hiring managers to fill technical roles end-to-end, source candidates and close offers. " * 6
+    assert rt("Talent Acquisition Manager", "You will manage a team of 6 recruiters and own hiring.")[0] == "manager"
+    assert rt("Talent Acquisition Manager", long_ic)[0] == "ic"
+    assert rt("Head of Talent Acquisition", "")[0] == "leader"
+    assert rt("Lead Recruiter", "Full-cycle recruiting.")[0] == "lead"
+    assert rt("Recruiter", "Join a team of 20 people. Pipeline Management: track candidates.")[0] == "ic"
+    assert rt("Talent Partner", "Build and lead a team of 4 sourcers.") == ("manager", "description", 4)
