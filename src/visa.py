@@ -140,9 +140,10 @@ def evaluate(job: dict, raw: dict, rules: dict, registry, today: str | None = No
             out.update(bucket="remote_india", sponsor_level=None,
                        visa_note="Remote role open to candidates in India - no work visa needed. Usually paid as a contractor or through an Employer of Record; check tax/GST (LUT) treatment.")
             return out
-        if scope == "unknown" and country is None:
-            out.update(bucket="remote_india", sponsor_level=None, remote_unclear=True,
-                       visa_note="Remote role - location eligibility not stated. Check that candidates in India can apply.")
+        if scope == "unknown" and clause["clause"] != "offered":
+            # Remote, but nothing says people in India can apply. Most of these turn out to be
+            # US-only, so they're left out of "Remote from India".
+            out.update(bucket="hidden", sponsor_level="unverified", hidden_reason="remote_unclear")
             return out
         # remote but restricted to another country -> only useful if they sponsor relocation
         if clause["clause"] != "offered":

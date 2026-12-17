@@ -282,9 +282,45 @@ def city_from_location(location: str, country: str | None, city_hint: str | None
 # --------------------------------------------------------------------------
 
 _INDIA_REMOTE_OK = re.compile(
-    r"\b(worldwide|anywhere|global(ly)?|international|india|apac|asia|asia[- ]pacific|south asia|all countries|any location|work from anywhere)\b",
+    r"\b(worldwide|anywhere|global(ly)?|international|india|apac|apj|asia|asia[- ]pacific|south asia|all countries|any (country|location)|work from anywhere|\bIST\b)\b",
     re.I,
 )
+
+# Places that make a remote role country- or region-bound when India isn't also named.
+_OTHER_PLACES = re.compile(r"""\b(
+  united\ states|america|americas|north\ america|latin\ america|latam|south\ america|central\ america|
+  canada|mexico|brazil|argentina|colombia|chile|peru|costa\ rica|
+  uk|u\.k\.|united\ kingdom|england|scotland|ireland|europe|european\ union|eu|eea|emea|cet|dach|nordics?|benelux|
+  germany|france|spain|portugal|italy|netherlands|belgium|switzerland|austria|poland|romania|bulgaria|greece|sweden|norway|denmark|finland|
+  czechia|czech\ republic|hungary|croatia|serbia|ukraine|estonia|latvia|lithuania|turkey|t[uü]rkiye|israel|
+  south\ africa|nigeria|kenya|egypt|morocco|ghana|africa|middle\ east|mena|gcc|uae|dubai|saudi\ arabia|qatar|
+  pakistan|bangladesh|sri\ lanka|nepal|philippines|vietnam|indonesia|malaysia|thailand|singapore|japan|korea|china|taiwan|hong\ kong|
+  australia|new\ zealand|anz|azerbaijan|georgia|armenia|kazakhstan|
+  new\ york|san\ francisco|bay\ area|los\ angeles|seattle|austin|houston|dallas|chicago|boston|denver|atlanta|miami|toronto|vancouver|london
+)\b""", re.I | re.X)
+
+_US_ABBR = re.compile(r"(?<![A-Za-z])(US|USA|U\.S\.A?\.?)(?![A-Za-z])")
+
+
+def _other_place(text: str) -> bool:
+    return bool(_OTHER_PLACES.search(text) or _US_ABBR.search(text))
+
+
+# Phrases in a description that tie the role to a place. Group 'place' is checked for India.
+_RESTRICT_PHRASES = [
+    re.compile(r"\bremote\s*[\(\[,:|\-–—]\s*(?P<place>[A-Za-z .]{2,30})", re.I),
+    re.compile(r"\b(?P<place>[A-Za-z.]{2,15})[- ]based\s+(candidates|applicants|role|position|remote|only|employees|team members)", re.I),
+    re.compile(r"\bremote\s*\(?\s*(?P<place>u\.s\.|us|uk|eu)[- ]based", re.I),
+    re.compile(r"\b(must|should|need\ to|needs\ to|required\ to|have\ to)\s+(be\s+)?(currently\s+|permanently\s+)?(based|located|resid\w*|liv\w*)\s+(in|within|on)\s+(?P<place>[^.;\n]{2,80})", re.I),
+    re.compile(r"\b(open|available)\s+(only\s+)?to\s+(candidates|applicants|people|those)\s+(who\s+are\s+)?(based|located|resid\w*|living)\s+in\s+(?P<place>[^.;\n]{2,80})", re.I),
+    re.compile(r"\b(this|the)\s+(position|role|job)\s+(will\s+be|is)\s+(fully\s+|100%\s+)?remote\s+(in|within|from)\s+(?P<place>[^.;\n]{2,60})", re.I),
+    re.compile(r"\bremote\s+(within|across|in)\s+(the\s+)?(?P<place>[A-Za-z .]{2,40})", re.I),
+    re.compile(r"\b(legally\s+)?(authori[sz]ed|eligible)\s+to\s+work\s+in\s+(?P<place>[^.;\n]{2,50})", re.I),
+    re.compile(r"\btime\s?zones?\s+(within|between|of)\s+(?P<place>[^.;\n]{2,40})", re.I),
+]
+# Signs of a US payroll job (not possible from India).
+_US_PAYROLL = re.compile(r"\bw-?2\b|\b401\s?\(?k\)?|\bmedical,\s*dental(,| and)\s*vision\b", re.I)
+_INDIA_NAMED = re.compile(r"\b(india|indian|apac|apj|asia|asia[- ]pacific|south asia|anywhere|worldwide|any country|globally|\bIST\b|utc\s*\+\s*5)", re.I)
 
 
 def work_model(raw: dict) -> tuple[str, bool]:
@@ -305,20 +341,51 @@ def work_model(raw: dict) -> tuple[str, bool]:
 
 
 def remote_scope(raw: dict) -> str:
-    """For remote jobs: 'india_ok' if someone in India can do it, else 'restricted'."""
-    scope = raw.get("remote_scope")
-    if scope is not None and isinstance(scope, list):
-        if len(scope) == 0 and raw.get("source") == "himalayas":
-            return "india_ok"  # Himalayas: empty restriction list = worldwide
-        if any(_INDIA_REMOTE_OK.search(s or "") for s in scope):
-            return "india_ok"
-        if scope:
-            return "restricted"
+    """For remote jobs: 'india_ok' if someone in India can do it, 'restricted' if tied to another
+    country or region, else 'unknown'. Reads location, title and the full description."""
     loc = raw.get("location") or ""
-    if _INDIA_REMOTE_OK.search(loc) or india_city(loc):
+    title = raw.get("title") or ""
+    desc = raw.get("description") or ""
+    scope = raw.get("remote_scope")
+    structured_ok = False
+    if scope is not None and isinstance(scope, list):
+        if any(_INDIA_REMOTE_OK.search(s or "") for s in scope):
+            structured_ok = True
+        elif scope:
+            return "restricted"
+        elif raw.get("source") == "himalayas":
+            structured_ok = True  # Himalayas: empty restriction list = worldwide
+
+    # 1. Phrases that tie the role to a place ("Remote (US)", "must be based in Europe").
+    text = f"{title}\n{loc}\n{desc}"
+    india_in_desc = False
+    for rx in _RESTRICT_PHRASES:
+        for m in rx.finditer(text):
+            place = m.group("place")
+            if _INDIA_NAMED.search(place):
+                india_in_desc = True
+                continue
+            if _other_place(place):
+                return "restricted"
+    if india_in_desc:
         return "india_ok"
-    if detect_country(loc):
+    if re.search(r"\b(open\s+to|for|hiring)\s+(candidates|applicants|talent)\s+(based\s+|located\s+)?(in|from)\s+india\b", desc, re.I):
+        return "india_ok"
+    # 2. US payroll terms (W-2, 401(k)) mean US employment.
+    if _US_PAYROLL.search(text) and not re.search(r"\bindia\b", text, re.I):
         return "restricted"
+    # 3. A non-India place in the title ("Recruiter (Remote) - Islamabad, Pakistan").
+    tparts = re.split(r"\s[-–—|]\s|\(|\)", title)[1:]
+    if any(_other_place(p) and not _INDIA_NAMED.search(p) for p in tparts):
+        return "restricted"
+    # 4. Location field.
+    if structured_ok or _INDIA_REMOTE_OK.search(loc) or india_city(loc):
+        return "india_ok"
+    if detect_country(loc) or _other_place(loc):
+        return "restricted"
+    # 5. Description says worldwide.
+    if re.search(r"work from anywhere|from anywhere in the world|\bworldwide\b|any country|fully distributed|globally distributed|remote[- ]first,? (global|worldwide)", desc, re.I):
+        return "india_ok"
     return "unknown"
 
 
