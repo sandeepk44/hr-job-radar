@@ -1,33 +1,33 @@
 {
-  "run_at": "2026-12-17T18:47:48+00:00",
+  "run_at": "2026-12-17T19:37:00+00:00",
   "sources": {
     "web_search": {
       "ok": true,
-      "fetched": 19,
-      "seconds": 75.7
+      "fetched": 26,
+      "seconds": 75.4
     },
     "adzuna": {
       "ok": true,
-      "fetched": 3955,
-      "seconds": 133.4,
-      "kept": 397
+      "fetched": 3956,
+      "seconds": 124.6,
+      "kept": 389
     },
     "jooble": {
       "ok": true,
       "fetched": 240,
-      "seconds": 10.7,
-      "kept": 204
+      "seconds": 10.8,
+      "kept": 207
     },
     "reed": {
       "ok": true,
       "fetched": 1600,
-      "seconds": 12.5,
-      "kept": 526
+      "seconds": 12.7,
+      "kept": 512
     },
     "himalayas": {
       "ok": true,
       "fetched": 244,
-      "seconds": 18.2,
+      "seconds": 15.6,
       "kept": 9
     },
     "remotive": {
@@ -44,55 +44,55 @@
     "remoteok": {
       "ok": true,
       "fetched": 3,
-      "seconds": 0.9,
+      "seconds": 0.7,
       "kept": 1
     },
     "arbeitnow": {
       "ok": true,
-      "fetched": 128,
-      "seconds": 28.2,
-      "kept": 71
+      "fetched": 131,
+      "seconds": 27.7,
+      "kept": 72
     },
     "discovery": {
       "ok": true,
       "fetched": 0,
-      "seconds": 592.9
+      "seconds": 529.2
     },
     "greenhouse": {
       "ok": true,
-      "fetched": 1433,
-      "seconds": 212.5,
-      "kept": 938
+      "fetched": 1435,
+      "seconds": 222.7,
+      "kept": 902
     },
     "lever": {
       "ok": true,
       "fetched": 226,
-      "seconds": 59.6,
-      "kept": 54
+      "seconds": 56.1,
+      "kept": 53
     },
     "ashby": {
       "ok": true,
-      "fetched": 229,
-      "seconds": 86.2,
-      "kept": 177
+      "fetched": 230,
+      "seconds": 87.8,
+      "kept": 178
     },
     "smartrecruiters": {
       "ok": true,
-      "fetched": 390,
-      "seconds": 215.9,
+      "fetched": 394,
+      "seconds": 208.0,
       "kept": 228
     },
     "workable": {
       "ok": true,
       "fetched": 135,
-      "seconds": 57.6,
-      "kept": 12
+      "seconds": 77.1,
+      "kept": 11
     },
     "recruitee": {
       "ok": true,
-      "fetched": 10,
-      "seconds": 26.0,
-      "kept": 5
+      "fetched": 20,
+      "seconds": 36.1,
+      "kept": 10
     },
     "personio": {
       "ok": true,
@@ -102,23 +102,23 @@
     "workday": {
       "ok": true,
       "fetched": 6,
-      "seconds": 68.2,
+      "seconds": 90.6,
       "kept": 3
     },
     "breezy": {
       "ok": true,
       "fetched": 6,
-      "seconds": 5.9,
+      "seconds": 5.6,
       "kept": 2
     },
     "oracle": {
       "ok": true,
-      "fetched": 122,
-      "seconds": 99.0,
+      "fetched": 123,
+      "seconds": 105.9,
       "kept": 97
     },
     "web": {
-      "kept": 17
+      "kept": 26
     }
   },
   "boards": {
@@ -532,7 +532,7 @@
     },
     "greenhouse:axon": {
       "ok": true,
-      "hr_jobs": 23
+      "hr_jobs": 20
     },
     "greenhouse:castrol": {
       "ok": true,
@@ -858,6 +858,34 @@
       "ok": true,
       "hr_jobs": 4
     },
+    "greenhouse:gemini": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:roka": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:baringa": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:groupon": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:stay22": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:tempo": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "greenhouse:levelworks": {
+      "ok": true,
+      "hr_jobs": 5
+    },
     "lever:cred": {
       "ok": true,
       "hr_jobs": 0
@@ -1024,7 +1052,7 @@
     },
     "ashby:ThinkingMachines": {
       "ok": true,
-      "hr_jobs": 2
+      "hr_jobs": 1
     },
     "ashby:wispr-flow": {
       "ok": true,
@@ -1298,13 +1326,29 @@
       "ok": true,
       "hr_jobs": 0
     },
+    "ashby:vocca": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:cloudscaler": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "ashby:bluedolphin": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "ashby:quantware": {
+      "ok": true,
+      "hr_jobs": 0
+    },
     "smartrecruiters:Visa": {
       "ok": true,
       "hr_jobs": 0
     },
     "smartrecruiters:BoschGroup": {
       "ok": true,
-      "hr_jobs": 29
+      "hr_jobs": 30
     },
     "smartrecruiters:ServiceNow": {
       "ok": true,
@@ -1534,6 +1578,18 @@
       "ok": true,
       "hr_jobs": 21
     },
+    "smartrecruiters:Talan": {
+      "ok": true,
+      "hr_jobs": 1
+    },
+    "smartrecruiters:picnic": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "smartrecruiters:cencora": {
+      "ok": true,
+      "hr_jobs": 0
+    },
     "workable:tiger-analytics": {
       "ok": true,
       "hr_jobs": 4
@@ -1718,6 +1774,34 @@
       "ok": true,
       "hr_jobs": 0
     },
+    "workable:humanforce": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "workable:dover": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "workable:mindlance": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "workable:cielotalent": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "workable:police": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "workable:interaction": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "workable:omnia": {
+      "ok": true,
+      "hr_jobs": 0
+    },
     "recruitee:axi": {
       "ok": true,
       "hr_jobs": 6
@@ -1783,6 +1867,34 @@
       "hr_jobs": 0
     },
     "recruitee:bsi": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "recruitee:hallo": {
+      "ok": true,
+      "hr_jobs": 2
+    },
+    "recruitee:draaijerheyday": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "recruitee:easyrecruit": {
+      "ok": true,
+      "hr_jobs": 4
+    },
+    "recruitee:perspectief": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "recruitee:gemeentekrimpenerwaard": {
+      "ok": true,
+      "hr_jobs": 0
+    },
+    "recruitee:dnata": {
+      "ok": true,
+      "hr_jobs": 4
+    },
+    "recruitee:fastned": {
       "ok": true,
       "hr_jobs": 0
     },
@@ -1908,7 +2020,7 @@
     },
     "oracle:https://fa-exuf-saasfaprod1.fa.ocs.oraclecloud.com/Stanford": {
       "ok": true,
-      "hr_jobs": 9
+      "hr_jobs": 10
     },
     "oracle:https://jpmc.fa.oraclecloud.com/cx_1001": {
       "ok": false,
@@ -1924,25 +2036,25 @@
       "host": "jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 35
+      "key_used_total": 37
     },
     "in": {
       "host": "in.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 18
+      "key_used_total": 20
     },
     "ae": {
       "host": "ae.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 18
+      "key_used_total": 20
     },
     "sa": {
       "host": "sa.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 18
+      "key_used_total": 20
     },
     "qa": {
       "skipped": "add a key from https://qa.jooble.org/api/about to JOOBLE_KEYS as qa=KEY"
@@ -1960,7 +2072,7 @@
       "host": "sg.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 18
+      "key_used_total": 20
     },
     "my": {
       "skipped": "add a key from https://my.jooble.org/api/about to JOOBLE_KEYS as my=KEY"
@@ -1990,61 +2102,64 @@
       "host": "ie.jooble.org",
       "calls": 2,
       "jobs": 40,
-      "key_used_total": 18
+      "key_used_total": 20
     }
   },
   "web_search": {
     "providers": {
       "tavily": {
         "queries": 15,
-        "used_this_month": 135,
+        "used_this_month": 150,
         "monthly_cap": 450
       },
       "serper": {
         "queries": 20,
-        "used_this_month": 180,
+        "used_this_month": 200,
         "monthly_cap": 600
       }
     },
     "queries": 35,
-    "results": 255,
+    "results": 203,
     "new_boards": [
-      "workday:https://illumina.wd1.myworkdayjobs.com/illumina-careers"
+      "smartrecruiters:Talan"
     ],
-    "web_jobs": 19,
+    "web_jobs": 26,
     "query_cycle_length": 746
   },
   "discovery": {
     "companies_checked": 179,
     "boards_found": [
-      "greenhouse:koch",
-      "workable:careerjet",
-      "greenhouse:cloudbeds",
-      "workable:jobbatical",
-      "workable:avnet",
-      "ashby:purestorage",
-      "workable:bristlecone",
-      "workable:ryan",
-      "workable:parexel",
-      "workable:bakertilly",
-      "workable:cushman-and-wakefield",
-      "greenhouse:techno",
-      "greenhouse:beyond",
-      "greenhouse:sureify",
-      "greenhouse:netradyne",
-      "greenhouse:appsflyer",
-      "greenhouse:mobility",
-      "smartrecruiters:mynexthire",
-      "lever:portagepointpartners",
-      "smartrecruiters:keywordsstudios",
-      "smartrecruiters:eurofins",
-      "greenhouse:future",
-      "greenhouse:jetsonhome",
-      "greenhouse:huntress"
+      "workable:humanforce",
+      "workable:dover",
+      "workable:mindlance",
+      "workable:cielotalent",
+      "ashby:vocca",
+      "workable:police",
+      "workable:interaction",
+      "workable:omnia",
+      "greenhouse:gemini",
+      "greenhouse:roka",
+      "greenhouse:baringa",
+      "ashby:cloudscaler",
+      "greenhouse:groupon",
+      "greenhouse:stay22",
+      "recruitee:hallo",
+      "recruitee:draaijerheyday",
+      "recruitee:easyrecruit",
+      "recruitee:perspectief",
+      "recruitee:gemeentekrimpenerwaard",
+      "smartrecruiters:picnic",
+      "recruitee:dnata",
+      "ashby:bluedolphin",
+      "ashby:quantware",
+      "smartrecruiters:cencora",
+      "greenhouse:tempo",
+      "recruitee:fastned",
+      "greenhouse:levelworks"
     ],
-    "cache_size": 1611
+    "cache_size": 1790
   },
-  "discovered_boards": 446,
+  "discovered_boards": 474,
   "sponsor_registers": {
     "uk": {
       "updated": "2026-12-17T18:47:45",
@@ -2054,7 +2169,7 @@
     "us": {
       "ok": false,
       "error": "no DOL LCA file could be read (set repo variable US_H1B_URLS to the xlsx link, or add data/sponsors/manual/us_*.csv)",
-      "last_attempt": "2026-12-17T18:47:48"
+      "last_attempt": "2026-12-17T19:37:00"
     },
     "nl": {
       "updated": "2026-12-17T18:47:47",
@@ -2062,11 +2177,11 @@
       "ok": true
     }
   },
-  "http_calls": 3703,
-  "new_today": 273,
+  "http_calls": 3578,
+  "new_today": 310,
   "counts": {
-    "abroad": 3428,
-    "india": 323,
-    "remote_india": 11
+    "abroad": 3460,
+    "india": 324,
+    "remote_india": 8
   }
 }
