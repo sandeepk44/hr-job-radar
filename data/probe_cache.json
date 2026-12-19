@@ -7874,5 +7874,721 @@
   "lidl stiftung and": {
     "checked": "2026-12-17",
     "hit": null
+  },
+  "clickup": {
+    "checked": "2026-12-19",
+    "hit": "ashby:clickup"
+  },
+  "metaintro": {
+    "checked": "2026-12-19",
+    "hit": "workable:metaintro"
+  },
+  "celebal technologies": {
+    "checked": "2026-12-19",
+    "hit": "workable:celebal-technologies"
+  },
+  "mac anders luxembourg in luxembourg": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "lu": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "ambi": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "mark43": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:mark43"
+  },
+  "neuraleap technologies": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "atms and": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "nextenti tech": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "eversana": {
+    "checked": "2026-12-19",
+    "hit": "workable:eversana"
+  },
+  "syngenta": {
+    "checked": "2026-12-19",
+    "hit": "workable:syngenta"
+  },
+  "raffles": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "corporate solutions tech": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "talent leads consultants": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "recruicity": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "okta": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:okta"
+  },
+  "arctic wolf networks": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "propharma": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "boeing": {
+    "checked": "2026-12-19",
+    "hit": "workable:boeing"
+  },
+  "iron mountain": {
+    "checked": "2026-12-19",
+    "hit": "smartrecruiters:ironmountain"
+  },
+  "grow solutions": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "kaleris": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "nvidia": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "zillow": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "broadway": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:broadway"
+  },
+  "ire": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "tristone partners": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "job resource point": {
+    "checked": "2026-12-19",
+    "hit": "smartrecruiters:jobresourcepoint"
+  },
+  "cybotrix technologies": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "interpath advisory": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "nirvasa ayurveda": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "cdw": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "adci hyd 13 sez": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "hans foundation": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "jobskey consultancy": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "sensata technologies": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "creospan": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "people prime worldwide": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "medico hub": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "engage experts": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "zorba consulting": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "vittam by edufund": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "coreflex solutions": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "hyperkytchens": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "iqa": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "tyzer technologies": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "pd consulting": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "exxonmobil": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "fsc": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:fsc"
+  },
+  "fyerx": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "kadel labs": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "mel systems and services": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "w3global": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "applied systems": {
+    "checked": "2026-12-19",
+    "hit": "ashby:applied-systems"
+  },
+  "ibis ibis styles ibis budget": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "walmart global tech": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "dow": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "mott macdonald": {
+    "checked": "2026-12-19",
+    "hit": "smartrecruiters:mottmacdonald"
+  },
+  "fivetran": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:fivetran"
+  },
+  "epam systems": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "servicetitan": {
+    "checked": "2026-12-19",
+    "hit": "ashby:servicetitan"
+  },
+  "masai": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "acesoft labs": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "bentley systems": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "kla": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "warwickshire county council": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "cross border talents": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "lilly": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "bd": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "autodesk": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "supplyhouse": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:supplyhouse"
+  },
+  "rezilient": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "evercommerce": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "onni": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "spire": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:spire"
+  },
+  "revolution medicines": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:revolutionmedicines"
+  },
+  "onedigital": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "tactacam": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:tactacam"
+  },
+  "cxk": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "l and q": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "gedu": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "ncg": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "blue arrow": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "rubix": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:rubix"
+  },
+  "pilgrim s": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "wilf ward family trust": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "arnold clark": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "camden council": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "brook street social care nmr": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "amarval partners": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "nurseplus": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "ith pharma": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "dyfed powys police": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "edf energy": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "lifesearch": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "uxbridge employment agency": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "new appointments": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "wb power services": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "red recruitment 247": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "south lanarkshire": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "ttp": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "ryanair": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "southend high school for boys": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "hr careers and nationwide recruitment service": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "mersey docks and harbour": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "mego employment": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "charalle": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "intrarow": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "spirax sarco": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "southampton city council": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "st luke s cofe primary school cannock": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "four hills education trust woodlands primary and nursery school": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "sandwell metropolitan borough council": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "city of wolverhampton council": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "learning community trust charlton school": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "finham park multi academy trust": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "castle phoenix trust": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "kingsbury school in tamworth": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "davies": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "davenham switchgear": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "turning point": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "abm": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "redline": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "txp": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "university of york": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "spot": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "diamond search recruitment": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "arcade": {
+    "checked": "2026-12-19",
+    "hit": "ashby:arcade"
+  },
+  "recruitment partnership ireland": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "ant recruitment": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "resolute": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "timpson": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "rafferty resourcing": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "oikotechno": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "novo emprego portal de emprego": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "get staffed online recruitment": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "recovery focus": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "breagh recruitment": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "william alexander": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "niche partnership": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "rgbrec exeter": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "thames water": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "pertemps professional recruitment": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "third space": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "aak": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "almac": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "welbeck": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "pan macmillan": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "voi technology": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "compleat food": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "palmer mccarthy solutions": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "enerveo": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "pact solutions": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "ferrero": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "upslide": {
+    "checked": "2026-12-19",
+    "hit": "recruitee:upslide"
+  },
+  "dalkia": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "nottingham building society": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "bristol waste": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "queen elizabeth olympic park lldc": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "capita": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "hillingdon council": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "siemens": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "kinnerton confectionery": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "humdinger": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "sense national deafblind and rubella association": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "chas": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "str": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "capco": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:capco"
+  },
+  "afresh": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:afresh"
+  },
+  "sterlington pllc": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:sterlingtonpllc"
+  },
+  "iterative health": {
+    "checked": "2026-12-19",
+    "hit": "greenhouse:iterativehealth"
+  },
+  "teach for america": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "nature": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "crownpoint advisory": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "goudwisselkantoor": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "timing": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "wyzer": {
+    "checked": "2026-12-19",
+    "hit": null
+  },
+  "flox": {
+    "checked": "2026-12-19",
+    "hit": null
   }
 }

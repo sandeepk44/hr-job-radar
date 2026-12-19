@@ -7,7 +7,7 @@
   "us": {
     "ok": false,
     "error": "no DOL LCA file could be read (set repo variable US_H1B_URLS to the xlsx link, or add data/sponsors/manual/us_*.csv)",
-    "last_attempt": "2026-12-17T20:14:17"
+    "last_attempt": "2026-12-19T05:40:04"
   },
   "nl": {
     "updated": "2026-12-17T18:47:47",
